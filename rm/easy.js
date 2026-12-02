@@ -217,7 +217,12 @@
   function listBar() {
     var title = document.querySelector("#list .js-listCateTitle");
     if (!title || document.querySelector(".rm-list-bar")) return;
+    // 분류 이름이 아직 안 채워졌으면 다음 번에 (12-02 — 컴퓨터 목록이 '렌탈 고르기…'로 나오던 것)
+    if (/[?&]cate_code=/.test(location.search) && !/[?&]search=/.test(location.search) && !title.textContent.trim()) return;
     var ctx = pageContext();
+    // 휴대폰 첫 화면에 상품이 보이게 상세검색은 접어서 시작 (12-02 대표님 광고 보완 — 펼친 필터가 첫 화면을 다 차지)
+    var fh = document.querySelector("#list .filter .filter_head");
+    if (fh && window.innerWidth <= 768 && window.jQuery && !fh.classList.contains("filterUp")) window.jQuery(fh).trigger("click");
     var bar = el('<div class="rm-list-bar"><div><p><b>' + esc(ctx || "렌탈") + "</b> 고르기 어려우시면 이름·번호만 남겨 주세요.<br>" +
       "렌탈사·기간별 월 요금을 전화로 안내해 드려요.</p>" +
       '<button type="button" class="rm-btn">상담 신청</button></div></div>');
