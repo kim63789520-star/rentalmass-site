@@ -573,3 +573,29 @@ body.rm-main .rm-find { max-width: none !important; }
 /* 12-03 대표님 — 카드에 같은 기간 기준 '최저 월 요금 · 가장 비싼 곳' */
 .pc-pr i { font-style: normal; font-size: 12px; font-weight: 700; color: #f26b3a; margin-right: 6px; align-self: center; }
 .pc-cd.pc-mx { color: #8a8a8a; font-weight: 500; }
+
+/* 12-03 대표님 시안 — 카드 안 렌탈사별 요금 비교 상자 */
+.pc.pc-x .pc-ph { position: relative; }
+.pc-tag { position: absolute; left: 12px; top: 12px; background: #f26b3a; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; z-index: 1; }
+.pc-mk { display: block; font-size: 12.5px; font-weight: 600; color: #8a8f98; margin-bottom: 3px; min-height: 17px; }
+.pc.pc-x .pc-nm { font-weight: 700; }
+.pc.pc-x .pc-md { margin-top: 2px; }
+.pc-cmp { display: block; margin-top: 12px; padding: 10px 12px; background: #f8f9fb; border: 1px solid #eceef2; border-radius: 10px; }
+.pc-c1, .pc-c2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pc-c1 { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid #e6e8ec; }
+.pc-c1 > span { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.pc-c1 em, .pc-c2 em { font-style: normal; font-size: 13px; font-weight: 600; color: #4a4f57; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-c1 i { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #f26b3a; border-radius: 5px; padding: 3px 7px; white-space: nowrap; }
+.pc-c1 b { font-size: 21px; font-weight: 800; color: #16181d; letter-spacing: -0.5px; white-space: nowrap; }
+.pc-c2 { padding: 3px 0; }
+.pc-c2 em { font-weight: 500; color: #6b7078; }
+.pc-c2 b { font-size: 13.5px; font-weight: 600; color: #4a4f57; white-space: nowrap; }
+.pc-c3 { display: block; font-size: 12px; color: #8a8f98; padding-top: 3px; }
+.pc-nt { display: block; margin-top: 9px; font-size: 12px; color: #8a8f98; line-height: 1.5; }
+.pc-nt b { color: #e2541f; font-weight: 700; }
+.pc-go { display: block; margin-top: 12px; font-size: 13.5px; font-weight: 700; color: #f26b3a; }
+.pc.pc-x:hover .pc-go { text-decoration: underline; }
+@media (max-width: 768px) {
+  .pc-cmp { padding: 8px 9px; } .pc-c1 { flex-direction: column; align-items: flex-start; gap: 4px; } .pc-c1 b { font-size: 19px; }
+  .pc-c1 em, .pc-c2 em { font-size: 12px; } .pc-c2 b { font-size: 12.5px; } .pc-nt { font-size: 11px; } .pc-go { font-size: 12.5px; margin-top: 8px; }
+}
