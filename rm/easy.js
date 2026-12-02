@@ -53,6 +53,7 @@
   function send(f) {
     var lines = ["[렌탈몰라] 상담 신청", "이름: " + (f.name || "(미입력)"), "연락처: " + fmtTel(f.tel)];
     if (f.self) lines.push("구분: 셀프 가입 신청서");
+    if (f.cust) lines.push("고객 구분: " + f.cust);
     if (f.time) lines.push("통화 가능: " + f.time);
     if (f.birth) lines.push("생년월일: " + f.birth);
     if (f.sex) lines.push("성별: " + f.sex);
@@ -192,7 +193,7 @@
     var sel = function (cls, first, opts) {
       return '<select class="' + cls + ' empty"><option value="">' + first + "</option>" + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("") + "</select>";
     };
-    var keep = {}, KEYS = ["name", "tel", "birth", "sex", "addr", "time"];
+    var keep = {}, KEYS = ["cust", "name", "tel", "birth", "sex", "addr", "time"];
     // 12-03 대표님이 보낸 참고 화면처럼 — 고르는 칸은 내려 고르기 대신 눌러 고르는 단추(값은 숨긴 select 에 담아 나머지 코드는 그대로)
     var chip = function (cls, opts) {
       return '<select class="' + cls + ' sf-hid" tabindex="-1" aria-hidden="true"><option value=""></option>' + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("") +
@@ -218,6 +219,7 @@
     }
     function step2() {   // 12-03 대표님: 필수 6가지 — 이름·폰번호·생년월일·성별·주소·가입 전화 받는 시간
       body.innerHTML = top(2) + '<div class="sf-form">' +
+        fld("고객 구분", chip("rm-cust", ["개인", "개인사업자", "법인사업자", "외국인"]), true, true) +   // 12-03 대표님 "렌탈은 선택하게"
         fld("이름", '<input class="rm-name" type="text" autocomplete="name" maxlength="20" placeholder="홍길동">', false, true) +
         fld("휴대폰 번호", '<input class="rm-tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">', false, true) +
         fld("생년월일", '<input class="rm-birth" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예) 19850315">', false, true) +
@@ -236,6 +238,7 @@
       function need() {   // 이름·번호는 submit()이 본다. 나머지 필수 4가지
         var msg = body.querySelector(".rm-msg"), d = digits(keep.birth), y = +d.slice(0, 4), m = +d.slice(4, 6), dd = +d.slice(6, 8), now = new Date().getFullYear();
         function bad(k, t) { msg.textContent = t; body.querySelector(".rm-" + k).focus(); return true; }
+        if (!keep.cust) { msg.textContent = "고객 구분을 골라 주세요."; return true; }
         if (!keep.name) return bad("name", "이름을 적어 주세요.");
         if (d.length !== 8 || y < now - 100 || y > now - 14 || m < 1 || m > 12 || dd < 1 || dd > 31) return bad("birth", "생년월일 8자리를 적어 주세요. 예) 19850315");
         if (!keep.sex) return bad("sex", "성별을 골라 주세요.");
@@ -248,7 +251,7 @@
         grab();
         if (need()) return;
         submit(body, function () {
-          return { name: keep.name, time: keep.time, addr: keep.addr, birth: keep.birth, sex: keep.sex, self: true,
+          return { name: keep.name, time: keep.time, addr: keep.addr, birth: keep.birth, sex: keep.sex, cust: keep.cust, self: true,
                    item: it, kinds: [], from: (current.from || "렌탈 신청") + " · 셀프 가입" };
         }, step3);
       };
