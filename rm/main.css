@@ -569,3 +569,7 @@ body.rm-main .rm-find { max-width: none !important; }
 .hero-track { align-items: stretch; }
 .hs:not(.hv) picture, .hs:not(.hv) img { height: 100%; }
 @media (max-width: 768px) { .hs.hv { aspect-ratio: 16 / 10; } }
+
+/* 12-03 대표님 — 카드에 같은 기간 기준 '최저 월 요금 · 가장 비싼 곳' */
+.pc-pr i { font-style: normal; font-size: 12px; font-weight: 700; color: #f26b3a; margin-right: 6px; align-self: center; }
+.pc-cd.pc-mx { color: #8a8a8a; font-weight: 500; }

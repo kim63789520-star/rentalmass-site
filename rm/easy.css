@@ -432,3 +432,29 @@ body.rm-ai-inbar .rm-ai-fab { display: none; }
   body.rm-main.rm-ai-inbar .rm-ai-fab:not(.hide) { display: flex; }
 }
 @media (min-width: 769px) and (max-width: 1700px) { body.rm-main .rm-ai-fab { bottom: 96px; } }
+
+/* 12-03 대표님 "잘 안 보인다 · 카톡창 느낌으로" — 하늘색 바탕, 상대 말풍선 흰색 + 얼굴 자리·이름, 내 말풍선 노랑, 글씨 키움 */
+.rm-ai header { background: #9bbbd4; color: #1b2733; padding: 14px 16px; }
+.rm-ai header b { font-size: 18px; font-weight: 800; }
+.rm-ai header small { font-size: 13px; opacity: 1; color: #33475a; }
+.rm-ai header .x { color: #1b2733; font-size: 30px; }
+.rm-ai .log { background: #b2c7d9; padding: 16px 12px; gap: 14px; }
+.rm-ai .m { max-width: 86%; }
+.rm-ai .m.a { display: grid; grid-template-columns: 42px 1fr; column-gap: 8px; align-self: flex-start; }
+.rm-ai .m.a .av { grid-row: 1 / span 3; width: 42px; height: 42px; border-radius: 16px; background: #f26b3a; color: #fff; font-weight: 800; font-size: 22px;
+  display: flex; align-items: center; justify-content: center; line-height: 1; }
+.rm-ai .m.a .nm { grid-column: 2; font-size: 13px; font-weight: 600; color: #33475a; margin: 0 0 5px 2px; }
+.rm-ai .m.a p, .rm-ai .m.a .acts { grid-column: 2; }
+.rm-ai .m p { padding: 11px 14px; border-radius: 16px; font-size: 16.5px; line-height: 1.55; color: #16181d; box-shadow: 0 1px 1px rgba(0, 0, 0, .06); }
+.rm-ai .m.a p { background: #fff; border: 0; border-top-left-radius: 4px; justify-self: start; }
+.rm-ai .m.u p { background: #fee500; color: #16181d; border-top-right-radius: 4px; }
+.rm-ai .m.w p { color: #5b6b7a; }
+.rm-ai .qk { background: #b2c7d9; padding: 0 12px; gap: 8px; }
+.rm-ai .qk:not(:empty) { padding-bottom: 12px; }
+.rm-ai .qk button { border: 0; background: #fff; border-radius: 18px; padding: 9px 14px; font-size: 14.5px; font-weight: 600; color: #16181d; box-shadow: 0 1px 2px rgba(0, 0, 0, .10); }
+.rm-ai form { padding: 10px; gap: 8px; border-top: 0; background: #fff; }
+.rm-ai form input { height: 46px; border: 1px solid #d9dee4; border-radius: 23px; padding: 0 16px; background: #f6f7f9; }
+.rm-ai form input:focus { outline: 0; border-color: #9bbbd4; background: #fff; }
+.rm-ai form button { height: 46px; padding: 0 18px; border-radius: 23px; background: #fee500; color: #16181d; font-weight: 800; font-size: 15px; }
+.rm-ai .ft { font-size: 12px; color: #6b7785; background: #fff; }
+.rm-ai .acts .ap { background: #f26b3a; }

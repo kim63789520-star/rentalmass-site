@@ -434,6 +434,7 @@
   }
   function bubble(role, text, apply) {
     var b = mk("div", "m " + (role === "user" ? "u" : "a"));
+    if (role !== "user") { b.appendChild(mk("span", "av", "?")); b.appendChild(mk("b", "nm", "렌탈몰라 AI")); }  // 12-03 카톡 느낌: 얼굴 자리 + 이름
     b.appendChild(mk("p", null, text));
     if (apply) applyBtns(b);
     log.appendChild(b); log.scrollTop = log.scrollHeight;
