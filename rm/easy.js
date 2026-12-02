@@ -193,6 +193,19 @@
       return '<select class="' + cls + ' empty"><option value="">' + first + "</option>" + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("") + "</select>";
     };
     var keep = {}, KEYS = ["name", "tel", "birth", "sex", "addr", "time"];
+    // 12-03 대표님이 보낸 참고 화면처럼 — 고르는 칸은 내려 고르기 대신 눌러 고르는 단추(값은 숨긴 select 에 담아 나머지 코드는 그대로)
+    var chip = function (cls, opts) {
+      return '<select class="' + cls + ' sf-hid" tabindex="-1" aria-hidden="true"><option value=""></option>' + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("") +
+        '</select><div class="sf-chs" data-for="' + cls + '">' + opts.map(function (o) { return '<button type="button">' + o + "</button>"; }).join("") + "</div>";
+    };
+    var wireChips = function () {
+      [].forEach.call(body.querySelectorAll(".sf-chs"), function (g) {
+        var s0 = body.querySelector("select." + g.getAttribute("data-for")), bs = [].slice.call(g.querySelectorAll("button"));
+        var paint = function () { bs.forEach(function (b) { b.classList.toggle("on", b.textContent === s0.value); }); };
+        bs.forEach(function (b) { b.onclick = function () { s0.value = b.textContent; paint(); }; });
+        paint();
+      });
+    };
     function step1() {
       body.innerHTML = top(1) + prod +
         '<ol class="sf-how"><li><b>신청서 작성</b><span>지금 여기서 · 1분</span></li>' +
@@ -208,14 +221,15 @@
         fld("이름", '<input class="rm-name" type="text" autocomplete="name" maxlength="20" placeholder="홍길동">', false, true) +
         fld("휴대폰 번호", '<input class="rm-tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">', false, true) +
         fld("생년월일", '<input class="rm-birth" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예) 19850315">', false, true) +
-        fld("성별", sel("rm-sex", "선택", ["남성", "여성"]), false, true) +
+        fld("성별", chip("rm-sex", ["남성", "여성"]), false, true) +
         fld("설치 주소", '<input class="rm-addr" type="text" autocomplete="street-address" maxlength="80" placeholder="예) 대전 서구 둔산로 100, 101동 1001호">', true, true) +
-        fld("가입 전화 받는 시간", sel("rm-time", "선택", ["바로 가능", "오전 (9~12시)", "오후 (12~18시)", "저녁 (18시 이후)"]), true, true) + "</div>" +
+        fld("가입 전화 받는 시간", chip("rm-time", ["바로 가능", "오전 (9~12시)", "오후 (12~18시)", "저녁 (18시 이후)"]), true, true) + "</div>" +
         '<p class="sf-safe">주민번호·카드번호·계좌번호는 받지 않습니다. 본인확인 때 렌탈사가 직접 안내합니다.</p>' +
         AGREE + '<p class="rm-msg" aria-live="polite"></p>' +
         '<div class="sf-two"><button type="button" class="sf-back">이전</button><button type="button" class="rm-btn sf-go">신청하기</button></div>';
       [].forEach.call(body.querySelectorAll("select"), function (x) { x.onchange = function () { x.classList.toggle("empty", !x.value); }; });
       KEYS.forEach(function (k) { var x = body.querySelector(".rm-" + k); if (keep[k]) { x.value = keep[k]; x.classList.remove("empty"); } });
+      wireChips();
       var bEl = body.querySelector(".rm-birth");
       bEl.oninput = function () { var d = digits(bEl.value).slice(0, 8); bEl.value = d.length < 5 ? d : d.length < 7 ? d.slice(0, 4) + "." + d.slice(4) : d.slice(0, 4) + "." + d.slice(4, 6) + "." + d.slice(6); };
       function grab() { KEYS.forEach(function (k) { keep[k] = body.querySelector(".rm-" + k).value.trim(); }); }

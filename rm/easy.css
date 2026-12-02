@@ -552,3 +552,10 @@ html body .rm-sheet.ap .sf-f input:focus, html body .rm-sheet.ap .sf-f select:fo
 }
 @media (max-width: 360px) { .sf-form { grid-template-columns: 1fr; } }
 html body .rm-sheet.ap .sf-f select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
+
+/* 12-03 셀프 가입 — 성별·전화 시간은 눌러 고르는 단추 */
+html body .rm-sheet.ap .sf-f select.sf-hid { display: none; }
+.sf-chs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.sf-chs button { height: 52px; padding: 0 6px; border: 1px solid #d9dee4; border-radius: 12px; background: #fff; color: #4a4f57; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; line-height: 1.2 !important; }
+.sf-chs button.on { border-color: #f26b3a; background: #fff3ee; color: #e2541f; font-weight: 800; box-shadow: inset 0 0 0 1px #f26b3a; }
+.rm-sheet.ap .sf-chs button { display: flex; align-items: center; justify-content: center; text-align: center; }
