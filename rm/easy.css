@@ -551,3 +551,4 @@ html body .rm-sheet.ap .sf-f input:focus, html body .rm-sheet.ap .sf-f select:fo
   .rm-sheet.ap .rm-box { width: 100%; max-height: calc(100dvh - 12px); border-radius: 22px 22px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 360px) { .sf-form { grid-template-columns: 1fr; } }
+html body .rm-sheet.ap .sf-f select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }

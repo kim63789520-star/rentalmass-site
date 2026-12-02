@@ -54,7 +54,8 @@
     var lines = ["[렌탈몰라] 상담 신청", "이름: " + (f.name || "(미입력)"), "연락처: " + fmtTel(f.tel)];
     if (f.self) lines.push("구분: 셀프 가입 신청서");
     if (f.time) lines.push("통화 가능: " + f.time);
-    if (f.birth) lines.push("출생연도: " + f.birth);
+    if (f.birth) lines.push("생년월일: " + f.birth);
+    if (f.sex) lines.push("성별: " + f.sex);
     if (f.pay) lines.push("납부 방법: " + f.pay);
     if (f.when) lines.push("희망 설치: " + f.when);
     if (f.item && f.item.Pick) {  // 칸마다 한 줄 — 텔레그램에서 칸별로 눌러 복사 (중계 copyHtml_ · 10-27 대표님)
@@ -191,7 +192,7 @@
     var sel = function (cls, first, opts) {
       return '<select class="' + cls + ' empty"><option value="">' + first + "</option>" + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("") + "</select>";
     };
-    var keep = {}, KEYS = ["name", "tel", "birth", "pay", "addr", "when", "time"];
+    var keep = {}, KEYS = ["name", "tel", "birth", "sex", "addr", "time"];
     function step1() {
       body.innerHTML = top(1) + prod +
         '<ol class="sf-how"><li><b>신청서 작성</b><span>지금 여기서 · 1분</span></li>' +
@@ -202,28 +203,38 @@
         '<p class="sf-note">' + FIT + "<br>신청서 작성만으로 계약되지 않으며, 심사 결과에 따라 가입이 어려울 수 있습니다.</p>";
       body.querySelector(".rm-btn").onclick = step2;
     }
-    function step2() {
-      var y = new Date().getFullYear(), ys = [];
-      for (var k = y - 19; k >= y - 85; k--) ys.push(k);
+    function step2() {   // 12-03 대표님: 필수 6가지 — 이름·폰번호·생년월일·성별·주소·가입 전화 받는 시간
       body.innerHTML = top(2) + '<div class="sf-form">' +
         fld("이름", '<input class="rm-name" type="text" autocomplete="name" maxlength="20" placeholder="홍길동">', false, true) +
         fld("휴대폰 번호", '<input class="rm-tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">', false, true) +
-        fld("출생연도", sel("rm-birth", "선택", ys)) +
-        fld("납부 방법", sel("rm-pay", "선택", ["카드 자동납부", "계좌 자동이체", "상담 때 결정"])) +
-        fld("설치 주소", '<input class="rm-addr" type="text" autocomplete="street-address" maxlength="80" placeholder="예) 대전 서구 둔산동 · 동/호수는 통화 때">', true) +
-        fld("희망 설치 시기", sel("rm-when", "선택", ["가능한 빨리", "1주 안", "2주 안", "한 달 안", "날짜 협의"])) +
-        fld("확인 전화 시간", sel("rm-time", "선택", ["바로 가능", "오전", "오후", "저녁"])) + "</div>" +
+        fld("생년월일", '<input class="rm-birth" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예) 19850315">', false, true) +
+        fld("성별", sel("rm-sex", "선택", ["남성", "여성"]), false, true) +
+        fld("설치 주소", '<input class="rm-addr" type="text" autocomplete="street-address" maxlength="80" placeholder="예) 대전 서구 둔산로 100, 101동 1001호">', true, true) +
+        fld("가입 전화 받는 시간", sel("rm-time", "선택", ["바로 가능", "오전 (9~12시)", "오후 (12~18시)", "저녁 (18시 이후)"]), true, true) + "</div>" +
         '<p class="sf-safe">주민번호·카드번호·계좌번호는 받지 않습니다. 본인확인 때 렌탈사가 직접 안내합니다.</p>' +
         AGREE + '<p class="rm-msg" aria-live="polite"></p>' +
         '<div class="sf-two"><button type="button" class="sf-back">이전</button><button type="button" class="rm-btn sf-go">신청하기</button></div>';
       [].forEach.call(body.querySelectorAll("select"), function (x) { x.onchange = function () { x.classList.toggle("empty", !x.value); }; });
       KEYS.forEach(function (k) { var x = body.querySelector(".rm-" + k); if (keep[k]) { x.value = keep[k]; x.classList.remove("empty"); } });
+      var bEl = body.querySelector(".rm-birth");
+      bEl.oninput = function () { var d = digits(bEl.value).slice(0, 8); bEl.value = d.length < 5 ? d : d.length < 7 ? d.slice(0, 4) + "." + d.slice(4) : d.slice(0, 4) + "." + d.slice(4, 6) + "." + d.slice(6); };
       function grab() { KEYS.forEach(function (k) { keep[k] = body.querySelector(".rm-" + k).value.trim(); }); }
+      function need() {   // 이름·번호는 submit()이 본다. 나머지 필수 4가지
+        var msg = body.querySelector(".rm-msg"), d = digits(keep.birth), y = +d.slice(0, 4), m = +d.slice(4, 6), dd = +d.slice(6, 8), now = new Date().getFullYear();
+        function bad(k, t) { msg.textContent = t; body.querySelector(".rm-" + k).focus(); return true; }
+        if (!keep.name) return bad("name", "이름을 적어 주세요.");
+        if (d.length !== 8 || y < now - 100 || y > now - 14 || m < 1 || m > 12 || dd < 1 || dd > 31) return bad("birth", "생년월일 8자리를 적어 주세요. 예) 19850315");
+        if (!keep.sex) return bad("sex", "성별을 골라 주세요.");
+        if (keep.addr.length < 5) return bad("addr", "설치 주소를 적어 주세요.");
+        if (!keep.time) return bad("time", "가입 전화 받기 좋은 시간을 골라 주세요.");
+        return false;
+      }
       body.querySelector(".sf-back").onclick = function () { grab(); step1(); };
       body.querySelector(".rm-btn").onclick = function () {
         grab();
+        if (need()) return;
         submit(body, function () {
-          return { name: keep.name, time: keep.time, addr: keep.addr, birth: keep.birth, pay: keep.pay, when: keep.when, self: true,
+          return { name: keep.name, time: keep.time, addr: keep.addr, birth: keep.birth, sex: keep.sex, self: true,
                    item: it, kinds: [], from: (current.from || "렌탈 신청") + " · 셀프 가입" };
         }, step3);
       };
