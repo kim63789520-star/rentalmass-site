@@ -490,3 +490,25 @@
   fab.onclick = open;
   box.querySelector(".x").onclick = function () { box.classList.remove("on"); fab.classList.remove("hide"); };
 })();
+
+/* 뒤로 가기 = 열린 창만 닫기 (12-03 대표님 "뒤로 가기 누르면 해당 창만 지워지고 메인 화면이 나왔으면")
+ * 상담 창(.rm-sheet)·AI 채팅(.rm-ai)이 열리면 방문 기록에 한 칸을 넣고, 뒤로 가기를 누르면 그 칸만 빠지면서 창을 닫는다. */
+(function () {
+  if (!window.history || !history.pushState || !window.MutationObserver) return;
+  var pushed = false;
+  function els() { return [].slice.call(document.querySelectorAll(".rm-sheet, .rm-ai")); }
+  function anyOn() { return els().some(function (e) { return e.classList.contains("on"); }); }
+  function sync() {
+    var on = anyOn();
+    if (on && !pushed) { pushed = true; try { history.pushState({ rmov: 1 }, ""); } catch (e) { pushed = false; } }
+    else if (!on && pushed) { pushed = false; try { history.back(); } catch (e) {} }  // × 로 닫았으면 넣어 둔 칸을 뺀다
+  }
+  window.addEventListener("popstate", function () {
+    if (!pushed) return;
+    pushed = false;
+    els().forEach(function (e) { e.classList.remove("on"); });
+    var fab = document.querySelector(".rm-ai-fab"); if (fab) fab.classList.remove("hide");
+  });
+  function start() { new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true }); }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
