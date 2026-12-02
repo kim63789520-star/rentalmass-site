@@ -525,3 +525,42 @@ body.rm-main { --rm-red: #f26b3a; --rm-bg: #fff7f3; }
 body.rm-main .rm-find, body.rm-main.lq-open .rm-find { padding-left: 0; padding-right: 0; }
 @media (max-width: 768px) { .rm-main .bc-sangjo b { font-size: 12px; } .rm-main .bc-sangjo small { font-size: 9px; } }
 body.rm-main .rm-find { max-width: none !important; }
+
+/* 12-03 대표님 시안 — PC 아래 상담 바를 떠 있는 알약 모양으로: 번호 · 이름 · 연락처 · 동의 · 신청하기(주황) · 카톡 상담(노랑) */
+@media (min-width: 769px) {
+  .askbar { left: 50%; right: auto; bottom: 10px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 1262px; border-radius: 44px;
+    background: #2b2b2b; box-shadow: 0 12px 32px rgba(0, 0, 0, .30); padding-bottom: 0; }
+  .ab-in { max-width: none; padding: 10px 38px; gap: 10px; justify-content: space-between; }
+  .ab-tel { margin-right: 6px; gap: 10px; }
+  .ab-tel small { display: none; }
+  .ab-tel i { font-size: 24px; color: #f26b3a; }
+  .ab-tel b { font-size: 27px; font-weight: 700; }
+  .ab-form { flex: 1; justify-content: flex-end; gap: 10px; }
+  .ab-form input[type=text], .ab-form input[type=tel] { height: 58px; border-radius: 6px; font-size: 18px; }
+  .ab-form input[name=name] { width: 216px; } .ab-form input[name=tel] { width: 230px; }
+  .ab-ok { font-size: 17px; font-weight: 500; color: #fff; margin: 0 14px; gap: 10px; }
+  .ab-ok input { width: 22px; height: 22px; }
+  .ab-ok a { font-size: 12px; padding: 2px 7px; }
+  .ab-form button { height: 58px; min-width: 138px; padding: 0 22px; border-radius: 6px; font-size: 18px; }
+  .ab-kk { height: 58px; padding: 0 20px; border: 0; border-radius: 6px; background: #fee500; color: #16181d !important; font-size: 18px; font-weight: 700; }
+  .ab-kk:hover { background: #f3d900; }
+  .ab-kk i { color: #3c1e1e; }
+  .mf { padding-bottom: 130px; }
+}
+@media (min-width: 769px) and (max-width: 1240px) {
+  .ab-in { padding: 8px 24px; } .ab-tel b { font-size: 21px; } .ab-form input[name=name] { width: 120px; } .ab-form input[name=tel] { width: 160px; }
+  .ab-form input[type=text], .ab-form input[type=tel], .ab-form button, .ab-kk { height: 48px; font-size: 15px; } .ab-form button { min-width: 100px; padding: 0 14px; }
+  .ab-ok { font-size: 14px; margin: 0 6px; } .ab-ok a { display: none; } .ab-kk { padding: 0 14px; }
+}
+@media (min-width: 769px) and (max-width: 1000px) { .ab-tel b { display: none; } }
+@media (min-width: 769px) {
+  .ab-ok span { display: inline !important; }
+  .ab-tel b { font-size: 25px; white-space: nowrap; }
+  .ab-form { flex: 0 1 auto; }
+  .ab-form input[name=name] { width: 170px; } .ab-form input[name=tel] { width: 200px; }
+  .ab-ok { margin: 0 8px; }
+}
+@media (min-width: 769px) and (max-width: 1240px) {
+  .ab-tel b { font-size: 20px; } .ab-form input[name=name] { width: 110px; } .ab-form input[name=tel] { width: 150px; } .ab-ok { margin: 0 4px; }
+}
+@media (min-width: 769px) and (max-width: 1040px) { .ab-tel b { display: none; } .ab-ok span { font-size: 13px; } }

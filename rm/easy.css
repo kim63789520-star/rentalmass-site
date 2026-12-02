@@ -409,3 +409,26 @@ html body input.rm-tel:focus, html body input.rm-name:focus { border-color: var(
 .rm-sheet:not(.ap) .rm-btn { height: 54px; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; border-radius: 10px; margin-top: 6px; }
 .rm-sheet:not(.ap) .rm-note { margin: 12px 0 0; font-size: 12.5px; color: #98a2b3; line-height: 1.65 !important; }
 .rm-sheet:not(.ap) .rm-call { margin: 0 0 16px; }
+
+/* 12-03 대표님 시안 — 아래 바 4칸(전화·카톡·AI상담·접수신청) + 초록 AI 상담 버튼 */
+.rm-bottom { border-top: 1px solid #e9eaee; box-shadow: 0 -6px 18px rgba(0, 0, 0, .10); }
+.rm-bottom.ai4 { grid-template-columns: 1fr 1fr 1fr 1.2fr; }
+.rm-bottom .rm-b-tel { background: #fff; color: #16181d; }
+.rm-bottom .rm-b-kakao { background: #fee500; color: #16181d; }
+.rm-bottom .rm-b-ai { background: #22262e; color: #fff; gap: 8px; }
+.rm-bottom .rm-b-ask { background: #f26b3a; color: #fff; }
+.rm-b-ai .d, .rm-ai-fab em .d { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .28); flex: none; animation: rmLive 2s ease-out infinite; }
+@keyframes rmLive { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); } 100% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } }
+@media (prefers-reduced-motion: reduce) { .rm-b-ai .d, .rm-ai-fab em .d { animation: none; } }
+@media (max-width: 380px) { .rm-bottom.ai4 a, .rm-bottom.ai4 button { font-size: 16px; padding-left: 4px; padding-right: 4px; } }
+.rm-ai-fab { height: 66px; padding: 0 26px 0 20px; gap: 10px; border-radius: 33px; background: #10b08a; font-size: 22px; font-weight: 800; letter-spacing: -0.3px;
+  box-shadow: 0 10px 26px rgba(16, 176, 138, .38); transition: transform .15s, background .15s; }
+.rm-ai-fab:hover { background: #0c9c7a; transform: translateY(-2px); }
+.rm-ai-fab em { position: absolute; right: 6px; top: -22px; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px;
+  background: #10b08a; color: #fff; font-style: normal; font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 0, 0, .14); }
+.rm-ai-fab em .d { width: 7px; height: 7px; background: #fff; box-shadow: none; animation: none; }
+body.rm-ai-inbar .rm-ai-fab { display: none; }
+@media (min-width: 769px) {
+  body.rm-main.rm-ai-inbar .rm-ai-fab:not(.hide) { display: flex; }
+}
+@media (min-width: 769px) and (max-width: 1700px) { body.rm-main .rm-ai-fab { bottom: 96px; } }

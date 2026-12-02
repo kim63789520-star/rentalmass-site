@@ -402,7 +402,7 @@
   function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   var fab = mk("button", "rm-ai-fab"); fab.type = "button"; fab.setAttribute("aria-label", "AI 상담 열기");
-  fab.innerHTML = '<span class="d"></span>AI 상담';
+  fab.innerHTML = '<em><span class="d"></span>실시간</em><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.5 3 10.9c0 2.5 1.3 4.700 3.300 6.100L5.500 21l4.200-2.300c.700.100 1.500.200 2.300.200 5.100 0 9-3.500 9-7.900S17.100 3 12 3zm-4 9.200a1.300 1.300 0 110-2.600 1.300 1.300 0 010 2.600zm4 0a1.300 1.300 0 110-2.600 1.300 1.300 0 010 2.600zm4 0a1.300 1.300 0 110-2.600 1.300 1.300 0 010 2.600z"/></svg>AI 상담';
   var box = mk("section", "rm-ai"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "AI 렌탈 상담");
   box.innerHTML = '<header><div><b>AI 렌탈 상담</b><small>24시간 · 정확한 조건은 담당자가 확인해 드려요</small></div>' +
     '<button type="button" class="x" aria-label="닫기">×</button></header>' +
@@ -411,6 +411,13 @@
     '<form><input type="text" maxlength="300" placeholder="궁금한 걸 물어보세요" aria-label="질문"><button type="submit">보내기</button></form>' +
     '<p class="ft">AI가 답합니다. 개인정보(주민번호·카드)는 적지 마세요.</p>';
   document.body.appendChild(fab); document.body.appendChild(box);
+  // 12-03 대표님 시안: 아래 바가 있는 화면(휴대폰·상세)은 AI 상담을 바 안 한 칸으로 — 떠 있는 버튼이 화면을 가리지 않게
+  var bar = document.querySelector(".rm-bottom");
+  if (bar) {
+    var cell = mk("button", "rm-b-ai"); cell.type = "button"; cell.innerHTML = '<span class="d"></span>AI상담';
+    bar.insertBefore(cell, bar.querySelector(".rm-b-ask")); bar.classList.add("ai4");
+    document.body.classList.add("rm-ai-inbar"); cell.onclick = function () { open(); };
+  }
   var log = box.querySelector(".log"), qk = box.querySelector(".qk"), form = box.querySelector("form"), inp = form.querySelector("input");
 
   function goApply() {  // 모바일은 채팅이 화면을 덮으니 닫고 상담 창
