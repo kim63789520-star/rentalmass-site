@@ -16,3 +16,4 @@
 ## 상담·비교
 - [렌탈몰라 첫 화면](https://rentalmass.co.kr/): 렌탈 요금 비교·상담 신청
 - [제휴카드 할인 안내](https://rentalmass.co.kr/card.html): 렌탈사별 제휴카드 할인
+- [사업자·대량 렌탈](https://rentalmass.co.kr/business.html): 업소용 가전 렌탈 상품과 대량 렌탈 견적 문의

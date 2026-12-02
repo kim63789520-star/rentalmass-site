@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/css/common.css?ver=7">
   <link rel="stylesheet" href="/css/pretendard/static/pretendard-subset.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-  <link rel="stylesheet" href="/rm/easy.css?v=202612021645">
+  <link rel="stylesheet" href="/rm/easy.css?v=202612021912">
   <style>
     body { background-color: #f8f9fa; color: #222; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -0.2px; line-height: 1.5; }  /* 11-27 대표님 "글씨체 없어보여" → 프리텐다드 */
     .dt-wrap { max-width: 1040px; margin: 0 auto; padding: 16px 16px 80px; }
@@ -146,22 +146,81 @@
     .dt-trust-card b { display: block; font-size: 13px; margin-bottom: 4px; color: #0f172a; }
     .dt-trust-card p { font-size: 11px; color: #64748b; line-height: 1.35; margin: 0; }
 
+    /* 12-02 빌리고 비교 뒤 보강 — 머리 검색·품목 줄 · 붙는 탭 · 같은 모델 다른 렌탈사 · 추천 상품 · 자주 묻는 질문 */
+    html { scroll-behavior: smooth; }
+    .dt-nav { flex-wrap: wrap; gap: 10px; position: static; width: auto; height: auto; }  /* 원본 몰 common.css 의 header{position:fixed;width:100%} 가 걸려 화면 위에 떠서 탭·검색과 겹쳤다 */
+    .dt-search { flex: 1 1 260px; max-width: 440px; display: flex; border: 1.5px solid #1e3a8a; border-radius: 99px; overflow: hidden; background: #fff; }
+    .dt-search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 9px 16px; font-size: 14px; font-family: inherit; background: transparent; }
+    .dt-search button { border: 0; background: transparent; color: #1e3a8a; padding: 0 16px; font-size: 15px; cursor: pointer; }
+    .dt-menu { display: flex; gap: 6px; overflow-x: auto; margin: -6px 0 16px; padding-bottom: 4px; scrollbar-width: none; }
+    .dt-menu::-webkit-scrollbar { display: none; }
+    .dt-menu a { flex: 0 0 auto; font-size: 13.5px; color: #334155; text-decoration: none; padding: 7px 13px; border-radius: 99px; background: #fff; border: 1px solid #e2e8f0; }
+    .dt-menu a:hover { border-color: #1e3a8a; color: #1e3a8a; }
+    .dt-menu a.biz { color: #c2410c; border-color: #fed7aa; background: #fff7ed; font-weight: 700; }
+    @media (max-width: 640px) { .dt-search { order: 3; flex-basis: 100%; max-width: none; } }
+    .dt-term[hidden], .dt-tabs a[hidden] { display: none; }
+    .dt-cardrow b { color: #ea580c; font-size: 16px; font-weight: 800; }
+    .dt-cardrow small { color: #94a3b8; }
+    .dt-tabs { position: sticky; top: 0; z-index: 60; display: flex; gap: 4px; background: #0f172a; border-radius: 12px; padding: 5px; margin-top: 24px; }
+    .dt-tabs a { flex: 1; text-align: center; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 4px; border-radius: 8px; white-space: nowrap; }
+    .dt-tabs a.on { background: #fff; color: #0f172a; font-weight: 800; }
+    @media (max-width: 480px) { .dt-tabs a { font-size: 12.5px; padding: 9px 2px; } }
+    #dt-cmp, #dt-rec, #dt-detail, #dt-faq { scroll-margin-top: 64px; }
+    .dt-same { border-top: 1px solid #e5e7eb; padding: 16px 4px 2px; }
+    .dt-same h3 { font-size: 14px; font-weight: 800; color: #0f172a; margin: 0 0 4px; }
+    .dt-same > p { font-size: 12px; color: #64748b; margin: 0 0 10px; }
+    .dt-same a { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 13px 14px; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: #0f172a; margin-top: 8px; }
+    .dt-same a:hover { border-color: #f26b3a; }
+    .dt-same b { font-size: 15px; font-weight: 700; }
+    .dt-same b span { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 700; color: #ea580c; background: #fff4ec; border-radius: 6px; padding: 2px 7px; }
+    .dt-same em { font-style: normal; font-size: 16px; font-weight: 800; }
+    .dt-same em small { font-size: 12px; font-weight: 400; color: #6b7280; margin-right: 6px; }
+    .dt-same i { font-style: normal; font-size: 13px; color: #f26b3a; font-weight: 700; white-space: nowrap; }
+    .dt-rec, .dt-faq { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-top: 24px; }
+    .dt-rec h2, .dt-faq h2 { font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 4px; }
+    .dt-rec > p { font-size: 12px; color: #64748b; margin: 0 0 14px; }
+    .dt-rec-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .dt-rec-list a { display: flex; flex-direction: column; border: 1px solid #eef2f6; border-radius: 12px; overflow: hidden; text-decoration: none; color: #0f172a; background: #fff; }
+    .dt-rec-list a:hover { border-color: #f26b3a; }
+    .dt-rec-list img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
+    .dt-rec-list span { padding: 8px 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+    .dt-rec-list small { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dt-rec-list b { font-size: 13px; font-weight: 600; line-height: 1.35; height: 35px; overflow: hidden; word-break: keep-all; }
+    .dt-rec-list em { font-style: normal; font-size: 15px; font-weight: 800; margin-top: 4px; }
+    .dt-rec-list em { white-space: nowrap; }
+    .dt-rec-list em i { display: block; font-style: normal; font-size: 11px; font-weight: 400; color: #6b7280; }
+    @media (max-width: 860px) { .dt-rec { padding: 18px 12px; } .dt-rec-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .dt-rec-list a { flex: 0 0 138px; scroll-snap-align: start; } }
+    .dt-faq details { border-top: 1px solid #e5e7eb; }
+    .dt-faq details:first-of-type { margin-top: 12px; }
+    .dt-faq summary { cursor: pointer; list-style: none; padding: 15px 28px 15px 2px; font-size: 15px; font-weight: 700; color: #0f172a; position: relative; word-break: keep-all; }
+    .dt-faq summary::-webkit-details-marker { display: none; }
+    .dt-faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; font-weight: 400; color: #94a3b8; }
+    .dt-faq details[open] summary::after { content: "−"; }
+    .dt-faq details p { margin: 0; padding: 0 2px 16px; font-size: 14px; color: #475569; line-height: 1.65; word-break: keep-all; }
+    .dt-faq details a { color: #2563eb; }
+    @media (max-width: 640px) { .dt-faq { padding: 18px 14px; } .dt-same a { grid-template-columns: 1fr auto; } .dt-same i { grid-column: 1 / -1; } }
+
     .dt-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.6; }
     .dt-footer b { color: #334155; }
     .dt-footer a { color: #64748b; text-decoration: underline; }
   </style>
-  <script src="/rm/src.js?v=202612021645"></script>
+  <script src="/rm/src.js?v=202612021912"></script>
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'1612056800649940');fbq('init','1612056800649940');fbq('track','PageView');</script>
 </head>
 <body>
 <div class="dt-wrap">
   <header class="dt-nav">
     <a href="/" class="dt-logo"><i class="fas fa-boxes-stacked"></i> 렌탈몰라</a>
+    <form class="dt-search" action="/find.html" method="get" role="search">
+      <input name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="다른 상품 찾기 · 예) 안마의자 월 5만 원 이하" aria-label="검색">
+      <button type="submit" aria-label="찾기"><i class="fas fa-magnifying-glass"></i></button>
+    </form>
     <div class="dt-nav-links">
       <a href="/" class="dt-btn-home"><i class="fas fa-home"></i> 홈</a>
       <a href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener" class="dt-btn-kakao-top"><i class="fas fa-comment"></i> 카톡 상담</a>
     </div>
   </header>
+  <nav class="dt-menu" aria-label="품목"><a href="/list.html?cate_code=1000110009">냉난방기</a><a href="/list.html?cate_code=1000310001">TV·디지털</a><a href="/list.html?cate_code=1000110003">세탁가전</a><a href="/list.html?cate_code=1000210001">냉장가전</a><a href="/list.html?cate_code=1000210010">정수기</a><a href="/list.html?cate_code=1000110001">공기청정기</a><a href="/list.html?cate_code=1000110007">청소기</a><a href="/list.html?cate_code=1000210005">주방가전</a><a href="/list.html?cate_code=1000610002">안마의자</a><a href="/list.html?cate_code=1000410001">침대·소파</a><a href="/list.html?cate_code=1000310002">PC·노트북</a><a class="biz" href="/business.html">사업자 렌탈</a></nav>
 
   <div class="dt-bread" id="dt-bread">
     <a href="/">홈</a> <span>›</span> <a href="/list.html" id="dt-bread-cat">전체상품</a> <span>›</span> <span id="dt-bread-name">상품 상세</span>
@@ -192,11 +251,11 @@
           <span>의무 사용 약정</span>
           <span id="dt-term-val">60개월</span>
         </div>
-        <div class="dt-term" style="margin-top: 4px;">
-          <span>제휴카드 추가할인</span>
-          <span style="color: #2563eb; font-weight: 600;">전월 실적 시 최대 할인</span>
+        <div class="dt-term dt-cardrow" id="dt-card-row" style="margin-top: 4px;" hidden>
+          <span>제휴카드 할인 시 <small>(전월 실적 채운 달)</small></span>
+          <b id="dt-card-val"></b>
         </div>
-        <p class="dt-price-notice">* 카드 할인 전 기본 월 요금 · <span id="dt-today"></span> 기준 · 렌탈사 및 약정기간에 따라 달라질 수 있습니다.</p>
+        <p class="dt-price-notice">* 위 금액은 카드 할인 전 기본 월 요금 · <span id="dt-today"></span> 기준 · 렌탈사 및 약정기간에 따라 달라질 수 있습니다.</p>
       </div>
 
       <div class="dt-actions">
@@ -220,6 +279,9 @@
     <button type="button" class="dt-card-x" aria-label="닫기">×</button>
     <div class="dt-card-body"></div>
   </div></div>
+  <nav class="dt-tabs" id="dt-tabs" aria-label="이 상품 바로가기">
+    <a href="#dt-cmp" class="on">렌탈사 비교</a><a href="#dt-rec">추천 상품</a><a href="#dt-detail">상세정보</a><a href="#dt-faq">자주 묻는 질문</a>
+  </nav>
   <section class="dt-cmp" id="dt-cmp" hidden>
     <h2>렌탈사 비교</h2>
     <p class="dt-cmp-sub">같은 모델도 렌탈사마다 월 요금과 가입 가능 나이가 다릅니다. 약정 기간별 월 요금과 제휴카드 할인 시 요금입니다(카드 할인은 전월 실적 조건).</p>
@@ -247,11 +309,26 @@
     </div>
   </section>
 
-  <!-- 안심 서비스 안내 -->
+  <section class="dt-rec" id="dt-rec" hidden>
+    <h2>이 상품과 같이 보는 상품</h2>
+    <p>같은 품목에서 월 요금이 비슷한 상품입니다.</p>
+    <div class="dt-rec-list" id="dt-rec-list"></div>
+  </section>
+
   <!-- 상세정보 이미지 (R2) -->
   <section class="dt-detail" id="dt-detail" hidden>
     <h2>상세정보</h2>
     <div class="dt-detail-imgs" id="dt-detail-imgs"></div>
+  </section>
+
+  <section class="dt-faq" id="dt-faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>카드 할인 시 요금은 누구나 받을 수 있나요?</summary><p>렌탈사 제휴카드로 렌탈료를 자동이체하고, 그 카드의 전월 실적을 채운 달에만 적용되는 금액입니다. 실적을 채우지 못한 달은 기본 월 렌탈료가 청구됩니다. 카드별 실적 기준은 렌탈사 비교의 '제휴카드 보기'나 <a href="/card.html">제휴카드 할인 안내</a>에서 확인하실 수 있어요.</p></details>
+    <details><summary>같은 모델인데 렌탈사마다 요금이 왜 다른가요?</summary><p>렌탈사마다 약정 기간, A/S 기간, 제휴카드, 관리 서비스가 달라서입니다. 월 요금만 보지 마시고 약정 기간을 곱한 총액과 A/S 조건을 함께 비교해 보세요.</p></details>
+    <details><summary>약정 기간 안에 해지하면 어떻게 되나요?</summary><p>의무 사용 기간 안에 해지하면 위약금이나 회수 비용이 생길 수 있습니다. 기준은 렌탈사와 상품마다 달라서, 계약 전에 해당 렌탈사 약관 기준으로 안내해 드립니다.</p></details>
+    <details><summary>누구나 가입할 수 있나요?</summary><p>렌탈사마다 가입 가능 나이가 다르고, 계약 전에 렌탈사의 심사가 있습니다. 위 렌탈사 비교의 '가입가능연령'을 먼저 확인해 보시고, 조건이 애매하면 상담 때 함께 확인해 드립니다.</p></details>
+    <details><summary>상담을 신청하면 바로 계약되나요?</summary><p>아니요. 이름과 번호를 남기시면 김다혜 매니저가 확인 후 연락드려 요금과 조건을 안내합니다. 안내를 듣고 결정하시면 되고, 계약과 설치·A/S는 해당 렌탈사가 진행합니다.</p></details>
+    <details><summary>설치까지 얼마나 걸리나요?</summary><p>설치·배송 일정은 렌탈사와 지역, 재고에 따라 달라집니다. 접수 후 렌탈사 일정이 잡히는 대로 안내해 드립니다.</p></details>
   </section>
 
   <div class="dt-trust-cards">
@@ -269,9 +346,9 @@
 </div>
 
 <script src="/js/jquery.min.js"></script>
-<script src="/config.js?v=202612021645"></script>
-<script src="/rm/shim.js?v=202612021645"></script>
-<script src="/rm/easy.js?v=202612021645"></script>
+<script src="/config.js?v=202612021912"></script>
+<script src="/rm/shim.js?v=202612021912"></script>
+<script src="/rm/easy.js?v=202612021912"></script>
 <script>
 (function() {
   var params = new URLSearchParams(location.search);
@@ -290,8 +367,12 @@
 
   function won(n) { return Number(n || 0).toLocaleString("ko-KR"); }
 
-  fetch("/rm/data/items.json").then(function(r) { return r.json(); }).then(function(items) {
-    var it = items[itemNo];
+  fetch("/rm/data/item/" + encodeURIComponent(itemNo) + ".json").then(function(r) {
+    if (!r.ok) throw new Error("no item file");
+    return r.json();
+  }).catch(function() {  // 상품 파일이 없으면 예전처럼 전체 목록에서 찾는다
+    return fetch("/rm/data/items.json").then(function(r) { return r.json(); }).then(function(items) { return items[itemNo]; });
+  }).then(function(it) {
     if (!it) {
       document.getElementById("dt-name").textContent = "상품 정보를 찾을 수 없습니다.";
       return;
@@ -325,6 +406,11 @@
     });
     document.getElementById("dt-fee").innerHTML = won(it.RentalFee) + "<small>원</small>";
     document.getElementById("dt-term-val").textContent = it.DutyUsePeriod ? it.DutyUsePeriod + "개월" : "상담 시 안내";
+    var disc = Number(it.MaxDiscountAmount || 0), fee0 = Number(it.RentalFee || 0);
+    if (disc > 0 && disc <= fee0) {
+      document.getElementById("dt-card-val").textContent = "월 " + won(fee0 - disc) + "원";
+      document.getElementById("dt-card-row").hidden = false;
+    }
 
     var imgPath = it.Image1 || "";
     if (imgPath.startsWith("flow/")) {
@@ -338,14 +424,16 @@
     var offers = (it.Offers && it.Offers.length) ? it.Offers : [[it.BrandName, Number(it.RentalFee)]];
     var esc = function(s) { return String(s).replace(/[&<>"]/g, function(c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
     // 렌탈사 비교 — 빌리고 비교표와 같은 3단 (로고·이름·제휴카드 | 기간별 월 렌탈료·카드 할인시 | A/S·가입 나이·렌탈 신청) (10-27 대표님 "빌리고랑 똑같이")
-    var low = Math.min.apply(null, offers.map(function(o) { return Number(o[1]) || 1e9; }));
+    var same = it.Same || [];
+    var low = Math.min.apply(null, offers.map(function(o) { return Number(o[1]) || 1e9; }).concat(same.map(function(x) { return Number(x[1]) || 1e9; })));
+    var many = offers.length + same.length > 1;
     document.getElementById("dt-cmp-list").innerHTML = offers.map(function(o, i) {
       var terms = (o[2] && o[2].length) ? o[2] : [[Number(it.DutyUsePeriod) || 0, o[1], null, ""]];
       return '<div class="dt-cmp-row">' +
         '<div class="dt-cmp-co">' + (o[5] ? '<img src="/rm/logos/' + esc(o[5]) + '" alt="">' : '') +
           '<div class="dt-cmp-name">' + esc(o[0]) + '</div>' +
           (o[4] ? '<button type="button" class="dt-card-btn" data-card="' + esc(o[4]) + '">제휴카드 보기 ›</button>' : '') +
-          (offers.length > 1 && Number(o[1]) === low ? '<span class="dt-cmp-best">● 최저가</span>' : '') + '</div>' +
+          (many && Number(o[1]) === low ? '<span class="dt-cmp-best">● 최저가</span>' : '') + '</div>' +
         '<div class="dt-cmp-terms">' + terms.map(function(t) {
           var card = t[2] != null && t[2] < t[1];
           return '<div class="dt-cmp-term"><b>' + (t[0] ? t[0] + '개월' : esc(t[3] || '')) + '</b><div class="dt-cmp-prc">' +
@@ -357,8 +445,20 @@
           '<dl><dt>가입가능연령</dt><dd>' + esc(AGE[o[0]] || "상담 시 확인해 드려요") + '</dd></dl>' +
           '<button type="button" class="dt-cmp-btn' + (offers.length === 1 || Number(o[1]) === low ? ' best' : '') + '" data-i="' + i + '">' +
           '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.8 2.7L16.2 9.5"/></svg>렌탈 신청</button></div></div>';
-    }).join("");
+    }).join("") + (same.length ? '<div class="dt-same"><h3>같은 모델, 다른 렌탈사</h3><p>이 모델은 아래 렌탈사에서도 취급합니다. 누르면 그 렌탈사 조건으로 넘어갑니다.</p>' +
+      same.map(function(x) {
+        return '<a href="/detail.html?item=' + encodeURIComponent(x[3]) + '"><b>' + esc(x[0]) + (Number(x[1]) === low ? '<span>최저가</span>' : '') + '</b>' +
+          '<em><small>' + (x[2] ? x[2] + '개월 · ' : '') + '월</small>' + won(x[1]) + '<small style="margin:0 0 0 1px">원</small></em><i>조건 보기 ›</i></a>';
+      }).join("") + '</div>' : '');
     document.getElementById("dt-cmp").hidden = false;
+    // 추천 상품 — 같은 품목, 요금 가까운 순 (build_item_files)
+    if (it.Rec && it.Rec.length) {
+      document.getElementById("dt-rec-list").innerHTML = it.Rec.map(function(r) {
+        return '<a href="/detail.html?item=' + encodeURIComponent(r[0]) + '"><img loading="lazy" src="/' + esc(r[5]) + '" alt=""><span><small>' + esc(r[2] || "") +
+          '</small><b>' + esc(r[1]) + '</b><em>월 ' + won(r[3]) + '원' + (r[4] ? '<i>' + r[4] + '개월</i>' : '') + '</em></span></a>';
+      }).join("");
+      document.getElementById("dt-rec").hidden = false;
+    }
     // 제휴카드 보기 — 빌리고 제휴카드 안내 그대로 (10-27 대표님)
     Array.prototype.forEach.call(document.querySelectorAll(".dt-card-btn"), function(b) {
       b.onclick = function() {
@@ -414,6 +514,18 @@
         m.hidden = false;
       };
     });
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("#dt-tabs a"));
+    tabs.forEach(function(a) { var t = document.querySelector(a.getAttribute("href")); a.hidden = !t || t.hidden; });
+    var onScroll = function() {
+      var cur = null;
+      tabs.forEach(function(a) {
+        if (a.hidden) return;
+        if (document.querySelector(a.getAttribute("href")).getBoundingClientRect().top < 120) cur = a;
+      });
+      tabs.forEach(function(a) { a.classList.toggle("on", a === (cur || tabs[0])); });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     document.getElementById("dt-ask-btn").onclick = function() {
       if (window.RM_OPEN) {
