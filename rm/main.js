@@ -8,8 +8,23 @@
     cur = (i + n) % n;
     track.style.transform = "translateX(" + (-100 * cur) + "%)";
     dots.forEach(function (d, k) { d.classList.toggle("on", k === cur); });
+    playVideo();
   }
-  function auto() { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 5000); }
+  // 겨울 영상 배너(12-02): 보이는 장의 영상만 받아서 튼다. 휴대폰(768px 이하)·데이터 절약·움직임 줄이기 설정이면 정지 사진만.
+  var slidesEl = track ? [].slice.call(track.children) : [];
+  var noVideo = window.innerWidth <= 768 || (navigator.connection && navigator.connection.saveData) ||
+    (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function playVideo() {
+    slidesEl.forEach(function (el, k) {
+      var v = el.querySelector("video");
+      if (!v) return;
+      if (k === cur && !noVideo) {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) v.pause();
+    });
+  }
+  function auto() { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 6500); }
   if (n) {
     go(0); auto();
     document.getElementById("heroPrev").onclick = function () { go(cur - 1); auto(); };
