@@ -327,3 +327,24 @@ a.rq-bulk { display: flex; align-items: center; justify-content: center; text-de
 .bz-form label { display: block; }
 .bz-form label input[type=text], .bz-form label input[type=tel], .bz-form label input[type=email], .bz-form label textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 7px; }
 .bz-form label.bz-ok { display: flex; }
+/* 12-02 품목 줄 위 구분 줄 — 가정용 렌탈 | 사업자 렌탈 | 대량 렌탈 문의 */
+.mh-seg { border-top: 1px solid var(--line); }
+.mh-seg .w { display: flex; gap: 28px; align-items: center; height: 46px; }
+.mh-seg a { position: relative; font-size: 16px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; padding: 11px 0; }
+.mh-seg a:hover { color: var(--acc); }
+.mh-seg a.on { color: var(--acc); }
+.mh-seg a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--acc); }
+.mh-seg a:last-child { font-size: 14px; font-weight: 600; color: var(--sub); }
+.mh-cat { border-top: 0; }
+.mh-cat .w { height: 46px; }
+@media (max-width: 860px) {
+  .mh-seg .w { height: 40px; gap: 20px; padding: 0 16px; }
+  .mh-seg a { font-size: 15px; padding: 9px 0; }
+  .mh-seg a:last-child { font-size: 13px; }
+}
+/* 12-02 로고 — 기성 아이콘(상자) 대신 직접 그린 말풍선 물음표 마크 + 글자 (대표님 "로고 모양도 바꿔") */
+.mh-logo { gap: 9px; }
+.mh-logo .lg-mark { width: 32px; height: 32px; flex: none; }
+.mh-logo .lg-word { letter-spacing: -0.8px; }
+.mh-logo .lg-word b { color: var(--acc); font-weight: 800; }
+@media (max-width: 860px) { .mh-logo .lg-mark { width: 26px; height: 26px; } }
