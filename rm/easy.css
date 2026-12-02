@@ -475,3 +475,22 @@ body.rm-ai-inbar .rm-ai-fab { display: none; }
 .rm-lcmp .pc-nt { display: block; margin-top: 8px; font-size: 12px; color: #8a8f98; line-height: 1.5; }
 .rm-lcmp .pc-nt b { color: #e2541f; font-weight: 700; }
 li.rm-has-cmp .list_info { display: none !important; }
+
+/* 12-03 셀프 가입 — 단계 표시 · 순서 안내 · 이전/신청 버튼 */
+.rm-st { display: flex; gap: 6px; list-style: none; margin: 14px 0 2px; padding: 0; }
+.rm-st li { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #9aa2ae; padding-bottom: 8px; border-bottom: 3px solid #e5e7eb; white-space: nowrap; }
+.rm-st li i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: #e5e7eb; color: #fff; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; line-height: 1; }
+.rm-st li.on { color: var(--rm-ink); border-color: #f26b3a; } .rm-st li.on i { background: #f26b3a; }
+.rm-st li.ok { color: #6b7078; border-color: #f7b79f; } .rm-st li.ok i { background: #f7b79f; }
+.rm-how { list-style: none; margin: 14px 0 16px; padding: 14px 16px; background: #f8f9fb; border-radius: 12px; display: grid; gap: 10px; }
+.rm-how li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--rm-ink); line-height: 1.45; }
+.rm-how li b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--rm-ink); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.rm-how li small { margin-left: auto; font-size: 12px; color: #f26b3a; font-weight: 700; white-space: nowrap; }
+.rm-safe { margin: 12px 0 0; font-size: 12.5px; color: #6b7078; line-height: 1.5; padding-left: 10px; border-left: 3px solid #e5e7eb; }
+.rm-two { display: flex; gap: 8px; }
+.rm-two .rm-back { flex: 0 0 84px; height: 54px; border: 1px solid #d5d9df; background: #fff; color: var(--rm-ink); border-radius: 12px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.rm-two .rm-btn { flex: 1; }
+.rm-sheet.ap .rm-btn { background: #f26b3a; }
+.rm-sheet.ap .rm-box { max-height: calc(100dvh - 24px); overflow-y: auto; }
+@media (max-width: 480px) { .rm-st li { font-size: 12px; gap: 4px; } }
+.rm-two .rm-back { display: flex !important; align-items: center; justify-content: center; line-height: 1 !important; }

@@ -52,7 +52,11 @@
 
   function send(f) {
     var lines = ["[렌탈몰라] 상담 신청", "이름: " + (f.name || "(미입력)"), "연락처: " + fmtTel(f.tel)];
+    if (f.self) lines.push("구분: 셀프 가입 신청서");
     if (f.time) lines.push("통화 가능: " + f.time);
+    if (f.birth) lines.push("출생연도: " + f.birth);
+    if (f.pay) lines.push("납부 방법: " + f.pay);
+    if (f.when) lines.push("희망 설치: " + f.when);
     if (f.item && f.item.Pick) {  // 칸마다 한 줄 — 텔레그램에서 칸별로 눌러 복사 (중계 copyHtml_ · 10-27 대표님)
       lines.push("상품명: " + f.item.ItemName);
       if (f.item.ModelName) lines.push("모델명: " + f.item.ModelName);
@@ -89,7 +93,7 @@
 
   // 공통 제출: root 안의 .rm-tel · .rm-ok · .rm-msg · .rm-btn 을 읽는다
   function submit(root, extra, onDone) {
-    var tel = root.querySelector(".rm-tel").value, msg = root.querySelector(".rm-msg"), btn = root.querySelector(".rm-btn");
+    var tel = root.querySelector(".rm-tel").value, msg = root.querySelector(".rm-msg"), btn = root.querySelector(".rm-btn"), btn0 = btn.textContent;
     var ok = root.querySelector(".rm-ok");
     // 11-20 대표님: 접수 성공·막힘을 방문기록에 남긴다(번호는 안 남김) — 보람 config.js의 "제출 …"과 같은 꼴
     function vlog(why) { try { if (window.RM_VLOG) window.RM_VLOG("클릭:제출 " + why + " " + location.pathname); } catch (e) {} }
@@ -111,7 +115,7 @@
     btn.disabled = true; btn.textContent = "보내는 중…";
     send($.extend({ tel: tel, name: name }, extra())).then(function (r) { vlog("통과"); return onDone(r); }, function () {
       vlog("전송실패");
-      btn.disabled = false; btn.textContent = "상담 신청하기";
+      btn.disabled = false; btn.textContent = btn0;
       msg.textContent = "전송에 실패했습니다. 잠시 후 다시 시도하시거나 카톡으로 문의해 주세요.";
     });
   }
@@ -167,27 +171,61 @@
     sheet.classList.add("on");
     setTimeout(function () { var t = body.querySelector(".rm-name"); if (t && window.innerWidth > 768) t.focus(); }, 50);
   }
-  // 렌탈 신청서 — 상세 '렌탈 신청 → 기간 고르기' 다음 (10-27 대표님 "보람 신청서처럼 바꿔")
+  // 셀프 가입 — 상세 '셀프 가입 → 기간 고르기' 다음. 3단계(상품 확인 → 내 정보 → 접수) (12-03 대표님 "셀프가입 우리도 만들자")
+  // 옛 '렌탈 신청서'(10-27)를 단계형으로 바꾼 것. 주민번호·카드번호·계좌번호는 받지 않는다 — 본인확인·심사는 렌탈사가 직접.
   function openApply(it) {
-    body.innerHTML = '<h4 id="rm-sheet-t">렌탈신청을 위한 정보를 확인해 주세요</h4>' +
-      '<p class="rm-ap-h">상품정보</p>' +
-      '<div class="rm-ap-prod">' + (it.Img ? '<img src="' + esc(it.Img) + '" alt="">' : "") + "<div><small>" + esc(it.ModelName || "") + "</small>" +
-      "<b>" + esc(it.ItemName) + "</b><span>" + esc(it.BrandName) + " · 렌탈기간 " + esc(it.DutyUsePeriod) + "개월</span>" +
-      "<span>월 렌탈료 <em>" + won(it.RentalFee) + "원</em></span>" + (it.CardFee ? '<span class="c">카드할인시 <em>' + won(it.CardFee) + "원</em></span>" : "") + "</div></div>" +
-      '<p class="rm-ap-h">고객정보 <small>이름, 연락처 필수</small></p>' +
-      '<div class="rm-ap-f"><input class="rm-name" type="text" autocomplete="name" maxlength="20" placeholder="이름 (필수)">' +
-      '<input class="rm-tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="연락처 (필수)">' +
-      '<select class="rm-time w empty" onchange="this.classList.toggle(\'empty\',!this.value)"><option value="">상담 희망 시간 (선택)</option><option>바로 가능</option><option>오전</option><option>오후</option><option>저녁</option></select>' +
-      '<input class="rm-addr w" type="text" autocomplete="street-address" maxlength="80" placeholder="설치 주소 (선택)"></div>' +
-      AGREE + '<p class="rm-msg" aria-live="polite"></p>' +
-      '<button type="button" class="rm-btn">신청하기</button>' +
-      '<p class="rm-note">상담 신청만으로 가입되지 않습니다.</p>';
-    body.querySelector(".rm-btn").onclick = function () {
-      submit(body, function () {
-        return { name: body.querySelector(".rm-name").value.trim(), time: body.querySelector(".rm-time").value,
-                 addr: body.querySelector(".rm-addr").value.trim(), item: it, kinds: [], from: current.from || "렌탈 신청" };
-      }, function () { body.innerHTML = doneHTML(); });
+    var steps = function (n) {
+      return '<ol class="rm-st">' + ["상품 확인", "내 정보", "접수 완료"].map(function (t, k) {
+        return '<li class="' + (k + 1 < n ? "ok" : k + 1 === n ? "on" : "") + '"><i>' + (k + 1 < n ? "✓" : k + 1) + "</i>" + t + "</li>"; }).join("") + "</ol>";
     };
+    var prod = '<div class="rm-ap-prod">' + (it.Img ? '<img src="' + esc(it.Img) + '" alt="">' : "") + "<div><small>" + esc(it.ModelName || "") + "</small>" +
+      "<b>" + esc(it.ItemName) + "</b><span>" + esc(it.BrandName) + " · 렌탈기간 " + esc(it.DutyUsePeriod) + "개월</span>" +
+      "<span>월 렌탈료 <em>" + won(it.RentalFee) + "원</em></span>" + (it.CardFee ? '<span class="c">카드할인시 <em>' + won(it.CardFee) + "원</em></span>" : "") + "</div></div>";
+    var keep = {};
+    function step1() {
+      body.innerHTML = '<h4 id="rm-sheet-t">셀프 가입</h4>' + steps(1) + '<p class="rm-ap-h">고르신 상품</p>' + prod +
+        '<ul class="rm-how"><li><b>1</b>여기서 신청서를 직접 작성합니다 <small>1분</small></li>' +
+        "<li><b>2</b>담당자가 내용을 확인하고 렌탈사에 접수합니다</li>" +
+        "<li><b>3</b>렌탈사가 본인확인·심사 후 설치일을 잡아 드립니다</li></ul>" +
+        '<button type="button" class="rm-btn">다음 — 내 정보 적기</button>' +
+        '<p class="rm-note">' + FIT + "<br>신청서 작성만으로 계약되지 않습니다. 심사 결과에 따라 가입이 어려울 수 있어요.</p>";
+      body.querySelector(".rm-btn").onclick = step2;
+    }
+    function step2() {
+      var y = new Date().getFullYear(), ys = "";
+      for (var k = y - 19; k >= y - 85; k--) ys += "<option>" + k + "</option>";
+      body.innerHTML = '<h4 id="rm-sheet-t">셀프 가입</h4>' + steps(2) +
+        '<p class="rm-ap-h">계약하실 분 정보 <small>이름, 연락처 필수</small></p>' +
+        '<div class="rm-ap-f"><input class="rm-name" type="text" autocomplete="name" maxlength="20" placeholder="이름 (필수)">' +
+        '<input class="rm-tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="연락처 (필수)">' +
+        '<select class="rm-birth empty"><option value="">출생연도 (선택)</option>' + ys + "</select>" +
+        '<select class="rm-pay empty"><option value="">납부 방법 (선택)</option><option>카드 자동납부</option><option>계좌 자동이체</option><option>상담 때 결정</option></select>' +
+        '<input class="rm-addr w" type="text" autocomplete="street-address" maxlength="80" placeholder="설치 주소 (선택 · 동/호수는 통화 때 말씀하셔도 돼요)">' +
+        '<select class="rm-when w empty"><option value="">희망 설치 시기 (선택)</option><option>가능한 빨리</option><option>1주 안</option><option>2주 안</option><option>한 달 안</option><option>날짜 협의</option></select>' +
+        '<select class="rm-time w empty"><option value="">확인 전화 받기 좋은 시간 (선택)</option><option>바로 가능</option><option>오전</option><option>오후</option><option>저녁</option></select></div>' +
+        '<p class="rm-safe">주민번호·카드번호·계좌번호는 여기서 받지 않습니다. 본인확인 때 렌탈사가 직접 안내합니다.</p>' +
+        AGREE + '<p class="rm-msg" aria-live="polite"></p>' +
+        '<div class="rm-two"><button type="button" class="rm-back">이전</button><button type="button" class="rm-btn">셀프 가입 신청하기</button></div>';
+      [].forEach.call(body.querySelectorAll("select"), function (x) { x.onchange = function () { x.classList.toggle("empty", !x.value); }; });
+      ["name", "tel", "birth", "pay", "addr", "when", "time"].forEach(function (k) {
+        var x = body.querySelector(".rm-" + k); if (keep[k]) { x.value = keep[k]; x.classList.remove("empty"); }
+      });
+      function grab() { ["name", "tel", "birth", "pay", "addr", "when", "time"].forEach(function (k) { keep[k] = body.querySelector(".rm-" + k).value.trim(); }); }
+      body.querySelector(".rm-back").onclick = function () { grab(); step1(); };
+      body.querySelector(".rm-btn").onclick = function () {
+        grab();
+        submit(body, function () {
+          return { name: keep.name, time: keep.time, addr: keep.addr, birth: keep.birth, pay: keep.pay, when: keep.when, self: true,
+                   item: it, kinds: [], from: (current.from || "렌탈 신청") + " · 셀프 가입" };
+        }, function () {
+          body.innerHTML = '<h4 id="rm-sheet-t">셀프 가입</h4>' + steps(4) +
+            '<div class="rm-done"><div class="rm-ck">✓</div><b>셀프 가입 신청서가 접수되었습니다</b>' +
+            "<p>담당자가 내용을 확인한 뒤 남겨 주신 번호로 연락드립니다.<br>이후 렌탈사 본인확인·심사를 거쳐 설치일을 안내해 드려요.</p>" +
+            '<a class="rm-kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡으로 문의하기</a></div>';
+        });
+      };
+    }
+    step1();
     sheet.classList.add("on");
   }
   window.RM_OPEN = openSheet;
