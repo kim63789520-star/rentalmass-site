@@ -513,3 +513,33 @@
   function start() { new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true }); }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
+
+/* 목록 화면 카드에도 렌탈사별 요금 비교 상자 (12-03 대표님 "최저 몇 곳 ㄱㄱ") — /rm/data/cmp.json {상품번호: [개월, 렌탈사 수, 최저, 최고, [[렌탈사, 요금]...], 카드 할인 시]}
+ * 목록은 옛 화면이 그리는 카드라, 그려진 뒤에 상자만 끼워 넣는다(첫 화면 카드 .pc-cmp 와 같은 모양). */
+(function () {
+  if (!/\/list\.html$/.test(location.pathname) || !window.fetch || !window.MutationObserver) return;
+  var CMP = null, wait = false;
+  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function esc(t) { var d = document.createElement("i"); d.textContent = t; return d.innerHTML; }
+  function paint() {
+    wait = false;
+    if (!CMP) return;
+    [].forEach.call(document.querySelectorAll("li.list_box:not([data-rmcmp])"), function (li) {
+      var img = li.querySelector(".list_image[data-key]"), info = li.querySelector(".list_info");
+      if (!img || !info) return;
+      li.setAttribute("data-rmcmp", "1");
+      var c = CMP[img.getAttribute("data-key")];
+      if (!c) return;
+      var rows = c[4], h = '<span class="pc-c1"><span><em>' + esc(rows[0][0]) + '</em><i>' + c[1] + '곳 중 최저</i></span><b>' + won(rows[0][1]) + '원</b></span>';
+      rows.slice(1).forEach(function (r) { h += '<span class="pc-c2"><em>' + esc(r[0]) + '</em><b>' + won(r[1]) + '원</b></span>'; });
+      if (c[1] > rows.length) h += '<span class="pc-c3">외 ' + (c[1] - rows.length) + '곳</span>';
+      var box = document.createElement("div"); box.className = "rm-lcmp";
+      box.innerHTML = '<span class="pc-cmp">' + h + '</span><span class="pc-nt">' + c[0] + '개월 기준' +
+        (c[5] != null ? ' · 카드 할인 시 <b>월 ' + won(c[5]) + '원</b> (전월 실적 조건)' : '') + '</span>';
+      info.parentNode.insertBefore(box, info);
+      li.classList.add("rm-has-cmp");
+    });
+  }
+  fetch("/rm/data/cmp.json").then(function (r) { return r.json(); }).then(function (d) { CMP = d; paint(); }).catch(function () {});
+  new MutationObserver(function () { if (!wait) { wait = true; setTimeout(paint, 150); } }).observe(document.documentElement, { childList: true, subtree: true });
+})();
