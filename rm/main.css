@@ -564,3 +564,8 @@ body.rm-main .rm-find { max-width: none !important; }
   .ab-tel b { font-size: 20px; } .ab-form input[name=name] { width: 110px; } .ab-form input[name=tel] { width: 150px; } .ab-ok { margin: 0 4px; }
 }
 @media (min-width: 769px) and (max-width: 1040px) { .ab-tel b { display: none; } .ab-ok span { font-size: 13px; } }
+/* 12-03 겨울 장면이 맨 앞 — 배너 높이를 맨 뒤 그림(늦게 받는 그림)에 기대지 않고 영상 장이 스스로 갖는다. 휴대폰에서 배너가 접히던 것 고침 */
+.hs.hv { aspect-ratio: 3840 / 1000; }
+.hero-track { align-items: stretch; }
+.hs:not(.hv) picture, .hs:not(.hv) img { height: 100%; }
+@media (max-width: 768px) { .hs.hv { aspect-ratio: 16 / 10; } }
