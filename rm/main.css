@@ -599,3 +599,58 @@ body.rm-main .rm-find { max-width: none !important; }
   .pc-cmp { padding: 8px 9px; } .pc-c1 { flex-direction: column; align-items: flex-start; gap: 4px; } .pc-c1 b { font-size: 19px; }
   .pc-c1 em, .pc-c2 em { font-size: 12px; } .pc-c2 b { font-size: 12.5px; } .pc-nt { font-size: 11px; } .pc-go { font-size: 12.5px; margin-top: 8px; }
 }
+
+/* ───── 목록 화면 /list.html (12-03 대표님 "1번 고쳐" — 옛 복제판 목록을 새 디자인으로) · build_main.py list_page() + list.js ───── */
+.rm-ls main { padding-bottom: 40px; }
+.mh-cat a.on { color: var(--acc); background: #fff3ed; }
+.ls-bread { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 13.5px; color: var(--sub); }
+.ls-bread a { color: var(--sub); text-decoration: none; } .ls-bread a:hover { color: var(--acc); }
+.ls-bread span { color: #c9c9c9; } .ls-bread b { color: var(--ink); font-weight: 600; }
+.ls-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 10px 0 18px; }
+.ls-head h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.9px; color: #16181d; }
+.ls-head p { margin: 0; font-size: 15px; color: var(--sub); } .ls-head p b { color: var(--acc); font-weight: 800; }
+.ls-sub { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.ls-sub[hidden], .ls-filters[hidden], .ls-empty[hidden] { display: none; }
+.ls-sub a { font-size: 14.5px; font-weight: 600; color: #4a4f57; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; white-space: nowrap; }
+.ls-sub a:hover { border-color: #c9c9c9; }
+.ls-sub a.on { background: #16181d; border-color: #16181d; color: #fff; }
+.ls-filters { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px 22px; }
+.ls-f { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-top: 1px solid #f1efec; }
+.ls-f:first-child { border-top: 0; } .ls-f.hide { display: none; }
+.ls-f > b { flex: 0 0 84px; font-size: 14px; font-weight: 700; color: #16181d; padding-top: 7px; }
+.ls-chs { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.ls-chs button, .ls-picked button { font-family: inherit; font-size: 14px; font-weight: 500; color: #4a4f57; background: #f6f5f3; border: 1px solid transparent; border-radius: 99px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+.ls-chs button:hover { background: #efedea; }
+.ls-chs button.on { background: #fff3ed; border-color: var(--acc); color: var(--acc-d); font-weight: 700; }
+.ls-tg { display: block; width: 100%; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--sub); background: none; border: 0; border-top: 1px solid #f1efec; padding: 12px 0; cursor: pointer; }
+.ls-tg:hover { color: var(--ink); }
+.ls-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 14px; }
+.ls-picked { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ls-picked button { background: #16181d; color: #fff; font-size: 13px; padding: 6px 12px; }
+.ls-picked button i { font-style: normal; opacity: .7; margin-left: 2px; }
+.ls-picked button.rs { background: none; color: var(--sub); text-decoration: underline; padding: 6px 6px; }
+.ls-sort { display: flex; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-left: auto; }
+.ls-sort button { font-family: inherit; font-size: 13.5px; color: var(--sub); background: none; border: 0; border-radius: 9px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.ls-sort button.on { background: #16181d; color: #fff; font-weight: 700; }
+.ls-empty { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 56px 20px; }
+.ls-empty b { display: block; font-size: 19px; font-weight: 800; } .ls-empty span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--sub); }
+.ls-empty p { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.ls-empty p button, .ls-empty p a { font-family: inherit; font-size: 14.5px; font-weight: 700; text-decoration: none; color: #16181d; background: #fff; border: 1px solid #d9d9d9; border-radius: 10px; padding: 11px 18px; cursor: pointer; }
+.ls-empty p a:last-child { background: #fee500; border-color: #fee500; }
+.ls-more { text-align: center; margin: 26px 0 8px; }
+.ls-more button { font-family: inherit; font-size: 15.5px; font-weight: 700; color: #16181d; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; padding: 15px 20px; width: min(420px, 100%); cursor: pointer; }
+.ls-more button:hover { border-color: #16181d; }
+.ls-more button[hidden] { display: none; }
+@media (max-width: 768px) {
+  .ls-bread { margin-top: 16px; font-size: 12.5px; }
+  .ls-head { margin: 8px 0 12px; gap: 8px; } .ls-head h1 { font-size: 23px; } .ls-head p { font-size: 13.5px; }
+  .ls-sub { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 12px; padding: 0 16px; } .ls-sub::-webkit-scrollbar { display: none; }
+  .ls-sub a { font-size: 13.5px; padding: 7px 13px; }
+  .ls-filters { padding: 2px 0 2px 14px; border-radius: 14px; }
+  .ls-f { gap: 10px; padding: 10px 0; align-items: center; } .ls-f > b { flex-basis: 52px; font-size: 13px; padding-top: 0; }
+  .ls-chs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 14px; } .ls-chs::-webkit-scrollbar { display: none; }
+  .ls-chs button { font-size: 13px; padding: 6px 12px; }
+  .ls-tg { padding: 10px 14px 10px 0; }
+  .ls-bar { margin: 12px 0 10px; } .ls-sort { margin-left: 0; width: 100%; } .ls-sort button { flex: 1; padding: 7px 4px; font-size: 13px; }
+}
+.ls-empty [hidden] { display: none; }

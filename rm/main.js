@@ -69,6 +69,7 @@
 
   // ---- 왼쪽 빠른 메뉴: PC는 펼침, 휴대폰은 접힘. 접은 상태는 이 브라우저에 기억
   var lq = document.getElementById("lq"), lqTg = document.getElementById("lqTg");
+  if (!lq) return;  // 특가전·목록 화면처럼 빠른 메뉴가 없는 화면
   var mob = window.innerWidth <= 768, saved = null;
   try { saved = localStorage.getItem("rm_lq"); } catch (e) {}
   var open = saved === null ? !mob : saved === "1";
