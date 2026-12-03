@@ -225,7 +225,7 @@
         fld("생년월일", '<input class="rm-birth" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예) 19850315">', false, true) +
         fld("성별", chip("rm-sex", ["남성", "여성"]), false, true) +
         fld("설치 주소", '<input class="rm-addr" type="text" autocomplete="street-address" maxlength="80" placeholder="예) 대전 서구 둔산로 100, 101동 1001호">', true, true) +
-        fld("가입 전화 받는 시간", chip("rm-time", ["바로 가능", "오전 (9~12시)", "오후 (12~18시)", "저녁 (18시 이후)"]), true, true) + "</div>" +
+        fld("가입 전화 받는 시간", chip("rm-time", ["바로 가능", "오전 (9~12시)", "오후 (12~18시)"]), true, true) + "</div>" +
         '<p class="sf-safe">주민번호·카드번호·계좌번호는 받지 않습니다. 본인확인 때 렌탈사가 직접 안내합니다.</p>' +
         AGREE + '<p class="rm-msg" aria-live="polite"></p>' +
         '<div class="sf-two"><button type="button" class="sf-back">이전</button><button type="button" class="rm-btn sf-go">신청하기</button></div>';
