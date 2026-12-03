@@ -190,7 +190,7 @@
       base = rows;
       groups = code && cat ? catGroups(cat) : [{ name: "품목", opts: topCount(3, 14) }, { name: "제조사", opts: topCount(4, 14) }].filter(function (g) { return g.opts.length > 1; });
       var fg = feeGroup();
-      if (fg) groups.splice(Math.min(2, groups.length), 0, fg);
+      if (fg && !groups.some(function (g) { return g.name === "렌탈료"; })) groups.splice(Math.min(2, groups.length), 0, fg);
       if (back) { st.shown = back.shown || PER; st.sort = back.sort || "pop"; st.sel = back.sel || {}; st.open = !!back.open; }
       drawFilters(); draw();
       if (back && back.y) window.scrollTo(0, back.y);
