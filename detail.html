@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="/css/common.css?ver=7">
   <link rel="stylesheet" href="/css/pretendard/static/pretendard-subset.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-  <link rel="stylesheet" href="/rm/easy.css?v=202612030929">
-  <link rel="stylesheet" href="/rm/main.css?v=202612030929">
+  <link rel="stylesheet" href="/rm/easy.css?v=202612040508">
+  <link rel="stylesheet" href="/rm/main.css?v=202612040508">
   <style>
     body { background-color: #f8f9fa; color: #222; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -0.2px; line-height: 1.5; }  /* 11-27 대표님 "글씨체 없어보여" → 프리텐다드 */
     .dt-wrap { max-width: 1040px; margin: 0 auto; padding: 16px 16px 80px; }
@@ -284,7 +284,7 @@
     .dt-footer b { color: #334155; }
     .dt-footer a { color: #64748b; text-decoration: underline; }
   </style>
-  <script src="/rm/src.js?v=202612030929"></script>
+  <script src="/rm/src.js?v=202612040508"></script>
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'1612056800649940');fbq('init','1612056800649940');fbq('track','PageView');</script>
 </head>
 <body class="dt-page">
@@ -432,9 +432,9 @@
 </div>
 
 <script src="/js/jquery.min.js"></script>
-<script src="/config.js?v=202612030929"></script>
-<script src="/rm/shim.js?v=202612030929"></script>
-<script src="/rm/easy.js?v=202612030929"></script>
+<script src="/config.js?v=202612040508"></script>
+<script src="/rm/shim.js?v=202612040508"></script>
+<script src="/rm/easy.js?v=202612040508"></script>
 <script>
 (function() {
   var params = new URLSearchParams(location.search);
@@ -506,7 +506,7 @@
       document.getElementById("dt-img").src = "/imageserver/webp/50/" + imgPath.replace(/\.[A-Za-z]+$/, ".webp");
     }
 
-    var AGE = {"현대렌탈서비스": "가전 만 25세 ~ 만 70세 (근로소득증빙서류 제출 시 만 20세~ 가능) / 정수기 만 20세 ~ 만 85세", "BS렌탈": "만 24세 ~ 만 70세", "SK매직": "만 20세 이상", "스마트렌탈": "연 나이 25세 ~ 70세", "오텍캐리어": "연 나이 23세 ~ 80세", "코웨이": "만 19세 이상", "쿠쿠": "만 19세 이상", "LG전자케어솔루션": "만 18세 ~ 90세 (법적 성인 기준)", "LG헬로비전": "연 25세 이상 ~ 연 76세 이하", "위더스컴퓨터": "만 20세 이상 (27세 이하 남성은 군필)", "이니렌탈": "연 나이 20세 ~ 84세", "청호나이스": "만 20세 이상", "현대큐밍": "만 19세 ~ 만 85세 (가전은 만 19세 이상)", "보람상조피플": "만 25세 ~ 만 70세 미만"}, AGECODE = {"AP-100003": "연 25세 이상 ~ 연 76세 이하", "AP-100010": "만 18세 ~90세 (법적 성인 기준)", "AP-100004": "연 나이 25세 ~ 70세", "AP-100009": "만 24세 ~ 만 70세", "AP-100020": "만 25세 ~ 만 70세 (근로소득증빙서류(재직증명서,건보료납부내역) 제출시 만 20세~ 가능)", "AP-100019": "연 나이 23세 ~ 80세", "AP-100036": "연 나이 20세 ~ 84세", "AP-100056": "만 19세 이상(미성년자 불가 )", "AP-100081": "만 20세 이상", "AP-100042": "만 19세 ~ 90세", "AP-100028": "만 25세 ~ 만 70세", "AP-100077": "연 나이 25세 ~ 70세", "AP-100062": "연령제한없음 (미성년자일시 별도문의)", "AP-100069": "만 18세 ~ 만79세", "AP-100078": "연 25세 ~ 70세", "AP-100080": "만 20세 ~ 75세", "AP-100079": "연 나이 25세 ~ 70세", "AP-100076": "만 20세 ~ 만76세", "AP-100047": "만 25세 ~ 만 75세", "AP-100045": "만 20세 ~ 만 74세", "AP-100054": "만 24세 ~ 74세 미만", "AP-100061": "만20세~만74세 (만75세 생일3개월 전까지)", "AP-100031": "만 25세 ~ 만 70세", "AP-100013": "만 19세 이상", "AP-100011": "만 19세 이상", "AP-100016": "만 20세 이상", "AP-100015": "만 20세 이상", "AP-100012": "만 19세 ~ 만 85세", "AP-100017": "만 20세 이상", "AP-100014": "만 19세~", "AP-100063": "만18세 ~ 만70세", "AP-100065": "만 20세 이상", "AP-100055": "만 19세~만 80세", "AP-100066": "만 20세 이상", "AP-100059": "만 21세 이상", "AP-100053": "만 19세 이상"};  // AGECODE = 빌리고 렌탈사 코드(로고 파일 이름)별 가입 나이
+    var AGE = {"현대렌탈서비스": "가전 만 25세 ~ 만 70세 (근로소득증빙서류 제출 시 만 20세~ 가능) / 정수기 만 20세 ~ 만 85세", "BS렌탈": "만 24세 ~ 만 70세", "SK매직": "만 20세 이상", "스마트렌탈": "연 나이 25세 ~ 70세", "오텍캐리어": "연 나이 23세 ~ 80세", "코웨이": "만 19세 이상", "쿠쿠": "만 19세 이상", "LG전자케어솔루션": "만 18세 ~ 90세 (법적 성인 기준)", "LG헬로비전": "연 25세 이상 ~ 연 76세 이하", "위더스컴퓨터": "만 20세 이상 (27세 이하 남성은 군필)", "이니렌탈": "연 나이 20세 ~ 84세", "청호나이스": "만 20세 이상", "현대큐밍": "만 19세 ~ 만 85세 (가전은 만 19세 이상)", "보람상조피플": "만 25세 ~ 만 70세 미만"}, AGECODE = {"AP-100003": "연 25세 이상 ~ 연 76세 이하", "AP-100010": "만 18세 ~90세 (법적 성인 기준)", "AP-100004": "연 나이 25세 ~ 70세", "AP-100009": "만 24세 ~ 만 70세", "AP-100020": "만 25세 ~ 만 70세 (근로소득증빙서류(재직증명서,건보료납부내역) 제출시 만 20세~ 가능)", "AP-100019": "연 나이 23세 ~ 80세", "AP-100036": "연 나이 20세 ~ 84세", "AP-100056": "만 19세 이상(미성년자 불가 )", "AP-100081": "만 20세 이상", "AP-100042": "만 19세 ~ 90세", "AP-100028": "만 25세 ~ 만 70세", "AP-100077": "연 나이 25세 ~ 70세", "AP-100062": "연령제한없음 (미성년자일시 별도문의)", "AP-100069": "만 18세 ~ 만79세", "AP-100078": "연 25세 ~ 70세", "AP-100080": "만 20세 ~ 75세", "AP-100079": "연 나이 25세 ~ 70세", "AP-100076": "만 20세 ~ 만76세", "AP-100047": "만 25세 ~ 만 75세", "AP-100045": "만 20세 ~ 만 74세", "AP-100054": "만 24세 ~ 74세 미만", "AP-100061": "만20세~만74세 (만75세 생일3개월 전까지)", "AP-100031": "만 25세 ~ 만 70세", "AP-100082": "연나이 21세 ~ 75세", "AP-100083": "만 25세 ~ 75세", "AP-100013": "만 19세 이상", "AP-100011": "만 19세 이상", "AP-100016": "만 20세 이상", "AP-100015": "만 20세 이상", "AP-100012": "만 19세 ~ 만 85세", "AP-100017": "만 20세 이상", "AP-100014": "만 19세~", "AP-100063": "만18세 ~ 만70세", "AP-100065": "만 20세 이상", "AP-100055": "만 19세~만 80세", "AP-100066": "만 20세 이상", "AP-100059": "만 21세 이상", "AP-100053": "만 19세 이상"};  // AGECODE = 빌리고 렌탈사 코드(로고 파일 이름)별 가입 나이
     var offers = (it.Offers && it.Offers.length) ? it.Offers : [[it.BrandName, Number(it.RentalFee)]];
     var esc = function(s) { return String(s).replace(/[&<>"]/g, function(c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
     // 렌탈사 비교 — 빌리고 비교표와 같은 3단 (로고·이름·제휴카드 | 기간별 월 렌탈료·카드 할인시 | A/S·가입 나이·렌탈 신청) (10-27 대표님 "빌리고랑 똑같이")
