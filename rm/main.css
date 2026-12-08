@@ -404,11 +404,16 @@ body.rm-main { --rm-red: #f26b3a; --rm-bg: #fff7f3; }
 .best-wrap .bc-i { width: 76px; height: 76px; background: #f3f1ed; }
 .rm-bestcat a:hover .bc-i { transform: none; box-shadow: none; background: #ebe8e2; }
 .bc-n { font-size: 14px; font-weight: 500; color: #333; }
-.rm-main .bc-i.bc-sangjo { background: var(--ink); box-shadow: none; }
-.rm-main .bc-sangjo .bc-hot { display: none; }
-.rm-main .bc-sangjo b { font-size: 14px; }
-.rm-main .bc-sangjo small { font-size: 10.5px; opacity: .8; }
-.rm-main .bc-n-sj { color: #333; font-weight: 500; }
+/* 12-09 대표님 「전액지원가전결합상조 눈에 띄게 · 현금 100만원 이렇게 바꾸고 색도 눈에띄게」 — 빨강 원 + 노란 금액 + 맥박 + HOT (조건은 이름 밑 작은 줄) */
+.rm-main .bc-i.bc-sangjo { background: linear-gradient(145deg, #ff3b1f, #ff7a1a); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ff4a1f, 0 10px 22px rgba(255, 70, 20, .4); animation: bc-pulse 1.8s ease-in-out infinite; overflow: visible; }
+.rm-main .bc-sangjo .bc-hot { display: block; }
+.rm-main .bc-sangjo b { font-size: 17px; line-height: 1.05; color: #ffe14a; font-weight: 900; letter-spacing: -.04em; text-align: center; }
+.rm-main .bc-sangjo small { font-size: 10.5px; opacity: 1; color: #fff; }
+.rm-main .bc-sangjo .bc-mx { font-size: 11px; margin: 0 0 1px; font-weight: 800; }
+.rm-main .bc-sangjo .bc-sub { display: none; }  /* 원이 작아 금액만 — 「상조 가전결합」은 아래 이름 줄 */
+.rm-main .bc-n-sj { color: #e8401c; font-weight: 800; display: flex; flex-direction: column; align-items: center; line-height: 1.3; }
+.rm-main .bc-n-sj em { font-style: normal; font-size: 11px; font-weight: 500; color: #888; }
+@media (prefers-reduced-motion: reduce) { .rm-main .bc-i.bc-sangjo { animation: none; } }
 .facts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
 .facts li { display: flex; align-items: baseline; gap: 12px; padding: 20px 26px; }
 .facts li + li { border-left: 1px solid var(--line); }
@@ -525,7 +530,7 @@ body.rm-main { --rm-red: #f26b3a; --rm-bg: #fff7f3; }
 .hero-arr.prev, body.rm-main .hero-arr.prev, body.rm-main.lq-open .hero-arr.prev { left: 16px; }
 .hero-arr.next, body.rm-main .hero-arr.next { right: 16px; }
 body.rm-main .rm-find, body.rm-main.lq-open .rm-find { padding-left: 0; padding-right: 0; }
-@media (max-width: 768px) { .rm-main .bc-sangjo b { font-size: 12px; } .rm-main .bc-sangjo small { font-size: 9px; } }
+@media (max-width: 768px) { .rm-main .bc-sangjo b { font-size: 14px; line-height: 1.05; } .rm-main .bc-sangjo .bc-sub { display: none; } .rm-main .bc-sangjo .bc-mx { font-size: 9.5px; } .rm-main .bc-n-sj em { font-size: 10px; } }
 body.rm-main .rm-find { max-width: none !important; }
 
 /* 12-03 대표님 시안 — PC 아래 상담 바를 떠 있는 알약 모양으로: 번호 · 이름 · 연락처 · 동의 · 신청하기(주황) · 카톡 상담(노랑) */
