@@ -25,6 +25,11 @@
     });
   }
   function auto() { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 6500); }
+  // 12-09 노란 '24시간 셀프 접수' 배너 → 누르면 접수 창(easy.js RM_OPEN), 없으면 원래 링크(카톡)
+  if (track) track.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-self]");
+    if (a && window.RM_OPEN) { e.preventDefault(); window.RM_OPEN({ from: "첫 배너 셀프 접수" }); }
+  });
   if (n) {
     go(0); auto();
     document.getElementById("heroPrev").onclick = function () { go(cur - 1); auto(); };

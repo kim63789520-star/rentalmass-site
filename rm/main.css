@@ -338,8 +338,10 @@ a.rq-bulk { display: flex; align-items: center; justify-content: center; text-de
 .mh-cat { border-top: 0; }
 .mh-cat .w { height: 46px; }
 @media (max-width: 860px) {
-  .mh-seg .w { height: 40px; gap: 20px; padding: 0 16px; }
-  .mh-seg a { font-size: 15px; padding: 9px 0; }
+  /* 12-09 대표님 "왜 저렇게 가정용렌탈 줄이 보여" — 휴대폰에서 두 줄로 꺾이던 것: 한 줄 고정 + 옆으로 밀기 */
+  .mh-seg .w { height: 40px; gap: 20px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .mh-seg .w::-webkit-scrollbar { display: none; }
+  .mh-seg a { font-size: 15px; padding: 9px 0; white-space: nowrap; flex: 0 0 auto; }
   .mh-seg a:last-child { font-size: 13px; }
 }
 /* 12-02 로고 — 기성 아이콘(상자) 대신 직접 그린 말풍선 물음표 마크 + 글자 (대표님 "로고 모양도 바꿔") */
