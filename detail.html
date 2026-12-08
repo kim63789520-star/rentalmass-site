@@ -612,6 +612,12 @@
     if (selfBtn && firstCmp) { selfBtn.hidden = false; selfBtn.onclick = function() { firstCmp.click(); }; }
     var g0 = offers.map(function(o) { return o[6]; }).filter(Boolean)[0];
     if (g0) { document.getElementById("dt-gift-val").textContent = g0; document.getElementById("dt-gift-row").hidden = false; }
+    // 현금 혜택은 지급 조건을 같이 (12-08 대표님 ㄱㄱ — 빌리고 코지마 전략상품 공지: 공급사가 설치 후 본인 계좌로 지급·한정 수량)
+    if (g0 && /현금/.test(g0)) {
+      var gNote = document.createElement("p"); gNote.className = "dt-price-notice";
+      gNote.textContent = "* 현금 혜택은 설치 완료 후 공급사가 계약자 본인 명의 계좌로 지급 · 한정 수량으로 소진 시 조기 종료 · 신청 시 본인 계좌 확인이 필요합니다.";
+      var gRow = document.getElementById("dt-gift-row"); gRow.parentNode.insertBefore(gNote, gRow.nextSibling);
+    }
     var tabs = Array.prototype.slice.call(document.querySelectorAll("#dt-tabs a"));
     tabs.forEach(function(a) { var t = document.querySelector(a.getAttribute("href")); a.hidden = !t || t.hidden; });
     var onScroll = function() {
