@@ -441,6 +441,36 @@
   var itemNo = params.get("item") || params.get("ItemNo") || "";
 
   if (!itemNo) { location.replace("/list.html"); return; }
+
+  // 상품 고정 페이지(/p/{ItemNo}.html) 연결
+  // - 검색·공유·예전 링크처럼 사이트 밖에서 바로 들어오면 /p/ 페이지로 보낸다
+  //   (/p/ 페이지의 '렌탈사별 요금 자세히 보기 · 신청' 버튼을 누르면 다시 여기로 온다)
+  // - 사이트 안에서 누르고 들어온 경우(목록·검색·/p/ 버튼)는 그대로 상세를 보여 준다
+  // - /p/ 파일이 아직 없는 새 상품이면 stay=1 을 붙여 상세를 그대로 보여 준다
+  if (/^(f_)?\d+$/.test(itemNo)) {
+    var pUrl = "/p/" + itemNo + ".html";
+    var canon = document.createElement("link");
+    canon.rel = "canonical"; canon.href = location.origin + pUrl;
+    document.head.appendChild(canon);
+    var fromHere = false;
+    try { fromHere = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+    if (!fromHere && !params.has("stay")) {
+      var rest = new URLSearchParams(location.search);
+      rest.delete("item"); rest.delete("ItemNo");
+      var qs = rest.toString();
+      var stay = function() {
+        var q = new URLSearchParams(location.search); q.set("stay", "1");
+        location.replace(location.pathname + "?" + q.toString() + location.hash);
+      };
+      document.documentElement.style.visibility = "hidden";
+      fetch(pUrl, { method: "HEAD", cache: "no-cache" }).then(function(r) {
+        if (r.ok) location.replace(pUrl + (qs ? "?" + qs : "") + location.hash);
+        else stay();
+      }).catch(stay);
+      return;
+    }
+  }
+
   if (!itemNo.startsWith("f_") && /^\d+$/.test(itemNo)) {
     location.replace("https://rentalmalla.shop/detail.html" + location.search + location.hash);
     return;
