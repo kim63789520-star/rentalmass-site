@@ -7,6 +7,7 @@
 .pp-tb{width:100%;border-collapse:collapse;margin:0 0 22px;background:#fff;font-size:15px}
 .pp-tb th,.pp-tb td{border:1px solid var(--line);padding:10px 12px;text-align:left}.pp-tb th{background:#f6f7fa;font-weight:700}
 .pp-tb td.r{text-align:right;white-space:nowrap}
+.pp-tb .c{font-size:13px;color:var(--sub);font-weight:400}
 .gd h2.pp-h{font-size:19px;color:var(--navy);margin:22px 0 10px}
 @media (max-width:640px){.pp-top{grid-template-columns:1fr}.pp-ph img{max-width:200px}}
 .ct-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 22px}

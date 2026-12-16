@@ -225,8 +225,8 @@ def build_page(no, v, tpl, ver, date_txt, cate_ok, cards, cate_label="", dup_nam
                    + "".join('<tr><td>%s</td><td class=r>월 %s원</td></tr>' % (esc(b), won(f)) for b, f in shown)
                    + ('<tr><td colspan="2">외 %d곳은 자세히 보기에서 확인할 수 있어요</td></tr>' % more if more else "")
                    + "</tbody></table>")
-    tables += ('<h2 class="pp-h">약정 기간별 월 요금 (%s)</h2><table class="pp-tb"><thead><tr><th>약정 기간</th><th>월 요금</th><th>카드 할인 시</th></tr></thead><tbody>' % esc(brand)
-               + "".join('<tr><td>%d개월</td><td class=r>월 %s원</td><td class=r>%s</td></tr>' % (t, won(f), ("월 %s원" % won(c)) if c else "-") for t, f, c in rows)
+    tables += ('<h2 class="pp-h">약정 기간별 월 요금 (%s)</h2><table class="pp-tb"><thead><tr><th>약정 기간</th><th>월 요금</th><th class="c">카드 할인 시 (전월 실적 조건)</th></tr></thead><tbody>' % esc(brand)
+               + "".join('<tr><td>%d개월</td><td class=r>월 %s원</td><td class=\'r c\'>%s</td></tr>' % (t, won(f), ("월 %s원" % won(c)) if c else "-") for t, f, c in rows)
                + "</tbody></table>")
 
     same = [h for n, h in cards if n != no][:6]
