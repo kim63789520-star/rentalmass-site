@@ -250,7 +250,7 @@ body.rm-main { margin: 0; background: var(--bg); color: var(--ink); line-height:
 .cd-list li { display: flex; gap: 28px; padding: 26px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
 .cd-list li:last-child { border-bottom: 0; }
 .cd-list .img { flex: 0 0 220px; }
-.cd-list .img img { width: 220px; border-radius: 12px; box-shadow: 4px 4px 12px rgba(0,0,0,.15); }
+.cd-list .img img { width: 220px; height: auto; border-radius: 12px; box-shadow: 4px 4px 12px rgba(0,0,0,.15); }
 .cd-list .info { flex: 1 1 320px; }
 .cd-list h3 { margin: 0; font-size: 21px; font-weight: 800; color: #111; }
 .cd-list .desc { margin: 6px 0 10px; font-size: 15px; }
