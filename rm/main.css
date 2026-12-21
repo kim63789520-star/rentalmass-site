@@ -661,3 +661,18 @@ body.rm-main .rm-find { max-width: none !important; }
   .ls-bar { margin: 12px 0 10px; } .ls-sort { margin-left: 0; width: 100%; } .ls-sort button { flex: 1; padding: 7px 4px; font-size: 13px; }
 }
 .ls-empty [hidden] { display: none; }
+
+/* 12-21 대표님 「휴대폰 작은 버튼도 고쳐」 — 휴대폰에서 누르는 자리를 36px 안팎으로. 보이는 모양·자리는 그대로(여백을 넓히고 같은 만큼 바깥 여백을 빼거나, 글 속 링크는 위아래 여백만) */
+@media (max-width: 768px) {
+  html body .ls-chs button, html body .ls-sort button, html body .gd-chips button { min-height: 36px; }
+  html body .cd-list .btn { padding: 8px 14px; }
+  html body .ms-all { display: inline-block; padding: 9px 8px; margin: -9px -8px; }
+  html body .mh-tel { padding: 4px 0; margin: -4px 0; }
+  html body .mf-links a { padding: 10px 2px; margin: -10px -2px; }
+  html body .gd-bc a, html body .ls-bread a, html body .ct-pp a, html body .bz-alt a, html body .m-note a, html body .bz-ok a, html body .gd-hd a { padding: 9px 3px; margin: -9px -3px; }
+  html body .gd-faq summary, html body .ct-pp summary { padding: 7px 0; margin: -7px 0; }
+  html body .bz-ok input { width: 22px; height: 22px; }
+  html body .hero-dots { gap: 14px; }
+  html body .hero-dots button { position: relative; }
+  html body .hero-dots button::after { content: ""; position: absolute; inset: -14px -7px; }
+}
