@@ -76,6 +76,12 @@
       rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (a[0][6] - b[0][6]) * dir || a[1] - b[1]; }).map(function (x) { return x[0]; });
     } else if (st.sort === "cmp") {
       rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (b[0][10] - a[0][10]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+    } else {
+      // 추천순: 세 칸에 한 칸은 렌탈사 요금 비교가 있는 상품 — 첫 줄이 1곳짜리만이라 「N곳 중 최저」가 안 보이던 것(12-21 대표님 ㅇㅇ)
+      var c = [], o = [], out = [];
+      rows.forEach(function (r) { (r[12] && r[12].length ? c : o).push(r); });
+      while (c.length || o.length) out.push((out.length % 3 === 0 && c.length) || !o.length ? c.shift() : o.shift());
+      rows = out;
     }
     return rows;
   }
