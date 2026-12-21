@@ -463,11 +463,11 @@ body.rm-ai-inbar .rm-ai-fab { display: none; }
 .rm-lcmp { margin: 10px 0 8px; text-align: left; }
 .rm-lcmp .pc-cmp { display: block; padding: 10px 12px; background: #f8f9fb; border: 1px solid #eceef2; border-radius: 10px; }
 .rm-lcmp .pc-c1, .rm-lcmp .pc-c2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.rm-lcmp .pc-c1 { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid #e6e8ec; }
+.rm-lcmp .pc-c1 { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid #e6e8ec; flex-wrap: wrap; }
 .rm-lcmp .pc-c1 > span { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
 .rm-lcmp em { font-style: normal; font-size: 13px; font-weight: 600; color: #4a4f57; }
 .rm-lcmp .pc-c1 i { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #f26b3a; border-radius: 5px; padding: 3px 7px; white-space: nowrap; }
-.rm-lcmp .pc-c1 b { font-size: 21px; font-weight: 800; color: #16181d; letter-spacing: -0.5px; white-space: nowrap; }
+.rm-lcmp .pc-c1 b { font-size: 21px; font-weight: 800; color: #16181d; letter-spacing: -0.5px; white-space: nowrap; margin-left: auto; }
 .rm-lcmp .pc-c2 { padding: 3px 0; }
 .rm-lcmp .pc-c2 em { font-weight: 500; color: #6b7078; }
 .rm-lcmp .pc-c2 b { font-size: 13.5px; font-weight: 600; color: #4a4f57; white-space: nowrap; }

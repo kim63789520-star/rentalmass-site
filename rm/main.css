@@ -589,11 +589,11 @@ body.rm-main .rm-find { max-width: none !important; }
 .pc.pc-x .pc-md { margin-top: 2px; }
 .pc-cmp { display: block; margin-top: 12px; padding: 10px 12px; background: #f8f9fb; border: 1px solid #eceef2; border-radius: 10px; }
 .pc-c1, .pc-c2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pc-c1 { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid #e6e8ec; }
+.pc-c1 { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid #e6e8ec; flex-wrap: wrap; } /* 12-21 카드가 좁으면 가격이 다음 줄로 — 최저 표시가 가격을 덮던 것 */
 .pc-c1 > span { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
 .pc-c1 em, .pc-c2 em { font-style: normal; font-size: 13px; font-weight: 600; color: #4a4f57; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pc-c1 i { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #f26b3a; border-radius: 5px; padding: 3px 7px; white-space: nowrap; }
-.pc-c1 b { font-size: 21px; font-weight: 800; color: #16181d; letter-spacing: -0.5px; white-space: nowrap; }
+.pc-c1 b { font-size: 21px; font-weight: 800; color: #16181d; letter-spacing: -0.5px; white-space: nowrap; margin-left: auto; }
 .pc-c2 { padding: 3px 0; }
 .pc-c2 em { font-weight: 500; color: #6b7078; }
 .pc-c2 b { font-size: 13.5px; font-weight: 600; color: #4a4f57; white-space: nowrap; }
@@ -603,7 +603,7 @@ body.rm-main .rm-find { max-width: none !important; }
 .pc-go { display: block; margin-top: 12px; font-size: 13.5px; font-weight: 700; color: #f26b3a; }
 .pc.pc-x:hover .pc-go { text-decoration: underline; }
 @media (max-width: 768px) {
-  .pc-cmp { padding: 8px 9px; } .pc-c1 { flex-direction: column; align-items: flex-start; gap: 4px; } .pc-c1 b { font-size: 19px; }
+  .pc-cmp { padding: 8px 9px; } .pc-c1 { flex-direction: column; align-items: flex-start; gap: 4px; } .pc-c1 b { font-size: 19px; margin-left: 0; }
   .pc-c1 em, .pc-c2 em { font-size: 12px; } .pc-c2 b { font-size: 12.5px; } .pc-nt { font-size: 11px; } .pc-go { font-size: 12.5px; margin-top: 8px; }
 }
 
