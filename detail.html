@@ -441,10 +441,7 @@
   var itemNo = params.get("item") || params.get("ItemNo") || "";
 
   if (!itemNo) { location.replace("/list.html"); return; }
-  if (!itemNo.startsWith("f_") && /^\d+$/.test(itemNo)) {
-    location.replace("https://rentalmalla.shop/detail.html" + location.search + location.hash);
-    return;
-  }
+  // 12-21: 숫자 번호(.shop) 상품도 우리 화면에서 보여 준다 — rentalmalla.shop 인증서 만료(12-20)로 넘겨 보내면 경고 화면
 
   var today = new Date();
   var dateStr = today.getFullYear() + "." + String(today.getMonth()+1).padStart(2, "0") + "." + String(today.getDate()).padStart(2, "0");
