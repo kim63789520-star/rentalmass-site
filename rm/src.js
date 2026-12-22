@@ -40,23 +40,38 @@
     };
     if (document.body) showOld(); else document.addEventListener("DOMContentLoaded", showOld);
   } else if (q.n_media || q.n_keyword || q.n_query) {
-    now = { how: "네이버 광고", kw: q.n_keyword || q.n_query || "", rank: q.n_rank || "" };
+    now = { how: "네이버 광고", kw: q.n_keyword || q.n_query || "", rank: q.n_rank || "", ad: ((q.n_ad || "").match(/(\d+)$/) || ["", ""])[1].replace(/^0+/, "") };
   } else if (q.utm_source) {
-    now = { how: q.utm_source + (q.utm_medium ? "/" + q.utm_medium : ""), kw: q.utm_term || "", camp: q.utm_campaign || "" };
+    now = { how: q.utm_source + (q.utm_medium ? "/" + q.utm_medium : ""), kw: q.utm_term || "", camp: [q.utm_campaign, q.utm_content].filter(Boolean).join(" / ") };
   } else if (ref) {
     now = { how: where(ref), kw: "" };
   }
 
   var saved = null;
   try {
+    // 뒤로 오기·새로고침이면 처음 들어온 기록을 그대로 둔다 (12-22)
+    var old = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (now && old && old.how === now.how && old.kw === now.kw && /back_forward|reload/.test((performance.getEntriesByType("navigation")[0] || {}).type || "")) now = null;
+  } catch (e) {}
+  try {
     if (now) { now.at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " "); localStorage.setItem(KEY, JSON.stringify(now)); }
     saved = JSON.parse(localStorage.getItem(KEY) || "null");
   } catch (e) { saved = now; }
+
+  // 어떤 광고 문구를 눌렀나 (12-22 대표님) — 광고 번호 → 제목 표(scripts/ads/ad_names.py). 도착 화면이 광고에 적힌 것과 다르면(서브링크 등) 그것도
+  if (now && now.ad) fetch("/rm/ad_names.json").then(function (r) { return r.json(); }).then(function (d) {
+    var x = d[now.ad]; if (!x) return;
+    now.adt = x[0].replace(/\{keyword:([^}]*)\}/i, function (_, k) { return now.kw || k; });
+    if (q.search && q.search !== x[1]) now.to = q.search;
+    saved = now;
+    try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+  }).catch(function () {});
 
   window.RM_SRC = function () {
     var s = saved || now;
     if (!s) return "직접 방문(주소 입력·즐겨찾기)";
     return s.how + (s.kw ? " · 검색어 " + s.kw : "") + (s.rank ? " · " + s.rank + "위" : "") +
-           (s.camp ? " · " + s.camp : "") + (s.at ? " (" + s.at + " 들어옴)" : "");
+           (s.camp ? " · " + s.camp : "") + (s.at ? " (" + s.at + " 들어옴)" : "") +
+           (s.adt ? " · 광고 「" + s.adt + "」" : "") + (s.to ? " · 도착 「" + s.to + "」" : "");
   };
 })();

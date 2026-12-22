@@ -415,7 +415,9 @@
   }
   window.RM_VLOG = function (page) { send(page); };  // 11-20 접수 결과 기록용(상담창 submit에서 부름)
   var external = true; try { external = !ref || new URL(ref).host !== location.host; } catch (e) {}
-  if (external) fetch("https://api.ipify.org?format=json").then(function (r) { return r.json(); }).catch(function () { return {}; })
+  // 상품 보고 뒤로 온 것·새로고침은 새로 들어온 게 아니다 — 광고 클릭으로 또 세서 진짜 손님이 차단되던 것 (12-22 대표님 "해결해")
+  var again = false; try { again = /back_forward|reload/.test((performance.getEntriesByType("navigation")[0] || {}).type || ""); } catch (e) {}
+  if (external && !again) fetch("https://api.ipify.org?format=json").then(function (r) { return r.json(); }).catch(function () { return {}; })
     .then(function (j) { send(location.pathname, (j && j.ip) || ""); });
   // 상품을 눌러 본 기록 (12-22 대표님 "어디서 나가는지 보이게") — 사이트 안에서 상세를 열 때 "클릭:상품 <번호>". IP 없음·광고 표시 없음(자동 차단에 안 셈), 같은 상품은 한 번만
   if (!external && /^\/detail\.html/.test(location.pathname)) try {
