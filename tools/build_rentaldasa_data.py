@@ -36,6 +36,7 @@ for no, it in items.items():
             # 카드할인 금액은 안 넣는다 — 기본 월 요금만 (10-27 대표님 "카드할인 빼고 금액 적자")
             tt = [[x[0], x[1]] for x in tl if x[0]]
             if len(tt) > 1: r['t'] = tt
+            if base and len(base) > 4: r['p'] = base[4]  # 할인 기간 요금 [기간 말, 그 뒤 요금, 부터] (12-24)
             out.append(r)
         continue
     by = terms(it.get('ItemAllianceCardDetail'))

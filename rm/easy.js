@@ -11,6 +11,8 @@
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function won(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+  // 할인 기간 요금 [기간 말, 그 뒤 요금(0=모름), 부터] → "처음 15개월 요금 · 그 뒤 월 38,900원" (12-24 대표님 · promo.py 와 같은 말)
+  function promoText(p) { return p[0] + " 요금 · " + (/차$/.test(p[0]) ? "그 외 달" : "그 뒤") + (p[1] ? " 월 " + won(p[1]) + "원" + (p[2] ? "부터" : "") : " 요금은 상담 때 안내"); }
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
   function validTel(s) { return /^01[016789]\d{7,8}$/.test(digits(s)); }
   function fmtTel(s) { var d = digits(s); return d.length === 11 ? d.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3") : d.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"); }
@@ -64,11 +66,11 @@
       if (f.item.ModelName) lines.push("모델명: " + f.item.ModelName);
       lines.push("렌탈사: " + f.item.BrandName);
       lines.push("렌탈기간: " + f.item.DutyUsePeriod + "개월");
-      lines.push("월 렌탈료: " + won(f.item.RentalFee) + "원");
+      lines.push("월 렌탈료: " + won(f.item.RentalFee) + "원" + (f.item.Promo ? " (" + promoText(f.item.Promo) + ")" : ""));
       if (f.item.CardFee) lines.push("카드 할인 시: " + won(f.item.CardFee) + "원");
     } else if (f.item) {
       lines.push("상품: " + f.item.ItemName + (f.item.ModelName ? " (" + f.item.ModelName + ")" : "") +
-        (f.item.RentalFee ? " · 월 " + won(f.item.RentalFee) + "원" : "") + (f.item.DutyUsePeriod ? " · " + f.item.DutyUsePeriod + "개월" : ""));
+        (f.item.RentalFee ? " · 월 " + won(f.item.RentalFee) + "원" + (f.item.Promo ? " (" + promoText(f.item.Promo) + ")" : "") : "") + (f.item.DutyUsePeriod ? " · " + f.item.DutyUsePeriod + "개월" : ""));
       if (f.item.ModelName) lines.push("모델명: " + f.item.ModelName);
     }
     if (f.addr) lines.push("주소: " + f.addr);
@@ -141,10 +143,10 @@
     var what = it && it.Pick
       ? '<div class="rm-prod rm-pick">' + (it.Img ? '<img src="' + esc(it.Img) + '" alt="">' : "") + "<div><span>" + esc(it.ModelName || "") + "</span><b>" + esc(it.ItemName) + "</b>" +
         "<span>" + esc(it.BrandName) + " · 렌탈기간 " + esc(it.DutyUsePeriod) + "개월</span>" +
-        "<em>월 렌탈료 " + won(it.RentalFee) + "원</em>" + (it.CardFee ? '<i>카드 할인 시 ' + won(it.CardFee) + "원</i>" : "") + "</div></div>"
+        "<em>월 렌탈료 " + won(it.RentalFee) + "원</em>" + (it.Promo ? "<span>" + esc(promoText(it.Promo)) + "</span>" : "") + (it.CardFee ? '<i>카드 할인 시 ' + won(it.CardFee) + "원</i>" : "") + "</div></div>"
       : it
       ? '<div class="rm-prod"><b>' + esc(it.ItemName) + "</b><span>" + esc(it.ModelName || "") +
-        (it.RentalFee ? " · 월 " + won(it.RentalFee) + "원" : "") + (it.DutyUsePeriod ? " · " + esc(it.DutyUsePeriod) + "개월" : "") + "</span></div>"
+        (it.RentalFee ? " · 월 " + won(it.RentalFee) + "원" + (it.Promo ? " (" + esc(promoText(it.Promo)) + ")" : "") : "") + (it.DutyUsePeriod ? " · " + esc(it.DutyUsePeriod) + "개월" : "") + "</span></div>"
       : "";  // 관심 품목 고르기 칸 뺌 — 번호만 (10-30 대표님 "이것도 빼"). 품목은 보던 페이지(ctx)로만 적는다
     sheet.classList.toggle("ap", !!(it && it.Pick));
     if (it && it.Pick) return openApply(it);
@@ -185,7 +187,8 @@
     var prod = '<div class="sf-prod">' + (it.Img ? '<img src="' + esc(it.Img) + '" alt="">' : "") +
       '<div class="sf-pt"><small>' + esc(it.ModelName || "") + "</small><b>" + esc(it.ItemName) + "</b>" +
       '<span class="sf-chips"><em>' + esc(it.BrandName) + "</em><em>" + esc(it.DutyUsePeriod) + "개월</em></span></div>" +
-      '<div class="sf-fee"><span>월 렌탈료</span><b>' + won(it.RentalFee) + "원</b>" +
+      '<div class="sf-fee"><span>' + (it.Promo ? esc(it.Promo[0]) + " " : "") + '월 렌탈료</span><b>' + won(it.RentalFee) + "원</b>" +
+      (it.Promo ? '<small class="af">' + esc(promoText(it.Promo).split(" · ")[1]) + "</small>" : "") +
       (it.CardFee ? "<small>카드 할인 시 월 " + won(it.CardFee) + "원 (전월 실적 조건)</small>" : "") + "</div></div>";
     var fld = function (label, html, wide, need) {
       return '<label class="sf-f' + (wide ? " wide" : "") + '"><span>' + label + (need ? "<b>필수</b>" : "") + "</span>" + html + "</label>";

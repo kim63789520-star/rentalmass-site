@@ -755,7 +755,8 @@ function card(p){
     +'<div class="name">'+esc(p.title)+'</div>'
     +'<div class="model">'+esc(p.model)+'</div>'
     +'<div class="foot"><div class="m">월<b>'+won(p.m)+'<small>원</small></b>'
-    +(tt?'<i class="m2 terms">'+tt+'</i>':'')
+    +(p.p?'<i class="m2 terms">'+esc(p.p[0])+' 요금 · '+(/차$/.test(p.p[0])?'그 외 달':'그 뒤')+(p.p[1]?' 월 '+won(p.p[1])+'원'+(p.p[2]?'부터':''):' 요금은 상담 때 안내')+'</i>':'')
+    +(tt&&!p.p?'<i class="m2 terms">'+tt+'</i>':'')
 +'</div></div>'
     +'<span class="go">자세히 보기 ›</span><span class="det" data-det="1">자세히 보기 ›</span></div></a>';
 }

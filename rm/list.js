@@ -30,11 +30,12 @@
       return '<a class="pc pc-x" href="/detail.html?item=' + esc(no) + '">' + ph + '<span class="pc-bd"><span class="pc-mk">' + esc(maker) + '</span><span class="pc-nm">' + esc(name) + '</span>'
         + '<span class="pc-md">' + esc(model) + '</span>' + box + note + '<span class="pc-go">요금 비교하기 →</span></span></a>';
     }
+    var pr = r[13], af = pr ? '<span class="pc-af"><b>' + esc(pr[0]) + '</b> 요금 · ' + (/차$/.test(pr[0]) ? "그 외 달" : "그 뒤") + (pr[1] ? ' 월 ' + won(pr[1]) + '원' + (pr[2] ? '부터' : '') : ' 요금은 상담 때 안내') + '</span>' : "";  // 할인 기간 요금 (12-24)
     var badge = nco > 1 ? '<span class="b b-co">렌탈사 ' + nco + '곳 비교</span>' : '<span class="b b-one">' + esc(co) + '</span>';
     return '<a class="pc" href="/detail.html?item=' + esc(no) + '">' + ph + '<span class="pc-bd"><span class="pc-bs">' + badge + '</span>'
       + '<span class="pc-md">' + esc(model) + '</span><span class="pc-nm">' + esc(name) + '</span>'
-      + '<span class="pc-pr"><small>월</small><b>' + won(fee) + '</b><small>원</small>' + (months ? '<em>' + months + '개월</em>' : "") + '</span>'
-      + (cd ? '<span class="pc-cd">카드 할인 시 월 ' + won(cd) + '원</span>' : '<span class="pc-cd none"></span>') + '</span></a>';
+      + '<span class="pc-pr"><small>월</small><b>' + won(fee) + '</b><small>원</small>' + (months ? '<em>' + months + '개월</em>' : "") + '</span>' + af
+      + (cd ? '<span class="pc-cd">' + (pr ? '할인 기간 ' : '') + '카드 할인 시 월 ' + won(cd) + '원</span>' : '<span class="pc-cd none"></span>') + '</span></a>';
   }
 
   // ---- 조건 묶음: [{name, opts: [{label, test(row)}]}] — 묶음 안은 '또는', 묶음끼리는 '그리고'

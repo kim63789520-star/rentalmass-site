@@ -107,6 +107,7 @@ body.rm-main { margin: 0; background: var(--bg); color: var(--ink); line-height:
 .pc-pr small { font-size: 14px; color: var(--ink); font-weight: 600; }
 .pc-pr b { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink); }
 .pc-pr em { font-style: normal; font-size: 12.5px; color: var(--faint); margin-left: 6px; }
+.pc-af { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: #4b5563; }  .pc-af b { color: #16181d; font-weight: 700; }
 .pc-cd { font-size: 13px; color: var(--acc); font-weight: 700; min-height: 19px; }
 .m-note { margin: 48px 0 0; text-align: center; font-size: 12.5px; color: var(--faint); }
 

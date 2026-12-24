@@ -11,9 +11,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"렌탈몰라","alternateName":"다콩","url":"https://rentalmass.co.kr/","telephone":"010-8175-7015","description":"정수기·안마의자·공기청정기 등 가전 렌탈의 렌탈사별 기간 요금과 카드 할인을 비교해 상담하는 렌탈 상담 사이트","contactPoint":{"@type":"ContactPoint","telephone":"010-8175-7015","contactType":"customer service","areaServed":"KR","availableLanguage":"Korean"}}</script>
 <link rel="stylesheet" href="/css/pretendard/static/pretendard-subset.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-<link rel="stylesheet" href="/rm/easy.css?v=202612240513">
-<link rel="stylesheet" href="/rm/main.css?v=202612240513">
-<script src="/rm/src.js?v=202612240513"></script>
+<link rel="stylesheet" href="/rm/easy.css?v=202612241206">
+<link rel="stylesheet" href="/rm/main.css?v=202612241206">
+<script src="/rm/src.js?v=202612241206"></script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'1612056800649940');fbq('init','1612056800649940');fbq('track','PageView');</script>
 </head>
 
@@ -223,7 +223,7 @@ function draw(){
   $('grGrid').innerHTML=!g?'<p class="gd-empty">위에서 등급을 누르거나 점수를 넣으면 가전이 나옵니다.</p>':rows.slice(0,shown).map(function(r){var o=best(r);
     return '<a class="gd-item" href="/detail.html?item='+encodeURIComponent(r[0])+'"><span class="gd-ph">'+pic(r,300)+'</span>'+
       (r[2]?'<span class="gd-mk">'+esc(r[2])+'</span>':'')+'<span class="gd-nm">'+esc(name(r))+'</span>'+
-      '<span class="gd-pr"><small>월 </small>'+won(o[1])+'<small>원</small></span><span class="gd-mo">'+esc(o[0])+' '+o[2]+'개월</span></a>';}).join('');
+      '<span class="gd-pr"><small>월 </small>'+won(o[1])+'<small>원</small></span><span class="gd-mo">'+esc(o[0])+' '+o[2]+'개월</span>'+(o[4]?'<span class="gd-mo"><b>'+esc(o[4][0])+'</b> 요금 · '+(/차$/.test(o[4][0])?'그 외 달':'그 뒤')+(o[4][1]?' 월 '+won(o[4][1])+'원'+(o[4][2]?'부터':''):' 요금은 상담 때 안내')+'</span>':'')+'</a>';}).join('');
   var left=rows.length-shown;
   $('grMore').hidden=left<=0;
   $('grMore').textContent=cat+' '+Math.min(24,left)+'개 더 보기';
@@ -261,9 +261,9 @@ draw();
 </footer>
 
 <script src="/js/jquery.min.js"></script>
-<script src="/config.js?v=202612240513"></script>
-<script src="/rm/shim.js?v=202612240513"></script>
-<script src="/rm/easy.js?v=202612240513"></script>
-<script src="/rm/main.js?v=202612240513"></script>
+<script src="/config.js?v=202612241206"></script>
+<script src="/rm/shim.js?v=202612241206"></script>
+<script src="/rm/easy.js?v=202612241206"></script>
+<script src="/rm/main.js?v=202612241206"></script>
 </body>
 </html>
