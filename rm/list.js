@@ -1,15 +1,20 @@
+// 모양 = 빌리고 목록 화면 그대로 (12-24 대표님 「빌리고랑 똑같이 만들어 · 빠짐없이」): 세부 칸 → 스마트필터 → 조건 입력 띠 → 전체 N·정렬 → 상품
 // rentalmass 목록 화면(/list.html) — 품목(cate_code) · 검색(search) · 전체 상품을 첫 화면과 같은 카드로 그린다
 // (12-03 대표님 "1번 고쳐" — 옛 복제판 목록 대신). 틀 = build_main.py list_page()
 // 자료: rm/data/find.json [번호, 상품명, 모델, 품목, 제조사, 렌탈사, 월요금, 개월, 카드할인 시, 사진, 렌탈사 수, 기간별, 비교]
-//       rm/data/lcat/<품목>.json {Filter, POPULAR, fsets} · rm/data/cats.json {코드: [이름, 윗 코드]}
+//       rm/data/lcat/<품목>.json {rows: 상품 줄, facets: [[묶음, [[값, [rows 자리]]…]]…], biz: 업소용 자리} (facets.py · 12-24 상세검색 표)
+//       rm/data/cats.json {코드: [이름, 윗 코드]}
+// 품목 고정 화면(/cate/<품목>.html)도 이 파일을 쓴다 — window.RM_LS = {code, home:1} 이면 머리말은 그대로 두고 표·상품만 채운다
 (function () {
   var qs = new URLSearchParams(location.search);
-  var code = qs.get("cate_code") || "", q = (qs.get("search") || "").trim();
+  var LS = window.RM_LS || null;
+  var code = LS ? LS.code : qs.get("cate_code") || "", q = LS ? "" : (qs.get("search") || "").trim();
   var V = window.RM_BUILD || "";
   var el = function (id) { return document.getElementById(id); };
   var grid = el("lsGrid"), PER = 24;
-  var st = { shown: PER, sort: "pop", sel: {}, open: false };
-  var base = [], groups = [], KEY = "rm_ls:" + location.search;
+  var st = { shown: PER, sort: "pop", sel: {}, open: false, more: {} };
+  var base = [], groups = [], pin = [];
+  function key() { return "rm_ls:" + location.pathname + location.search; }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function won(n) { return Number(n || 0).toLocaleString("ko-KR"); }
@@ -38,66 +43,122 @@
       + (cd ? '<span class="pc-cd">' + (pr ? '할인 기간 ' : '') + '카드 할인 시 월 ' + won(cd) + '원</span>' : '<span class="pc-cd none"></span>') + '</span></a>';
   }
 
-  // ---- 조건 묶음: [{name, opts: [{label, test(row)}]}] — 묶음 안은 '또는', 묶음끼리는 '그리고'
-  function topCount(idx, n) {
+  // ---- 조건 묶음: [{name, opts: [{label, has: {상품번호: 1}}]}] — 묶음 안은 '또는', 묶음끼리는 '그리고'
+  var MK = { "LG전자": "LG", "삼성전자": "삼성", "오텍캐리어": "캐리어" };
+  function byValue(name, keys, n, sortKey) {
     var c = {};
-    base.forEach(function (r) { if (r[idx]) c[r[idx]] = (c[r[idx]] || 0) + 1; });
-    return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, n).map(function (k) {
-      return { label: k, test: function (r) { return r[idx] === k; } };
-    });
+    base.forEach(function (r) { keys(r).forEach(function (k) { if (k) (c[k] = c[k] || {})[r[0]] = 1; }); });
+    var size = function (k) { return Object.keys(c[k]).length; };
+    var ks = Object.keys(c).sort(sortKey || function (a, b) { return size(b) - size(a); }).slice(0, n);
+    return { name: name, opts: ks.map(function (k) { return { label: k, has: c[k] }; }) };
   }
-  function feeGroup() {
-    var cuts = [[0, 20000, "2만 원 이하"], [20000, 40000, "2만~4만 원"], [40000, 60000, "4만~6만 원"], [60000, 100000, "6만~10만 원"], [100000, 1e9, "10만 원 이상"]];
-    var opts = cuts.map(function (c) { return { label: c[2], test: function (r) { return r[6] > c[0] && r[6] <= c[1]; } }; })
-      .filter(function (o) { return base.some(o.test); });
-    return opts.length > 1 ? { name: "월 요금", opts: opts } : null;
+  function feeGroup() {   // 빌리고 스마트필터와 같은 구간 (facets.py FEE 와 같게)
+    var cuts = [[0, 9999, "1만원이하"], [10000, 19999, "1만원대"], [20000, 29999, "2만원대"], [30000, 39999, "3만원대"], [40000, 49999, "4만원대"], [50000, 79999, "5~7만원대"], [80000, 99999, "8~10만원대"], [100000, 1e9, "10만원이상대"]];
+    return byValue("렌탈료", function (r) { return cuts.filter(function (c) { return r[6] >= c[0] && r[6] <= c[1]; }).map(function (c) { return c[2]; }); }, 9,
+      function (a, b) { var ix = function (l) { return cuts.findIndex(function (c) { return c[2] === l; }); }; return ix(a) - ix(b); });
+  }
+  function coGroup() { return byValue("렌탈사", function (r) { return [r[5]]; }, 40); }
+  function plainGroups() {   // 검색·전체 상품 — 품목이 섞여 있어 스펙 묶음은 없다
+    return [coGroup(), byValue("브랜드", function (r) { return [MK[r[4]] || r[4]]; }, 40), feeGroup(), byValue("품목", function (r) { return [r[3]]; }, 40),
+      byValue("약정 기간", function (r) { return (r[11] || []).map(function (t) { return t[0] + "개월"; }); }, 12, function (a, b) { return parseInt(a, 10) - parseInt(b, 10); })];
   }
   function catGroups(d) {
-    return (d.Filter || []).map(function (f) {
-      var codes = String(f.FilterCodeList || "").split('"^"'), vals = String(f.FilterValueList || "").split('"^"');
-      var opts = codes.map(function (c, i) {
-        var set = {};
-        (d.fsets[f.PropertyNo + ":" + c] || []).forEach(function (n) { set[n] = 1; });
-        return { label: vals[i] || c, test: function (r) { return set[r[0]] === 1; } };
-      }).filter(function (o) { return o.label && base.some(o.test); });
-      return { name: f.PropertyName === "브랜드" ? "렌탈사" : f.PropertyName, opts: opts };
-    }).filter(function (g) { return g.opts.length > 1; });
+    var ok = {};
+    base.forEach(function (r) { ok[r[0]] = 1; });
+    return d.facets.map(function (g) {
+      if (el0 && g[0] === "렌탈사") return coGroup();   // 조건을 넣었으면 그 조건으로 되는 렌탈사·요금 기준
+      if (el0 && g[0] === "렌탈료") return feeGroup();
+      return { name: g[0], opts: g[1].map(function (o) {
+        var has = {};
+        o[1].forEach(function (i) { var no = d.rows[i][0]; if (ok[no]) has[no] = 1; });
+        return { label: o[0], has: has };
+      }).filter(function (o) { return Object.keys(o.has).length; }) };
+    });
+  }
+  function passes(r, skip) {
+    return groups.every(function (g, gi) {
+      var on = st.sel[gi];
+      if (gi === skip || !on || !on.length) return true;
+      return on.some(function (oi) { return g.opts[oi] && g.opts[oi].has[r[0]]; });
+    });
+  }
+  // 값 옆 숫자 = 다른 묶음에서 고른 조건까지 맞는 상품 수 (누르면 나올 개수)
+  function counts() {
+    var plain = !Object.keys(st.sel).some(function (k) { return st.sel[k].length; });
+    return groups.map(function (g, gi) {
+      if (plain) return g.opts.map(function (o) { return Object.keys(o.has).length; });
+      var rows = base.filter(function (r) { return passes(r, gi); });
+      return g.opts.map(function (o) { return rows.reduce(function (n, r) { return n + (o.has[r[0]] ? 1 : 0); }, 0); });
+    });
+  }
+
+  // ---- 고른 조건을 주소에 남긴다 (?f=온도:냉수+온수;제조사:코웨이|LG) — 그 화면 그대로 손님에게 보낼 수 있게
+  function readUrl() {
+    var u = new URLSearchParams(location.search), f = u.get("f") || "", s = u.get("s") || "";
+    st.sel = {};
+    f.split(";").forEach(function (part) {
+      var k = part.indexOf(":"), name = part.slice(0, k), vals = part.slice(k + 1).split("|");
+      groups.forEach(function (g, gi) {
+        if (g.name !== name) return;
+        var on = [];
+        g.opts.forEach(function (o, oi) { if (vals.indexOf(o.label) >= 0) on.push(oi); });
+        if (on.length) st.sel[gi] = on;
+      });
+    });
+    if (/^(low|high|new)$/.test(s)) st.sort = s;
+  }
+  function writeUrl() {
+    var p = new URLSearchParams(location.search), f = [];
+    groups.forEach(function (g, gi) { var on = st.sel[gi]; if (on && on.length) f.push(g.name + ":" + on.map(function (oi) { return g.opts[oi].label; }).join("|")); });
+    if (f.length) p.set("f", f.join(";")); else p.delete("f");
+    if (st.sort !== "pop") p.set("s", st.sort); else p.delete("s");
+    var t = p.toString();
+    try { history.replaceState(history.state, "", location.pathname + (t ? "?" + t : "") + location.hash); } catch (e) {}
+    markTabs();
   }
 
   function current() {
-    var rows = base.filter(function (r) {
-      return groups.every(function (g, gi) {
-        var on = st.sel[gi];
-        if (!on || !on.length) return true;
-        return on.some(function (oi) { return g.opts[oi] && g.opts[oi].test(r); });
-      });
-    });
+    var pinned = [];
+    var rows = base.filter(function (r) { return passes(r, -1); });
     if (st.sort === "low" || st.sort === "high") {
       var dir = st.sort === "low" ? 1 : -1;
       rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (a[0][6] - b[0][6]) * dir || a[1] - b[1]; }).map(function (x) { return x[0]; });
-    } else if (st.sort === "cmp") {
-      rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (b[0][10] - a[0][10]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+    } else if (st.sort === "new") {   // 등록 번호가 큰 순 — 날짜가 있는 빌리고 상품(f_) 먼저, 번호만 있는 상품은 그 뒤
+      var no = function (r) { var f = String(r[0]).indexOf("f_") === 0; return (f ? 1e9 : 0) + Number(String(r[0]).replace("f_", "")); };
+      rows = rows.slice().sort(function (a, b) { return no(b) - no(a); });
     } else {
       // 추천순: 세 칸에 한 칸은 렌탈사 요금 비교가 있는 상품 — 첫 줄이 1곳짜리만이라 「N곳 중 최저」가 안 보이던 것(12-21 대표님 ㅇㅇ)
-      var c = [], o = [], out = [];
+      var c = [], o = [], out = [], at = {};
+      if (pin.length) {  // 품목 고정 화면 — 처음부터 보이던 「많이 보는 상품」을 앞에 그대로 둔다
+        rows.forEach(function (r) { at[r[0]] = r; });
+        var head = pin.map(function (n) { return at[n]; }).filter(Boolean);
+        rows = rows.filter(function (r) { return pin.indexOf(r[0]) < 0; });
+        pinned = head;
+      }
       rows.forEach(function (r) { (r[12] && r[12].length ? c : o).push(r); });
       while (c.length || o.length) out.push((out.length % 3 === 0 && c.length) || !o.length ? c.shift() : o.shift());
-      rows = out;
+      rows = pinned.concat(out);
     }
     return rows;
   }
 
+  var HEAD = "<div class=\"ls-ft\"><b><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 5h5m5 0h10M2 12h11m5 0h4M2 19h3m5 0h12\"/><circle cx=\"9.5\" cy=\"5\" r=\"2.5\"/><circle cx=\"15.5\" cy=\"12\" r=\"2.5\"/><circle cx=\"7.5\" cy=\"19\" r=\"2.5\"/></svg>스마트필터</b><button type=\"button\" class=\"ls-tg\" id=\"lsTg\" aria-expanded=\"false\">더보기</button><button type=\"button\" class=\"ls-rs\" id=\"lsReset3\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5\"/></svg><span>선택</span>초기화</button></div>";   // facets.py HEAD 와 같은 머리
   function drawFilters() {
     var box = el("lsFilters");
     if (!groups.length) { box.hidden = true; return; }
-    var SHOW = 3;
+    var SHOW = 3, MAX = 18, cn = counts();
     box.hidden = false;
-    box.innerHTML = groups.map(function (g, gi) {
-      var on = st.sel[gi] || [];
-      return '<div class="ls-f' + (gi >= SHOW && !st.open ? " hide" : "") + '"><b>' + esc(g.name) + '</b><div class="ls-chs">'
-        + g.opts.map(function (o, oi) { return '<button type="button" data-g="' + gi + '" data-o="' + oi + '"' + (on.indexOf(oi) >= 0 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(o.label) + '</button>'; }).join("")
-        + '</div></div>';
-    }).join("") + (groups.length > SHOW ? '<button type="button" class="ls-tg" id="lsTg">' + (st.open ? "조건 접기 ▲" : "조건 더 보기 (" + (groups.length - SHOW) + ") ▼") + '</button>' : "");
+    box.className = "ls-filters" + (st.open ? " open" : "");
+    box.innerHTML = HEAD + groups.map(function (g, gi) {
+      var on = st.sel[gi] || [], left = g.opts.length - MAX, full = left < 2 || st.more[gi];
+      return '<div class="ls-f' + (gi >= SHOW ? " ex" : "") + '"><b>' + esc(g.name) + '</b><div class="ls-chs">'
+        + g.opts.map(function (o, oi) {
+          var is = on.indexOf(oi) >= 0, z = !cn[gi][oi] && !is;
+          return '<button type="button" data-g="' + gi + '" data-o="' + oi + '" data-n="' + cn[gi][oi] + '" class="' + (is ? "on" : "") + (z ? " z" : "") + (oi >= MAX && !full && !is ? " x" : "") + '" aria-pressed="' + is + '"' + (z ? " disabled" : "") + '>' + esc(o.label) + '</button>';
+        }).join("") + (left < 2 ? "" : '<button type="button" class="ls-pm" data-m="' + gi + '" aria-expanded="' + !!st.more[gi] + '">' + (st.more[gi] ? "접기" : "더보기") + '</button>') + '</div></div>';
+    }).join("");
+    el("lsTg").textContent = st.open ? "접기" : "더보기";
+    el("lsTg").setAttribute("aria-expanded", st.open);
   }
   function drawPicked() {
     var out = [];
@@ -107,10 +168,11 @@
   function draw() {
     var rows = current(), n = Math.min(st.shown, rows.length);
     grid.innerHTML = rows.slice(0, n).map(card).join("");
-    el("lsCount").innerHTML = "상품 <b>" + won(rows.length) + "</b>개" + (rows.length !== base.length ? " · 전체 " + won(base.length) + "개 중" : "");
+    var any = Object.keys(st.sel).some(function (k) { return st.sel[k].length; });
+    el("lsCount").innerHTML = (any ? "선택한 조건 " : "전체 ") + "<b>" + won(rows.length) + "</b>";
     el("lsEmpty").hidden = rows.length > 0;
-    el("lsSort").style.display = rows.length ? "" : "none";
-    el("lsReset2").hidden = !Object.keys(st.sel).some(function (k) { return st.sel[k].length; });
+    el("lsSortM").value = st.sort;
+    el("lsReset2").hidden = !any;
     var more = el("lsMore");
     more.hidden = n >= rows.length;
     more.textContent = "더 보기 (" + won(rows.length - n) + "개 남음)";
@@ -120,59 +182,145 @@
   function toggle(gi, oi) {
     var a = st.sel[gi] || (st.sel[gi] = []), k = a.indexOf(oi);
     if (k >= 0) a.splice(k, 1); else a.push(oi);
-    st.shown = PER; drawFilters(); draw();
+    st.shown = PER; redraw();
   }
-  function reset() { st.sel = {}; st.shown = PER; drawFilters(); draw(); }
+  // 휴대폰은 값 줄이 옆으로 밀리므로 다시 그려도 밀어 둔 자리를 지킨다
+  function redraw() {
+    var rows = el("lsFilters").querySelectorAll(".ls-chs"), x = [].map.call(rows, function (r) { return r.scrollLeft; });
+    drawFilters(); draw(); writeUrl();
+    [].forEach.call(el("lsFilters").querySelectorAll(".ls-chs"), function (r, i) { if (x[i]) r.scrollLeft = x[i]; });
+  }
+  function reset() { st.sel = {}; st.shown = PER; redraw(); }
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("button") : null;
     if (!t) return;
+    if (t.dataset.m != null) { st.more[t.dataset.m] = !st.more[t.dataset.m]; drawFilters(); return; }
     if (t.id === "lsTg") { st.open = !st.open; drawFilters(); return; }
-    if (t.id === "lsReset" || t.id === "lsReset2") { reset(); return; }
+    if (t.id === "cfGo") { cfOpen(); return; }
+    if (t.id === "cfOff") { cfSave(null); return; }
+    if (t.id === "lsReset3" || t.id === "lsReset" || t.id === "lsReset2") { reset(); return; }
     if (t.id === "lsMore") { st.shown += PER; draw(); return; }
-    if (t.parentNode && t.parentNode.id === "lsSort") { st.sort = t.dataset.s; st.shown = PER; draw(); return; }
+    if (t.parentNode && t.parentNode.id === "lsSort") { st.sort = t.dataset.s; st.shown = PER; draw(); writeUrl(); return; }
     if (t.dataset.g != null && (t.closest("#lsFilters") || t.closest("#lsPicked"))) toggle(+t.dataset.g, +t.dataset.o);
   });
 
+  el("lsSortM").addEventListener("change", function () { st.sort = this.value; st.shown = PER; draw(); writeUrl(); });
+
+  // 세부 칸 — ?f=종류:로봇청소기 처럼 값 하나로 가는 칸은 지금 조건과 같을 때 칠한다
+  function markTabs() {
+    var f = new URLSearchParams(location.search).get("f") || "", s = el("lsSub");
+    if (!s || !s.children.length) return;
+    var as = [].slice.call(s.children), me = as.filter(function (a) { return a.dataset.c === code && a.dataset.f && a.dataset.f === f; })[0]
+      || as.filter(function (a) { return a.dataset.c === code && !a.dataset.f; })[0];
+    as.forEach(function (a) { a.classList.toggle("on", a === me); if (a === me) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (LS && me) { h0 = h0 || el("lsTitle").textContent; el("lsTitle").textContent = me.dataset.f ? (/^(전체|기타)$/.test(me.textContent) ? h0 : tabName(me.textContent)) : h0; }
+  }
+  var h0 = "";
+  function tabName(t) { return (code === "1000210010" ? t + " 정수기" : code === "1000110010" && !/에어컨/.test(t) ? t + " 에어컨" : code === "1000110009" && !/냉난방기/.test(t) ? t + " 냉난방기" : t) + " 렌탈"; }
+
+  // ---- 「조건 입력하고 맞춤 상품 보기」 — 신용카드 · 태어난 해 · 신용점수 3개를 받아 접수해 볼 수 있는 렌탈사 상품만 남긴다
+  // 기준 자료 rm/data/elig.json (build_grade_page.elig — 등급별 가전 /grade/ 와 같은 기준). 답은 이 브라우저에만 두고 주소·서버로 보내지 않는다
+  var el0 = null, elig = null, all = [], catD = null, CF = null;
+  try { CF = JSON.parse(sessionStorage.getItem("rm_cf") || "null"); } catch (e) {}
+  var PT = { n: ["900~1000", "870~899", "840~869", "805~839", "750~804", "665~749", "600~664", "515~599", "445~514", "0~444"], k: ["942~1000", "891~941", "832~890", "768~831", "698~767", "630~697", "530~629", "454~529", "335~453", "0~334"] };
+  function cfRow(r) {
+    var a = elig[r[0]]; if (!a) return null;
+    var age = new Date().getFullYear() - CF.y;   // 생일을 모르니 만 나이·연 나이 중 하나라도 맞으면 보여 준다
+    var o = a.filter(function (x) { return x[3] >= CF.g && age >= x[4] && age - 1 <= x[5]; })[0];
+    if (!o) return null;
+    var c = r.slice(), same = o[0] === r[5] && o[1] === r[6];
+    c[5] = o[0]; c[6] = o[1]; c[7] = o[2]; c[8] = CF.card && same ? r[8] : null; c[10] = 1; c[11] = [[o[2], o[1]]]; c[12] = null; c[13] = o[6] || null;
+    return c;
+  }
+  function setBase() {
+    el0 = CF && elig ? CF : null;
+    base = el0 ? all.map(cfRow).filter(Boolean) : all;
+    groups = (catD ? catGroups(catD) : plainGroups()).filter(function (g) { return g.opts.length > 1; });
+    readUrl();
+    drawLine();
+  }
+  function drawLine() {
+    var L = el("cfLine"); if (!L) return;
+    L.classList.toggle("on", !!el0);
+    L.innerHTML = !el0 ? '<b>접수해 볼 수 있는 상품만 <span class="pcx">모아서 </span>보여드릴게요.</b><span><button type="button" id="cfGo">조건 입력하<span class="pcx">고 맞춤 상품 보</span>기</button></span>'
+      : '<b>' + el0.y + '년생 · ' + (el0.g ? el0.g + '등급' : '점수 모름') + ' · 신용카드 ' + (el0.card ? '있음' : '없음') + ' <i>' + (base.length ? '접수해 볼 수 있는 상품 ' + won(base.length) + '개' : '이 품목은 상담으로 되는 곳을 찾아 드려요') + '</i><small>실제 승인은 렌탈사 심사로 정해져요.</small></b>'
+        + '<span>' + (base.length ? '' : '<button type="button" id="cfAsk">상담 신청</button>') + '<button type="button" id="cfGo">조건 바꾸기</button><button type="button" class="off" id="cfOff">해제</button></span>';
+    var k = el("cfAsk"); if (k) k.onclick = function () { if (window.RM_OPEN) window.RM_OPEN({ from: "맞춤 상품 보기" }); else location.href = "/find.html"; };
+  }
+  function getElig() { return elig ? Promise.resolve() : load("elig.json").then(function (d) { elig = d; }); }
+  function cfSave(v) {
+    CF = v;
+    try { if (v) sessionStorage.setItem("rm_cf", JSON.stringify(v)); else sessionStorage.removeItem("rm_cf"); } catch (e) {}
+    return (v ? getElig() : Promise.resolve()).then(function () { st.shown = PER; setBase(); drawFilters(); draw(); writeUrl(); }).catch(function () { CF = null; });
+  }
+  function cfOpen() {
+    var d = document.createElement("dialog"), step = 0, kind = "n", v = { card: CF ? CF.card : 1, y: CF ? CF.y : 0, g: CF ? CF.g : 0 }, now = new Date().getFullYear();
+    d.className = "cf"; d.setAttribute("aria-label", "맞춤 상품 조건");
+    function show() {
+      var b = "";
+      if (step === 0) b = '<h2>혹시 신용카드 있으세요?</h2><p>알려주시면 카드 할인 요금까지 맞춰 보여 드려요.</p><div class="cf-ox"><button type="button" data-v="1"><i class="o"></i>신용카드가 있어요</button><button type="button" data-v="0"><i class="no"></i>신용카드가 없어요</button></div>';
+      if (step === 1) { b = '<h2>몇 년생이세요?</h2><p>렌탈사마다 가입할 수 있는 나이가 달라요.</p><select aria-label="태어난 해"><option value="">연도</option>'; for (var y = now - 18; y >= now - 91; y--) b += '<option' + (y === v.y ? " selected" : "") + '>' + y + '</option>'; b += '</select><button type="button" class="nx" data-v="y">다음</button>'; }
+      if (step === 2) b = '<h2>신용점수가 어느 쯤이세요?</h2><p>토스, 카카오뱅크에서 무료로 볼 수 있어요.</p><div class="cf-k"><button type="button" data-k="n"' + (kind === "n" ? ' class="on"' : "") + '>NICE</button><button type="button" data-k="k"' + (kind === "k" ? ' class="on"' : "") + '>KCB</button></div><div class="cf-g">'
+        + PT[kind].map(function (t, i) { return '<button type="button" data-v="' + (i + 1) + '">' + t.replace("~", "~") + '점</button>'; }).join("") + '</div><button type="button" class="nx no" data-v="0">잘 모르겠어요</button>';
+      d.innerHTML = '<div class="cf-top"><button type="button" class="bk" aria-label="앞으로"' + (step ? "" : " disabled") + '>‹</button><button type="button" class="cl" aria-label="닫기">×</button></div><small>' + ["3개만 골라주시면 돼요", "2개 남았어요", "마지막이에요"][step] + '</small><div class="cf-pr">' + [0, 1, 2].map(function (i) { return '<i' + (i <= step ? ' class="on"' : "") + '></i>'; }).join("") + '</div>' + b;
+    }
+    d.addEventListener("click", function (e) {
+      if (e.target === d) { d.close(); return; }
+      var t = e.target.closest("button"); if (!t) return;
+      e.stopPropagation();
+      if (t.className === "cl") { d.close(); return; }
+      if (t.className === "bk") { step--; show(); return; }
+      if (t.dataset.k) { kind = t.dataset.k; show(); return; }
+      if (step === 0) v.card = +t.dataset.v;
+      if (step === 1) { v.y = +d.querySelector("select").value; if (!v.y) { d.querySelector("select").focus(); return; } }
+      if (step === 2) { v.g = +t.dataset.v; d.close(); cfSave(v); return; }
+      step++; show();
+    });
+    d.addEventListener("close", function () { d.remove(); });
+    document.body.appendChild(d); show(); d.tabIndex = -1; d.showModal(); d.focus();
+  }
+
   // 상세를 보고 뒤로 오면 보던 자리 그대로 (조건·정렬·더 보기 수·스크롤)
-  function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ shown: st.shown, sort: st.sort, sel: st.sel, open: st.open, y: window.scrollY })); } catch (e) {} }
+  function save() { try { sessionStorage.setItem(key(), JSON.stringify({ shown: st.shown, sort: st.sort, sel: st.sel, open: st.open, y: window.scrollY })); } catch (e) {} }
   window.addEventListener("pagehide", save);
   var back = null;
   try {
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (nav && nav.type === "back_forward") back = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    if (nav && nav.type === "back_forward") back = JSON.parse(sessionStorage.getItem(key()) || "null");
   } catch (e) {}
 
   // ---- 머리: 위치 · 제목 · 세부 품목
+  var GR = {}, ORD = [].map.call(document.querySelectorAll(".mh-cat a[data-c]"), function (a) { return a.dataset.c; });
+  function groupKey() { var g = qs.get("g"); return !GR._home ? "" : g && GR[g] && GR[g].subs ? g : GR[code] ? code : GR._home[code] || ""; }
+  function subHtml(gr) { return gr.subs.map(function (x) { return '<a href="' + esc(x[1]) + '" data-c="' + esc(x[2]) + '" data-f="' + esc(x[3]) + '">' + esc(x[0]) + '</a>'; }).join(""); }
+  // 다른 묶음 칸에서 넘어온 품목 고정 화면(주방가전 → 정수기) — 세부 칸과 위쪽 줄 표시를 그 묶음으로 바꾼다
+  function borrow() {
+    var key = groupKey(), gr = GR[key]; if (!gr || !el("lsSub")) return;
+    el("lsSub").innerHTML = subHtml(gr);
+    [].forEach.call(document.querySelectorAll(".mh-cat a"), function (a) { a.classList.toggle("on", a.getAttribute("href") === gr.subs[0][1]); });
+  }
   function head(cats) {
     var bread = '<a href="/">홈</a><span>›</span>', title = "전체 상품", sub = "";
-    if (code && cats[code]) {
-      var me = cats[code], par = me[1] && cats[me[1]] ? me[1] : "";
-      title = me[0];
-      bread += (par ? '<a href="/list.html?cate_code=' + par + '">' + esc(cats[par][0]) + '</a><span>›</span>' : "") + "<b>" + esc(title) + "</b>";
-      var top = par || code;
-      var kids = Object.keys(cats).filter(function (c) { return cats[c][1] === top; });
-      if (kids.length > 1) {
-        sub = '<a href="/list.html?cate_code=' + top + '"' + (top === code ? ' class="on"' : "") + '>' + esc(cats[top][0]) + ' 전체</a>'
-          + kids.map(function (c) { return '<a href="/list.html?cate_code=' + c + '"' + (c === code ? ' class="on"' : "") + '>' + esc(cats[c][0]) + '</a>'; }).join("");
-      }
+    var key = groupKey(), gr = key && GR[key];
+    if (code && (cats[code] || gr)) {
+      title = GR[code] ? GR[code].name : cats[code][0];
+      bread += (gr && key !== code ? '<a href="' + esc(gr.subs[0][1]) + '">' + esc(gr.name) + '</a><span>›</span>' : "") + "<b>" + esc(title) + "</b>";
+      if (gr) sub = subHtml(gr);
       document.title = title + " 렌탈 요금 비교 | 렌탈몰라";
-      [].forEach.call(document.querySelectorAll(".mh-cat a[data-c]"), function (a) { if (a.dataset.c === code || a.dataset.c === par) { a.classList.add("on"); var bx = a.parentNode; if (bx.scrollWidth > bx.clientWidth) bx.scrollLeft = a.offsetLeft - 16; } });
+      [].forEach.call(document.querySelectorAll(".mh-cat a[data-c]"), function (a) { if (a.dataset.c === key) a.classList.add("on"); });
     } else if (q) {
       title = "‘" + q + "’ 검색 결과";
       bread += "<b>검색</b>";
       document.title = q + " 검색 | 렌탈몰라";
     } else {
       bread += "<b>전체 상품</b>";
-      var tops = Object.keys(cats).filter(function (c) { return !cats[c][1]; });
-      sub = '<a href="/list.html" class="on">전체</a>' + tops.map(function (c) { return '<a href="/list.html?cate_code=' + c + '">' + esc(cats[c][0]) + '</a>'; }).join("");
+      sub = '<a href="/list.html" data-c="" data-f="" class="on">전체</a>' + Object.keys(GR).filter(function (k) { return GR[k].subs; }).sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }).map(function (k) { return '<a href="' + esc(GR[k].subs[0][1]) + '">' + esc(GR[k].name) + '</a>'; }).join("");
     }
     el("lsBread").innerHTML = bread;
     el("lsTitle").textContent = title;
     var s = el("lsSub");
     s.innerHTML = sub; s.hidden = !sub;
-    var on = s.querySelector(".on");
-    if (on && on.scrollIntoView && s.scrollWidth > s.clientWidth) s.scrollLeft = on.offsetLeft - 16;
   }
 
   function searchRows(find, by) {
@@ -185,24 +333,33 @@
     }).catch(local);
   }
 
-  Promise.all([load("find.json"), load("cats.json").catch(function () { return {}; }), code ? load("lcat/" + code + ".json").catch(function () { return null; }) : null]).then(function (r) {
-    var find = r[0], cats = r[1], cat = r[2], by = {};
-    find.forEach(function (x) { by[x[0]] = x; });
-    head(cats);
+  // 품목은 그 품목 상품만 든 작은 파일로 그린다 — 전체 목록(find.json 2MB)은 검색·전체 상품에서만 받는다
+  if (LS) pin = [].map.call(grid.querySelectorAll('a[href*="item="]'), function (a) { return a.getAttribute("href").split("item=")[1]; });
+  Promise.all([LS ? {} : load("cats.json").catch(function () { return {}; }), code ? load("lcat/" + code + ".json").catch(function () { return null; }) : null, code ? null : load("find.json"), LS && !qs.get("g") ? {} : load("groups.json").catch(function () { return {}; }), CF ? getElig().catch(function () { CF = null; }) : null]).then(function (r) {
+    var cats = r[0], cat = r[1], find = r[2], by = {};
+    if (LS && !(cat && cat.rows)) throw new Error("lcat");
+    GR = r[3];
+    if (!LS) head(cats); else if (qs.get("g")) borrow();
+    var mo = document.querySelector(".mh-cat a.on");
+    if (mo && mo.parentNode.scrollWidth > mo.parentNode.clientWidth) mo.parentNode.scrollLeft = mo.offsetLeft - 16;
     var p;
-    if (code) p = Promise.resolve(cat ? cat.POPULAR.map(function (n) { return by[n]; }).filter(Boolean) : []);
-    else if (q) p = searchRows(find, by);
-    else p = Promise.resolve(find);
+    if (code) {
+      var biz = {};
+      if (LS && LS.home && cat) cat.biz.forEach(function (i) { biz[i] = 1; });
+      p = Promise.resolve(cat && cat.rows ? cat.rows.filter(function (x, i) { return !biz[i]; }) : []);
+    } else {
+      find.forEach(function (x) { by[x[0]] = x; });
+      p = q ? searchRows(find, by) : Promise.resolve(find);
+    }
     return p.then(function (rows) {
-      base = rows;
-      groups = code && cat ? catGroups(cat) : [{ name: "품목", opts: topCount(3, 14) }, { name: "제조사", opts: topCount(4, 14) }].filter(function (g) { return g.opts.length > 1; });
-      var fg = feeGroup();
-      if (fg && !groups.some(function (g) { return g.name === "렌탈료"; })) groups.splice(Math.min(2, groups.length), 0, fg);
-      if (back) { st.shown = back.shown || PER; st.sort = back.sort || "pop"; st.sel = back.sel || {}; st.open = !!back.open; }
-      drawFilters(); draw();
+      all = rows; catD = code && cat && cat.facets ? cat : null;
+      setBase();
+      if (back) { st.shown = back.shown || PER; st.sort = back.sort || st.sort; st.sel = back.sel || st.sel; st.open = !!back.open; }
+      drawFilters(); draw(); markTabs();
       if (back && back.y) window.scrollTo(0, back.y);
     });
   }).catch(function () {
+    if (LS) { el("lsFilters").hidden = true; return; }  // 품목 고정 화면은 처음 박힌 상품이라도 그대로 보인다
     el("lsCount").textContent = "상품을 불러오지 못했습니다. 새로 고침해 주세요.";
   });
 })();
