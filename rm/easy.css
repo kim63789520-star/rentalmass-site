@@ -375,7 +375,7 @@ html body input.rm-tel:focus, html body input.rm-name:focus { border-color: var(
 
 /* 아래 바 3칸(전화·카톡·접수신청). AI 상담은 12-24 대표님 말씀으로 뺐다 — 21일 동안 880번 방문에 연 것 3번 */
 .rm-bottom { border-top: 1px solid #e9eaee; box-shadow: 0 -6px 18px rgba(0, 0, 0, .10); }
-.rm-bottom .rm-b-tel { background: #fff; color: #16181d; }
+.rm-bottom .rm-b-tel { background: #1a9e57; color: #fff; }  /* 12-24 대표님 초록 */
 .rm-bottom .rm-b-kakao { background: #fee500; color: #16181d; }
 .rm-bottom .rm-b-ask { background: #f26b3a; color: #fff; }
 
