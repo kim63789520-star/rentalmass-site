@@ -137,6 +137,11 @@
     .fd-empty, .fd-start { background: #fff; border: 1px dashed #cbd5e1; border-radius: 18px; padding: 34px 20px; text-align: center; color: var(--sub); }
     .fd-empty b, .fd-start b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
     .fd-empty .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--acc); color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .fd-tip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin: 6px 0 16px; padding: 14px 18px; background: #fff; border: 1px solid var(--acc); border-radius: 14px; word-break: keep-all; }
+    .fd-tip b { display: block; color: var(--ink); font-size: 16px; } .fd-tip span { font-size: 14px; color: var(--sub); line-height: 1.5; }
+    .fd-tip a { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 12px; background: var(--acc); color: #fff; font-size: 15px; font-weight: 800; text-decoration: none; }
+    .fd-tip a.kk { background: #fee500; color: #191919; }
+    .fd-empty a.cta.kk { background: #fee500; color: #191919; text-decoration: none; margin-left: 6px; }
     .fd-empty .cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
     .fd-empty .cats button { border: 1.5px solid var(--acc); background: #fff; border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 700; color: var(--acc); cursor: pointer; font-family: inherit; }
     .fd-empty .cats button:hover { background: var(--acc); color: #fff; }
@@ -186,6 +191,7 @@
   </div></section>
 
   <main class="fd-main">
+    <div id="fdTip"></div>
     <div class="fd-got" id="fdGot"></div>
     <div id="fdOut"><div class="fd-loading">상품 목록을 불러오는 중…</div></div>
     <p class="fd-note">요금은 기본 월 렌탈료 기준이며 카드 할인은 제휴카드 전월 실적을 채웠을 때 금액입니다. 정확한 조건은 상세 화면과 상담에서 확인해 주세요.</p>
@@ -210,7 +216,7 @@
 <script src="/rm/easy.js?v=202612241205"></script>
 <script>
 (function () {
-  // 품목 — 앞에 있는 것이 먼저 (김치냉장고 > 냉장고, 세탁+건조 > 건조기 > 세탁기)
+  // 품목 — 앞에 있는 것이 먼저 (김치냉장고 > 냉장고, 세탁+건조 > 건조기 > 세탁기) · 넷째 = 상품명에 있어야 할 말, 다섯째 = 있으면 빼는 말(자료의 품목이 잘못 붙은 상품)
   var CATS = [
     [/김치\s*냉장고|김냉/, ["김치냉장고"], "김치냉장고"],
     [/냉동고/, ["냉동고"], "냉동고"],
@@ -238,9 +244,10 @@
     [/인덕션|전기\s*레인지|하이라이트/, ["인덕션/전기레인지", "인덕션"], "인덕션"],
     [/커피\s*머신/, ["커피머신"], "커피머신"],
     [/제빙기|빙수기/, ["제빙기/빙수기"], "제빙기"],
-    [/전기\s*자전거/, ["전기자전거"], "전기자전거"],
+    [/전기\s*자전거/, ["전기자전거"], "전기자전거", null, /피아노/],
     [/오븐|전자\s*레인지/, ["오븐/전자레인지", "오븐"], "오븐·전자레인지"],
-    [/런닝\s*머신|러닝\s*머신|운동\s*기구|실내\s*자전거/, ["운동기구"], "운동기구"]
+    [/런닝\s*머신|러닝\s*머신/, ["런닝머신", "운동기구"], "런닝머신", /런닝|러닝|트레드밀|워킹/],
+    [/운동\s*기구|실내\s*자전거/, ["운동기구", "런닝머신"], "운동기구"]
   ];
   // 제조사 — [보여줄 이름, 알아들을 말들]
   var MAKERS = [["LG", ["lg", "엘지"]], ["삼성", ["삼성", "samsung"]], ["쿠쿠", ["쿠쿠"]], ["코웨이", ["코웨이"]], ["SK매직", ["sk매직", "에스케이매직", "sk 매직"]],
@@ -315,12 +322,19 @@
   }
 
   // ---- 조건 → 상품
+  // loose = 품목을 못 알아들었을 때 낱말이 다 맞는 상품이 없으면 하나라도 맞는 것 (영문 두 글자는 모델명에 우연히 걸려 뺀다)
   function search(c) {
-    var out = [];
+    var out = find(c, false), some = c.tokens.some(function (w, k) { return !state.drop["tok" + k]; });
+    if (!out.length && some && c.tokens.length > 1) out = find(c, true);
+    c.miss = c.tokens.filter(function (w, k) { return !state.drop["tok" + k] && !out.hits[k]; });
+    return out;
+  }
+  function find(c, loose) {
+    var out = [], hits = out.hits = {};
     for (var i = 0; i < DATA.length; i++) {
       var r = DATA[i], name = norm(r[1] + " " + r[2]), sp = " " + (r[1] + " " + r[2]).toLowerCase() + " ", s = 0;
       var liveCats = c.cats.filter(function (ct, k) { return !state.drop["cat" + k]; });
-      if (liveCats.length && !liveCats.some(function (ct) { return ct[1].indexOf(r[3]) >= 0; })) continue;
+      if (liveCats.length && !liveCats.some(function (ct) { return ct[1].indexOf(r[3]) >= 0 && (!ct[3] || ct[3].test(r[1])) && !(ct[4] && ct[4].test(r[1])); })) continue;
       var featOk = c.feats.every(function (f, k) { return state.drop["feat" + k] || f[2].some(function (w) { return w.indexOf(" ") >= 0 || w.indexOf("(") >= 0 ? sp.indexOf(w) >= 0 : name.indexOf(norm(w)) >= 0; }); });
       if (!featOk) continue;
       if (c.feats.length) s += 2;
@@ -337,12 +351,17 @@
       if (c.inch && !state.drop.inch) { if (name.indexOf(c.inch + "인치") < 0 && name.indexOf(c.inch + "형") < 0 && name.indexOf(c.inch) < 0) continue; s += 5; }
       if (c.py && !state.drop.py) { if (name.indexOf(c.py + "평") < 0) continue; s += 5; }
       c.uses.forEach(function (u, k) { if (state.drop["use" + k]) return; if (u[2].some(function (w) { return name.indexOf(norm(w)) >= 0; })) s += 3; });
-      var hit = 0;
-      c.tokens.forEach(function (w, k) { if (state.drop["tok" + k]) return; if (name.indexOf(norm(w)) >= 0 || norm(r[3]).indexOf(norm(w)) >= 0) { hit++; s += 4; } });
+      var hit = 0, got = [];
+      c.tokens.forEach(function (w, k) {
+        if (state.drop["tok" + k]) return;
+        var n = norm(w), tiny = /^[a-z0-9]{1,2}$/.test(n);
+        if ((tiny ? sp.indexOf(" " + n + " ") >= 0 : name.indexOf(n) >= 0 || norm(r[3]).indexOf(n) >= 0) || norm(r[4]).indexOf(n) >= 0 || norm(r[5]).indexOf(n) >= 0) { got.push(k); if (!loose || !tiny) hit++; s += 4; }
+      });
       var liveTok = c.tokens.filter(function (w, k) { return !state.drop["tok" + k]; }).length;
-      if (!liveCats.length && liveTok && !hit) continue;     // 품목을 못 알아들었으면 남은 낱말이 하나는 맞아야
+      if (!liveCats.length && liveTok && (loose ? !hit : hit < liveTok)) continue;     // 품목을 못 알아들었으면 남은 낱말이 맞아야
       s += Math.min(r[10], 5) * 0.4;                 // 렌탈사가 많을수록 비교할 게 많다
       if (cd) s += 0.5;
+      got.forEach(function (k) { hits[k] = 1; });
       out.push({ s: s, r: r, fee: fee, card: cd, mo: mo, pr: pr });
     }
     var by = state.sort === "rec" && !c.cheap
@@ -381,8 +400,16 @@
       (x.card ? '<div class="cd">' + (x.pr ? '할인 기간 ' : '') + '카드 할인 시 ' + won(x.card) + '원 <small>전월 실적 조건</small></div>' : "") +
       '<div class="bt"><a href="' + href + '">자세히</a><button type="button" data-ask="' + esc(r[0]) + '">상담 신청</button></div></div></article>';
   }
+  var KAKAO = "http://pf.kakao.com/_xowzxhX/chat";
+  function tip(t, d, href, go, kk) { $("#fdTip").innerHTML = t ? '<div class="fd-tip"><span><b>' + esc(t) + '</b>' + esc(d) + '</span><a href="' + href + '"' + (kk ? ' class="kk" target="_blank" rel="noopener"' : "") + '>' + esc(go) + '</a></div>' : ""; }
   function render() {
-    var q = state.q.trim();
+    var q = state.q.trim(), gd = window.RM_GUIDE ? window.RM_GUIDE(q) : null;
+    tip(gd && gd.t, gd && gd.d, gd && gd.href, gd && gd.go);
+    if (gd) {   // 상조·인터넷은 따로 모아 둔 화면이 먼저 — 다른 품목 말이 같이 있으면 그 상품도 아래에
+      q = gd.rest;
+      if (!q) { $("#fdGot").innerHTML = ""; $("#fdOut").innerHTML = ""; return; }
+    }
+    if (window.RM_WORDS) q = window.RM_WORDS(q);
     if (!q) {
       $("#fdGot").innerHTML = "";
       $("#fdOut").innerHTML = '<div class="fd-start"><b>이렇게 적어 보세요</b>품목만 적어도 되고, 예산·기간·브랜드를 붙이면 더 좁혀 드려요.' +
@@ -398,6 +425,7 @@
     }
     var list = search(c);
     $("#fdGot").innerHTML = chipsHTML(c);
+    if (list.length && c.miss.length && !gd) tip("‘" + c.miss.join(", ") + "’ 상품은 찾지 못했어요", "나머지 말로 찾은 상품을 아래에 보여 드려요. 찾는 모델이 있으면 알려 주세요.", KAKAO, "카톡으로 물어보기", 1);
     if (!list.length) {
       // 어느 조건을 빼면 나오는지 — 예산·약정·기능 순으로 하나씩 빼 보고 알려 준다
       var tries = [];
@@ -411,7 +439,7 @@
         (sug.length ? '조건을 하나 빼면 이만큼 있어요.<div class="cats">' + sug.map(function (x) {
           return '<button type="button" data-drop="' + x[0][0] + '">' + esc(x[0][1]) + ' 보기 (' + won(x[1]) + '개)</button>'; }).join("") + '</div>'
           : '조건만 남겨 주시면 담당자가 직접 찾아 드려요.') +
-        '<br><button type="button" class="cta" id="fdAskQ"><i class="fas fa-headset"></i> 이 조건으로 찾아 달라고 하기</button></div>';
+        '<br><button type="button" class="cta" id="fdAskQ"><i class="fas fa-headset"></i> 이 조건으로 찾아 달라고 하기</button><a class="cta kk" href="' + KAKAO + '" target="_blank" rel="noopener">카톡으로 물어보기</a></div>';
       return;
     }
     var sortBar = '<div class="fd-bar"><div class="fd-count">맞는 상품 <b>' + won(list.length) + '</b>개</div>' +

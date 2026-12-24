@@ -360,7 +360,16 @@
     '<a class="rm-b-kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카톡</a>' +
     '<button type="button" class="rm-b-ask">접수신청</button></nav>');
   document.body.appendChild(bottom);
-  bottom.querySelector(".rm-b-ask").onclick = function () { openSheet({ from: "모바일 하단 바" }); };
+  bottom.querySelector(".rm-b-ask").onclick = function () {
+    // 상세에서는 보던 상품·렌탈사·금액을 간편 상담 단추와 똑같이 담아 연다 (12-24)
+    var ask = document.getElementById("dt-ask-btn"), keep = window.RM_OPEN;
+    if (ask && ask.onclick) {
+      window.RM_OPEN = function (o) { o.from = "상세 하단 바" + (o.item && o.item.BrandName ? " · " + o.item.BrandName : ""); keep(o); };
+      try { ask.onclick(); } finally { window.RM_OPEN = keep; }
+      if (sheet.classList.contains("on")) return;
+    }
+    openSheet({ from: "모바일 하단 바" });
+  };
 
   // PC(마우스)에선 tel: 링크가 아무 일도 안 한다 → 상담 창 + 번호 크게 (11-11). 기록용 클릭 리스너는 막지 않는다
   var mouse = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -482,12 +491,14 @@
 })();
 
 /* 뒤로 가기 = 열린 창만 닫기 (12-03 대표님 "뒤로 가기 누르면 해당 창만 지워지고 메인 화면이 나왔으면")
- * 상담 창(.rm-sheet)이 열리면 방문 기록에 한 칸을 넣고, 뒤로 가기를 누르면 그 칸만 빠지면서 창을 닫는다. */
+ * 창이 열리면 방문 기록에 한 칸을 넣고, 뒤로 가기를 누르면 그 칸만 빠지면서 창을 닫는다.
+ * 상담·셀프 가입 창(.rm-sheet) · 조건 입력 창(dialog.cf) · 상세의 기간 고르기·카드 창 · 말로 찾기 비교 창 (12-24 넓힘) */
 (function () {
   if (!window.history || !history.pushState || !window.MutationObserver) return;
   var pushed = false;
-  function els() { return [].slice.call(document.querySelectorAll(".rm-sheet")); }
-  function anyOn() { return els().some(function (e) { return e.classList.contains("on"); }); }
+  function els() { return [].slice.call(document.querySelectorAll(".rm-sheet, dialog.cf, #dt-opt-modal, #dt-card-modal, #fdCmp")); }
+  function isOn(e) { return e.tagName === "DIALOG" ? e.open : e.id ? !e.hidden : e.classList.contains("on"); }
+  function anyOn() { return els().some(isOn); }
   function sync() {
     var on = anyOn();
     if (on && !pushed) { pushed = true; try { history.pushState({ rmov: 1 }, ""); } catch (e) { pushed = false; } }
@@ -496,9 +507,9 @@
   window.addEventListener("popstate", function () {
     if (!pushed) return;
     pushed = false;
-    els().forEach(function (e) { e.classList.remove("on"); });
+    els().filter(isOn).forEach(function (e) { if (e.tagName === "DIALOG") e.close(); else if (e.id) e.hidden = true; else e.classList.remove("on"); });
   });
-  function start() { new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true }); }
+  function start() { new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class", "open", "hidden"], subtree: true }); }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 

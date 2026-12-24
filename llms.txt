@@ -20,6 +20,7 @@
 - [렌탈몰라 첫 화면](https://rentalmass.co.kr/): 렌탈 요금 비교·상담 신청
 - [제휴카드 할인 안내](https://rentalmass.co.kr/card.html): 렌탈사별 제휴카드 할인
 - [사업자·대량 렌탈](https://rentalmass.co.kr/business.html): 업소용 가전 렌탈 상품과 대량 렌탈 견적 문의
+- [상조가전결합 715종 월 납입금·환급 조건 비교](https://rentalmass.co.kr/sangjo.html): 보람상조피플·소노아임레디·더리본상조·보람상조개발·태양라이프 상조가전결합 715종의 구좌별 월 금액, 만기 환급 조건, 중도 해약 안내를 한 화면에서 비교하세요. 냉장고·세탁기·TV·안마의자를 상조회사별로 볼 수 있습니다.
 
 ## 품목별 렌탈 요금
 - [품목별 렌탈 요금 비교](https://rentalmass.co.kr/cate/): 품목별 렌탈 상품 월 요금 모음

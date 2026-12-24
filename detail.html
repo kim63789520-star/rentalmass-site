@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, user-scalable=yes">
   <title id="dt-title">렌탈몰라 | 상품 상세</title>
+  <meta name="description" content="렌탈 상품의 약정 기간별 월 요금과 제휴카드 할인, 상세 정보를 확인하고 상담받으세요.">
   <link rel="shortcut icon" type="image/jpg" href="/imageserver/origin/100/img/cooperate/icon/렌탈타임파비콘.ico">
   <link rel="stylesheet" href="/css/reset.min.css?ver=1">
   <link rel="stylesheet" href="/css/common.css?ver=7">
@@ -165,7 +166,10 @@
     .dt-menu a:hover { border-color: #1e3a8a; color: #1e3a8a; }
     .dt-menu a.biz { color: #c2410c; border-color: #fed7aa; background: #fff7ed; font-weight: 700; }
     @media (max-width: 640px) { .dt-search { order: 3; flex-basis: 100%; max-width: none; } }
-    .dt-term[hidden], .dt-tabs a[hidden] { display: none; }
+    .dt-term[hidden], .dt-tabs a[hidden], .dt-price-row[hidden], .dt-faq details[hidden], .dt-trust-card[hidden] { display: none; }
+    .dt-cmp-pick { display: block; width: 100%; max-width: 130px; font-size: 12px; font-weight: 700; color: #fff; background: #1f2937; border-radius: 6px; padding: 4px 0; }
+    .dt-cmp-prc i.ask { font-size: 13px; font-weight: 600; color: #6b7280; }
+    @media (max-width: 768px) { .dt-cmp-pick { width: auto; padding: 3px 8px; } }
     .dt-cardrow b { color: #ea580c; font-size: 16px; font-weight: 800; }
     .dt-cardrow small { color: #94a3b8; }
     .dt-tabs { position: sticky; top: 0; z-index: 60; display: flex; gap: 4px; background: #0f172a; border-radius: 12px; padding: 5px; margin-top: 24px; }
@@ -304,7 +308,7 @@
       <a class="mh-tel" href="tel:01081757015"><i class="fas fa-phone"></i>010-8175-7015</a>
     </div>
   </div>
-  <nav class="mh-seg" aria-label="렌탈 구분"><div class="w"><a href="/" class="on">가정용 렌탈</a><a href="/business.html">사업자 렌탈</a><a href="/special.html">특가전</a><a href="/sangjo.html">상조가전결합</a><a href="/business.html#bzForm">대량 렌탈 문의</a></div></nav>
+  <nav class="mh-seg" aria-label="렌탈 구분"><div class="w"><a href="/" class="on">가정용 렌탈</a><a href="/business.html">사업자 렌탈</a><a href="/internet/">인터넷·TV</a><a href="/special.html">특가전</a><a href="/sangjo.html">상조가전결합</a><a href="/business.html#bzForm">대량 렌탈 문의</a></div></nav>
   <nav class="mh-cat" aria-label="품목"><div class="w"><a href="/cate/fridge.html">냉장가전</a><a href="/cate/wash.html">세탁가전</a><a href="/cate/digital.html">TV / 디지털</a><a href="/cate/living.html">생활가전</a><a href="/cate/kitchen.html">주방가전</a><a href="/cate/health.html">건강 / 뷰티</a><a href="/cate/furniture.html">가구 / 침대</a><a href="/cate/1000210010.html">정수기</a><a href="/cate/leisure.html">전동 / 레저</a><a href="/cate/season.html">계절 / 환경</a><a href="/cate/1000110009.html">냉난방기</a><a href="/cate/1000110010.html">에어컨</a><a href="/cate/bundle.html">결합상품</a><a href="/special.html">특가전</a></div></nav>
 </header>
 <div class="dt-wrap">
@@ -339,7 +343,7 @@
           <span class="dt-price-val" id="dt-after"></span>
         </div>
         <div class="dt-term">
-          <span>의무 사용 약정</span>
+          <span id="dt-term-label">의무 사용 약정</span>
           <span id="dt-term-val">60개월</span>
         </div>
         <div class="dt-term dt-cardrow" id="dt-card-row" style="margin-top: 4px;" hidden>
@@ -347,7 +351,7 @@
           <b id="dt-card-val"></b>
         </div>
         <div class="dt-term dt-giftrow" id="dt-gift-row" hidden><span>혜택</span><b id="dt-gift-val"></b></div>
-        <p class="dt-price-notice">* 위 금액은 카드 할인 전 기본 월 요금 · <span id="dt-today"></span> 기준 · 렌탈사 및 약정기간에 따라 달라질 수 있습니다.</p>
+        <p class="dt-price-notice" id="dt-notice">* 위 금액은 카드 할인 전 기본 월 요금 · <span id="dt-today"></span> 기준 · 렌탈사 및 약정기간에 따라 달라질 수 있습니다.</p>
       </div>
 
       <div class="dt-actions">
@@ -397,7 +401,7 @@
         <input class="rm-name" type="text" autocomplete="name" maxlength="20" placeholder="이름" aria-label="이름">
         <input class="rm-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호 (010-0000-0000)" aria-label="휴대폰 번호">
         <button type="submit" class="rm-btn">상담 신청하기</button>
-        <label class="rm-agree"><input type="checkbox" class="rm-ok" checked> 개인정보 수집·이용에 동의합니다(필수) <a href="/privacy.html" target="_blank" rel="noopener">보기</a></label>
+        <label class="rm-agree"><input type="checkbox" class="rm-ok"> 개인정보 수집·이용에 동의합니다(필수) <a href="/privacy.html" target="_blank" rel="noopener">보기</a></label>
         <p class="rm-msg" aria-live="polite"></p>
       </form>
     </div>
@@ -473,6 +477,66 @@
       return;
     }
     document.title = it.ItemName + " | 렌탈몰라";
+    // 검색용 설명 + 상품별 요금 페이지(/p/)가 있는 상품은 그 주소를 원본으로 (12-24 SEO — 손님이 보는 화면은 그대로)
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.content = it.ItemName + (it.ModelName ? "(" + it.ModelName + ")" : "") + " 렌탈 — 약정 기간별 월 요금과 제휴카드 할인, 상세 정보를 확인하고 상담받으세요.";
+    fetch("/rm/data/pids.json").then(function(r) { return r.json(); }).then(function(ids) {
+      if (ids.indexOf(String(itemNo)) < 0 || document.querySelector('link[rel="canonical"]')) return;
+      var c = document.createElement("link");
+      c.rel = "canonical"; c.href = "https://rentalmass.co.kr/p/" + encodeURIComponent(itemNo) + ".html";
+      document.head.appendChild(c);
+    }).catch(function() {});
+    var fee0 = Number(it.RentalFee || 0), disc0 = Number(it.MaxDiscountAmount || 0), askCo = params.get("co") || "", askMon = Number(params.get("m")) || 0;
+    var sangjo = /상조|태양라이프/.test(it.BrandName || "");
+    // 렌탈사별 요금 — Offers 가 없는 상품은 약정별 요금 줄(ItemAllianceCardDetail)에서 만든다. 등급별 가전 /grade/ 와 같은 자료 (12-24)
+    // 약정 줄 = [개월, 월 요금, 카드 할인 시, 표기, 할인 기간 요금, 카드값을 모름]
+    var listed = !!(it.Offers && it.Offers.length), offers = listed ? it.Offers.slice() : [];
+    if (!listed) {
+      var byCo = {};
+      String(it.ItemAllianceCardDetail || "").split('"|"').forEach(function(a) {
+        var p = a.split('"^"'), f = Number(p[2]), m = Number(p[3]);
+        if (p.length < 4 || !p[1] || !f || !m) return;
+        var base = p[1] === it.BrandName && f === fee0 && m === Number(it.DutyUsePeriod), has = disc0 > 0 && disc0 <= fee0;
+        (byCo[p[1]] = byCo[p[1]] || []).push([m, f, base && has ? fee0 - disc0 : null, m + "개월", null, has && !base]);
+      });
+      offers = Object.keys(byCo).map(function(c) {
+        var ts = byCo[c].sort(function(a, b) { return b[0] - a[0]; });
+        return [c, Math.min.apply(null, ts.map(function(t) { return t[1]; })), ts, "", "", "", ""];
+      }).sort(function(a, b) { return a[1] - b[1]; });
+      if (!offers.length) offers = [[it.BrandName, fee0]];
+    }
+    // 처음 보여 줄 렌탈사·기간: 등급 화면에서 고른 것(co·m) → 목록 카드가 견준 기간의 최저(build_site cmp_of 와 같은 셈) → 기본 요금
+    var pickO = null, pickT = null, byCoAsk = false;
+    if (askCo && !sangjo) {
+      pickO = offers.filter(function(o) { return o[0] === askCo; })[0] || null;
+      if (pickO) {
+        var ts0 = (pickO[2] || []).filter(function(t) { return t[0]; });
+        pickT = ts0.filter(function(t) { return t[0] === askMon; })[0] || ts0.filter(function(t) { return t[0] === 60; })[0] || ts0[0] || null;
+        byCoAsk = true;
+        offers = [pickO].concat(offers.filter(function(o) { return o !== pickO; }));
+      }
+    }
+    if (!pickO && listed && !sangjo) {
+      var mons = {};
+      offers.forEach(function(o) {
+        (o[2] || []).forEach(function(t) {
+          if (!t[0] || !t[1] || (t[4] && !t[4][1])) return;
+          var g = mons[t[0]] = mons[t[0]] || {}, f = t[4] ? t[4][1] : t[1];
+          if (!g[o[0]] || f < g[o[0]].f) g[o[0]] = { f: f, o: o, t: t };
+        });
+      });
+      var ok = Object.keys(mons).map(Number).filter(function(m) { return Object.keys(mons[m]).length > 1; });
+      if (ok.length) {
+        var mm = ok.indexOf(60) >= 0 ? 60 : ok.sort(function(a, b) { return Object.keys(mons[b]).length - Object.keys(mons[a]).length || b - a; })[0];
+        var win = Object.keys(mons[mm]).map(function(c) { return mons[mm][c]; }).sort(function(a, b) { return a.f - b.f; })[0];
+        pickO = win.o; pickT = win.t;
+      }
+    }
+    // cur = 지금 보여 주는 렌탈사·요금·기간. 위 금액 칸과 신청 내용이 모두 이걸 쓴다
+    var cur = it;
+    if (pickO) cur = Object.assign({}, it, { BrandName: pickO[0], RentalFee: String(pickT ? pickT[1] : pickO[1]), DutyUsePeriod: pickT ? String(pickT[0]) : "", Promo: (pickT && pickT[4]) || null });
+    var curCard = pickT ? (pickT[2] != null && pickT[2] < pickT[1] ? pickT[2] : null) : (!pickO && disc0 > 0 && disc0 <= fee0 ? fee0 - disc0 : null);
+    var curAsk = !!(pickT && pickT[5] && curCard == null);
     document.getElementById("dt-name").textContent = it.ItemName;
     document.getElementById("dt-bread-name").textContent = it.ItemName;
     if (it.CategoryName) {
@@ -480,8 +544,8 @@
       catEl.textContent = it.CategoryName;
       if (it.CategoryCode) catEl.href = "/list.html?cate_code=" + it.CategoryCode;
     }
-    document.getElementById("dt-brand").textContent = it.BrandName || it.ManufacturerName || "렌탈몰라";
-    document.getElementById("dt-badge").textContent = it.BrandName || "렌탈몰라";
+    document.getElementById("dt-brand").textContent = cur.BrandName || it.ManufacturerName || "렌탈몰라";
+    document.getElementById("dt-badge").textContent = cur.BrandName || "렌탈몰라";
     document.getElementById("dt-model").textContent = "모델명: " + (it.ModelName || it.ItemName);
     // 접수할 때 붙여 넣기용 복사 버튼 (10-27 대표님 "접수할 때마다 복붙해야 해")
     Array.prototype.forEach.call(document.querySelectorAll("#dt-copy button"), function(b) {
@@ -499,19 +563,18 @@
         }
       };
     });
-    document.getElementById("dt-fee").innerHTML = won(it.RentalFee) + "<small>원</small>";
-    document.getElementById("dt-term-val").textContent = it.DutyUsePeriod ? it.DutyUsePeriod + "개월" : "상담 시 안내";
-    if (it.Promo) {
-      document.getElementById("dt-fee-label").textContent = it.Promo[0] + " 월 렌탈료";
-      document.getElementById("dt-after-label").textContent = prWord(it.Promo) + " 월 렌탈료";
-      document.getElementById("dt-after").innerHTML = prFee(it.Promo) || "<small>상담 때 안내</small>";
-      if (!it.Promo[1]) document.getElementById("dt-after").classList.add("ask");
+    document.getElementById("dt-fee").innerHTML = won(cur.RentalFee) + "<small>원</small>";
+    document.getElementById("dt-term-val").textContent = cur.DutyUsePeriod ? cur.DutyUsePeriod + "개월" : "상담 시 안내";
+    if (cur.Promo) {
+      document.getElementById("dt-fee-label").textContent = cur.Promo[0] + " 월 렌탈료";
+      document.getElementById("dt-after-label").textContent = prWord(cur.Promo) + " 월 렌탈료";
+      document.getElementById("dt-after").innerHTML = prFee(cur.Promo) || "<small>상담 때 안내</small>";
+      if (!cur.Promo[1]) document.getElementById("dt-after").classList.add("ask");
       document.getElementById("dt-after-row").hidden = false;
       document.getElementById("dt-card-cond").textContent = "(할인 기간 · 전월 실적 채운 달)";
     }
-    var disc = Number(it.MaxDiscountAmount || 0), fee0 = Number(it.RentalFee || 0);
-    if (disc > 0 && disc <= fee0) {
-      document.getElementById("dt-card-val").textContent = "월 " + won(fee0 - disc) + "원";
+    if (!sangjo && (curCard != null || curAsk)) {
+      document.getElementById("dt-card-val").textContent = curAsk ? "상담 때 안내" : "월 " + won(curCard) + "원";
       document.getElementById("dt-card-row").hidden = false;
     }
 
@@ -524,36 +587,36 @@
     }
 
     var AGE = {"현대렌탈서비스": "가전 만 25세 ~ 만 70세 (근로소득증빙서류 제출 시 만 20세~ 가능) / 정수기 만 20세 ~ 만 85세", "BS렌탈": "만 24세 ~ 만 70세", "SK매직": "만 20세 이상", "스마트렌탈": "연 나이 25세 ~ 70세", "오텍캐리어": "연 나이 23세 ~ 80세", "코웨이": "만 19세 이상", "쿠쿠": "만 19세 이상", "LG전자케어솔루션": "만 18세 ~ 90세 (법적 성인 기준)", "LG헬로비전": "연 25세 이상 ~ 연 76세 이하", "위더스컴퓨터": "만 20세 이상 (27세 이하 남성은 군필)", "이니렌탈": "연 나이 20세 ~ 84세", "청호나이스": "만 20세 이상", "현대큐밍": "만 19세 ~ 만 85세 (가전은 만 19세 이상)", "보람상조피플": "만 25세 ~ 만 70세 미만"}, AGECODE = {"AP-100003": "연 25세 이상 ~ 연 76세 이하", "AP-100010": "만 18세 ~90세 (법적 성인 기준)", "AP-100004": "연 나이 25세 ~ 70세", "AP-100009": "만 24세 ~ 만 70세", "AP-100020": "만 25세 ~ 만 70세 (근로소득증빙서류(재직증명서,건보료납부내역) 제출시 만 20세~ 가능)", "AP-100019": "연 나이 23세 ~ 80세", "AP-100036": "연 나이 20세 ~ 84세", "AP-100056": "만 19세 이상(미성년자 불가 )", "AP-100081": "만 20세 이상", "AP-100042": "만 19세 ~ 90세", "AP-100028": "만 25세 ~ 만 70세", "AP-100077": "연 나이 25세 ~ 70세", "AP-100062": "연령제한없음 (미성년자일시 별도문의)", "AP-100069": "만 18세 ~ 만79세", "AP-100078": "연 25세 ~ 70세", "AP-100080": "만 20세 ~ 75세", "AP-100079": "연 나이 25세 ~ 70세", "AP-100076": "만 20세 ~ 만76세", "AP-100047": "만 25세 ~ 만 75세", "AP-100045": "만 20세 ~ 만 74세", "AP-100054": "만 24세 ~ 74세 미만", "AP-100061": "만20세~만74세 (만75세 생일3개월 전까지)", "AP-100031": "만 25세 ~ 만 70세", "AP-100082": "연나이 21세 ~ 75세", "AP-100083": "만 25세 ~ 75세", "AP-100013": "만 19세 이상", "AP-100011": "만 19세 이상", "AP-100016": "만 20세 이상", "AP-100015": "만 20세 이상", "AP-100012": "만 19세 ~ 만 85세", "AP-100017": "만 20세 이상", "AP-100014": "만 19세~", "AP-100063": "만18세 ~ 만70세", "AP-100065": "만 20세 이상", "AP-100055": "만 19세~만 80세", "AP-100066": "만 20세 이상", "AP-100059": "만 21세 이상", "AP-100053": "만 19세 이상"};  // AGECODE = 빌리고 렌탈사 코드(로고 파일 이름)별 가입 나이
-    var offers = (it.Offers && it.Offers.length) ? it.Offers : [[it.BrandName, Number(it.RentalFee)]];
     var esc = function(s) { return String(s).replace(/[&<>"]/g, function(c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
     // 렌탈사 비교 — 빌리고 비교표와 같은 3단 (로고·이름·제휴카드 | 기간별 월 렌탈료·카드 할인시 | A/S·가입 나이·렌탈 신청) (10-27 대표님 "빌리고랑 똑같이")
-    var same = it.Same || [];
+    var same = (it.Same || []).filter(function(x) { return !offers.some(function(o) { return o[0] === x[0]; }); });  // 위 표에 이미 있는 렌탈사는 뺀다
     var oReal = function(o) { return real((o[2] || []).filter(function(t) { return t[1] === o[1]; })[0], o[1]); };
     var low = Math.min.apply(null, offers.map(function(o) { return oReal(o); }).concat(same.map(function(x) { return Number(x[1]) || 1e9; })));
-    var many = offers.length + same.length > 1;
+    var many = !sangjo && offers.length + same.length > 1;  // 상조 납입금이 든 금액은 렌탈 요금과 견주지 않는다
     document.getElementById("dt-cmp-list").innerHTML = offers.map(function(o, i) {
       var terms = (o[2] && o[2].length) ? o[2] : [[Number(it.DutyUsePeriod) || 0, o[1], null, ""]];
       return '<div class="dt-cmp-row">' +
         '<div class="dt-cmp-co">' + (o[5] ? '<img src="/rm/logos/' + esc(o[5]) + '" alt="">' : '') +
           '<div class="dt-cmp-name">' + esc(o[0]) + '</div>' +
           (o[4] ? '<button type="button" class="dt-card-btn" data-card="' + esc(o[4]) + '">제휴카드 보기 ›</button>' : '') +
+          (byCoAsk && o === pickO ? '<span class="dt-cmp-pick">고르신 렌탈사</span>' : '') +
           (many && low < 1e9 && oReal(o) === low ? '<span class="dt-cmp-best">● 최저가</span>' : '') + '</div>' +
         '<div class="dt-cmp-terms">' + terms.map(function(t) {
           var card = t[2] != null && t[2] < t[1];
           return '<div class="dt-cmp-term"><b>' + (t[0] ? t[0] + '개월' : esc(t[3] || '')) + '</b><div class="dt-cmp-prc">' +
             '<p><span>' + (t[4] ? esc(t[4][0]) : '월 렌탈료') + '</span><em>' + won(t[1]) + '<small>원</small></em></p>' +
             (t[4] ? '<p class="a"><span>' + prWord(t[4]) + '</span><em' + (t[4][1] ? '>' + prFee(t[4]) : ' class="t">상담 때 안내') + '</em></p>' : '') +
-            '<p class="c"><span>카드 할인시' + (t[4] && card ? ' (할인 기간)' : '') + '</span>' + (card ? '<i>' + won(t[2]) + '<small>원</small></i>' : '<i class="no">-</i>') + '</p></div></div>';
+            '<p class="c"><span>카드 할인시' + (t[4] && card ? ' (할인 기간)' : '') + '</span>' + (card ? '<i>' + won(t[2]) + '<small>원</small></i>' : t[5] ? '<i class="ask">상담 때 안내</i>' : '<i class="no">-</i>') + '</p></div></div>';
         }).join("") + '</div>' +
         '<div class="dt-cmp-info">' +
           (o[3] ? '<dl><dt>A/S 기간</dt><dd>' + esc(o[3]) + '</dd></dl>' : '') +
           '<dl><dt>가입가능연령</dt><dd>' + esc(AGECODE[String(o[5] || "").replace(/\.[a-z]+$/i, "")] || AGE[o[0]] || "상담 시 확인해 드려요") + '</dd></dl>' +
           (o[6] ? '<p class="dt-gift"><b>혜택</b>' + esc(o[6]) + '</p>' : '') +
-          '<button type="button" class="dt-cmp-btn' + (offers.length === 1 || oReal(o) === low ? ' best' : '') + '" data-i="' + i + '">' +
+          '<button type="button" class="dt-cmp-btn' + ((byCoAsk ? o === pickO : offers.length === 1 || oReal(o) === low) ? ' best' : '') + '" data-i="' + i + '">' +
           '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.8 2.7L16.2 9.5"/></svg>셀프 가입</button></div></div>';
     }).join("") + (same.length ? '<div class="dt-same"><h3>같은 모델, 다른 렌탈사</h3><p>이 모델은 아래 렌탈사에서도 취급합니다. 누르면 그 렌탈사 조건으로 넘어갑니다.</p>' +
       same.map(function(x) {
-        return '<a href="/detail.html?item=' + encodeURIComponent(x[3]) + '"><b>' + esc(x[0]) + (Number(x[1]) === low ? '<span>최저가</span>' : '') + '</b>' +
+        return '<a href="/detail.html?item=' + encodeURIComponent(x[3]) + '"><b>' + esc(x[0]) + (many && Number(x[1]) === low ? '<span>최저가</span>' : '') + '</b>' +
           '<em><small>' + (x[2] ? x[2] + '개월 · ' : '') + '월</small>' + won(x[1]) + '<small style="margin:0 0 0 1px">원</small></em><i>조건 보기 ›</i></a>';
       }).join("") + '</div>' : '');
     document.getElementById("dt-cmp").hidden = false;
@@ -593,11 +656,11 @@
         var o = offers[Number(b.getAttribute("data-i"))];
         var terms = (o[2] || []).filter(function(t) { return t[0]; });
         if (!terms.length) {
-          if (window.RM_OPEN) window.RM_OPEN({ item: Object.assign({}, it, { BrandName: o[0], RentalFee: String(o[1]) }), from: "렌탈사 비교 · " + o[0] });
+          if (window.RM_OPEN) window.RM_OPEN({ item: sangjo ? cur : Object.assign({}, it, { BrandName: o[0], RentalFee: String(o[1]) }), from: (sangjo ? "상조가전결합 · " : "렌탈사 비교 · ") + o[0] });
           return;
         }
         // 상품 옵션 선택 — 기간 고르고 월 렌탈료·카드 할인 시 확인 후 신청 (빌리고 흐름, 10-27 대표님)
-        var m = document.getElementById("dt-opt-modal"), sel = 0;
+        var m = document.getElementById("dt-opt-modal"), sel = o === pickO ? Math.max(0, terms.indexOf(pickT)) : 0;
         m.querySelector(".dt-opt-prod").innerHTML = '<img src="' + esc(document.getElementById("dt-img").src) + '" alt=""><div><small>' + esc(it.ModelName || "") +
           '</small><b>' + esc(it.ItemName) + '</b><span class="dt-opt-co">' + esc(o[0]) + '</span></div>';
         var draw = function() {
@@ -607,7 +670,7 @@
           var t = terms[sel];
           m.querySelector(".dt-opt-sum").innerHTML = '<div><span>' + (t[4] ? esc(t[4][0]) + ' ' : '') + '월 렌탈료</span><b>' + won(t[1]) + '원</b></div>' +
             (t[4] ? '<div class="after"><span>' + prWord(t[4]) + ' 월 렌탈료</span><b>' + (prFee(t[4]) || '상담 때 안내') + '</b></div>' : '') +
-            (t[2] != null && t[2] < t[1] ? '<div class="card"><span>카드 할인시' + (t[4] ? ' (할인 기간)' : '') + '</span><b>' + won(t[2]) + '원</b></div>' : '');
+            (t[2] != null && t[2] < t[1] ? '<div class="card"><span>카드 할인시' + (t[4] ? ' (할인 기간)' : '') + '</span><b>' + won(t[2]) + '원</b></div>' : t[5] ? '<div><span>카드 할인시</span><b>상담 때 안내</b></div>' : '');
           Array.prototype.forEach.call(m.querySelectorAll(".dt-opt-terms button"), function(x) {
             x.onclick = function() { sel = Number(x.getAttribute("data-k")); draw(); };
           });
@@ -629,15 +692,55 @@
       if (actEl) new IntersectionObserver(function(es) { document.body.classList.toggle("dt-cta-in", es[0].isIntersecting); }, { rootMargin: "0px 0px -40px 0px" }).observe(actEl);
     }
     // 셀프 가입(12-03) — 위 큰 버튼은 맨 위(가장 싼) 렌탈사의 기간 고르기로 바로 간다
-    var selfBtn = document.getElementById("dt-self-btn"), firstCmp = document.querySelector(".dt-cmp-btn");
-    if (selfBtn && firstCmp) { selfBtn.hidden = false; selfBtn.onclick = function() { firstCmp.click(); }; }
-    var g0 = offers.map(function(o) { return o[6]; }).filter(Boolean)[0];
+    var selfBtn = document.getElementById("dt-self-btn"), firstCmp = document.querySelector('.dt-cmp-btn[data-i="' + Math.max(0, offers.indexOf(pickO)) + '"]');
+    if (selfBtn && firstCmp && !sangjo) { selfBtn.hidden = false; selfBtn.onclick = function() { firstCmp.click(); }; }
+    // 혜택은 위에 보여 주는 렌탈사 것. 다른 렌탈사 것이면 이름을 같이 적는다
+    var gO = offers.filter(function(o) { return o[6]; }).sort(function(a, b) { return (b[0] === cur.BrandName) - (a[0] === cur.BrandName); })[0];
+    var g0 = gO ? (gO[0] === cur.BrandName ? "" : gO[0] + " · ") + gO[6] : "";
     if (g0) { document.getElementById("dt-gift-val").textContent = g0; document.getElementById("dt-gift-row").hidden = false; }
     // 현금 혜택은 지급 조건을 같이 (12-08 대표님 ㄱㄱ — 빌리고 코지마 전략상품 공지: 공급사가 설치 후 본인 계좌로 지급·한정 수량)
     if (g0 && /현금/.test(g0)) {
       var gNote = document.createElement("p"); gNote.className = "dt-price-notice";
       gNote.textContent = "* 현금 혜택은 설치 완료 후 공급사가 계약자 본인 명의 계좌로 지급 · 한정 수량으로 소진 시 조기 종료 · 신청 시 본인 계좌 확인이 필요합니다.";
       var gRow = document.getElementById("dt-gift-row"); gRow.parentNode.insertBefore(gNote, gRow.nextSibling);
+    }
+    // 상조가전결합(보람상조개발·태양라이프) — 렌탈료가 아니라 상조 납입금이 든 금액이라는 것과 구좌를 앞세운다 (12-24). 만기 회차·환급률은 자료에 없어 적지 않는다
+    if (sangjo) {
+      var only = /일반/.test(it.BrandName);  // 가전이 붙지 않은 상조 상품(태양라이프 일반)
+      var put = function(q, t) { var x = document.querySelector(q); if (x) x.textContent = t; }, sayGj = function(g) {
+        var gj = g ? g + "구좌" : "", kind = only ? " · 상조 상품 " : " · 상조가전결합 ";
+        put("#dt-term-val", gj || "상담 때 안내");
+        put(".dt-cmp-term > b", gj || "매달");
+        cur = Object.assign({}, it, { ItemName: it.ItemName + kind + (gj || "구좌 확인 필요") + " (" + it.BrandName + ")" });
+      };
+      put("#dt-fee-label", "월 납입금"); put("#dt-term-label", "구좌");
+      put("#dt-notice", (only ? "* 상조 상품의 월 납입금입니다." : "* 상조 납입금과 가전 대금을 더한 금액입니다.") + " 만기 회차와 환급 조건은 상담 때 계약서로 확인해 드립니다. " + dateStr + " 기준.");
+      put('#dt-tabs a[href="#dt-cmp"]', "상조 안내"); put("#dt-cmp > h2", only ? "상조 상품 안내" : "상조가전결합 안내");
+      put(".dt-cmp-sub", only ? "가전이 붙지 않은 상조 상품입니다. 납입 회차, 만기 환급, 중도 해약 조건은 상담 때 계약서로 확인해 드립니다." : "상조에 가입하면서 가전을 함께 받는 결합상품입니다. 월 납입금에는 상조 납입금과 가전 대금이 같이 들어 있습니다. 납입 회차, 만기 환급, 중도 해약 조건은 상담 때 계약서로 확인해 드립니다.");
+      put(".dt-cmp-prc p span", "월 납입금");
+      var cp = document.querySelector(".dt-cmp-prc p.c"), cb = document.querySelector(".dt-cmp-btn");
+      if (cp) cp.parentNode.removeChild(cp);
+      if (cb && cb.lastChild) cb.lastChild.nodeValue = "상담 신청";
+      put(".dt-same h3", "같은 모델을 렌탈로 보기"); put(".dt-same p", "상조 가입 없이 렌탈로 쓰는 조건입니다. 누르면 그 렌탈사 조건으로 넘어갑니다.");
+      put(".rm-quick .rm-lead", "구좌별 월 납입금과 만기 환급 조건을 담당자가 안내해 드립니다.");
+      var bc = document.getElementById("dt-bread-cat"); bc.textContent = "상조가전결합"; bc.href = "/sangjo.html";
+      if (md) md.content = it.ItemName + (it.ModelName ? "(" + it.ModelName + ")" : "") + (only ? "" : " 상조가전결합") + " — 구좌와 월 납입금을 확인하고 상담받으세요.";
+      var QA = [["매달 내는 금액에는 무엇이 들어 있나요?", "상조 납입금과 가전 대금을 더한 금액입니다. 둘이 각각 얼마인지, 몇 회를 내는지는 상조회사 계약서로 확인해 드립니다."],
+        ["만기에 환급을 받을 수 있나요?", "환급 조건은 상조회사와 상품마다 다릅니다. 완납했는지, 장례 같은 서비스를 썼는지, 언제 해약하는지에 따라 달라지니 상담 때 계약서로 확인해 드립니다."],
+        ["중간에 해약하면 어떻게 되나요?", "만기 전에 해약하면 낸 금액보다 적게 돌려받을 수 있고, 남은 가전 대금을 따로 정산해야 할 수 있습니다. 가입 전에 계약서의 해약 조건을 꼭 확인하세요."],
+        ["누구나 가입할 수 있나요?", "상조회사마다 가입 가능 나이가 다르고 심사가 있습니다. 상담 때 함께 확인해 드립니다."],
+        ["상담을 신청하면 바로 가입되나요?", "아니요. 김다혜 매니저가 확인 후 연락드려 금액과 조건을 안내합니다. 안내를 듣고 결정하시면 됩니다."]];
+      if (only) { QA[0][1] = "상조 납입금입니다. 몇 회를 내는지는 상조회사 계약서로 확인해 드립니다."; QA[2][1] = "만기 전에 해약하면 낸 금액보다 적게 돌려받을 수 있습니다. 가입 전에 계약서의 해약 조건을 꼭 확인하세요."; }
+      Array.prototype.forEach.call(document.querySelectorAll("#dt-faq details"), function(d, i) {
+        if (!QA[i]) { d.hidden = true; return; }
+        d.querySelector("summary").textContent = QA[i][0]; d.querySelector("p").textContent = QA[i][1];
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".dt-trust-card"), function(d) { if (/렌탈/.test(d.textContent)) d.hidden = true; });
+      sayGj(0);
+      fetch("/rm/data/lcat/sj.json").then(function(r) { return r.json(); }).then(function(d) {
+        var x = d.rows.filter(function(x) { return x[0] === itemNo; })[0];
+        if (x && x[15]) sayGj(x[15]);
+      }).catch(function() {});
     }
     var tabs = Array.prototype.slice.call(document.querySelectorAll("#dt-tabs a"));
     tabs.forEach(function(a) { var t = document.querySelector(a.getAttribute("href")); a.hidden = !t || t.hidden; });
@@ -653,7 +756,7 @@
 
     document.getElementById("dt-ask-btn").onclick = function() {
       if (window.RM_OPEN) {
-        window.RM_OPEN({ item: it, from: "상세 견적 버튼" });
+        window.RM_OPEN({ item: cur, from: "상세 견적 버튼 · " + cur.BrandName });
       }
     };
 
@@ -676,8 +779,14 @@
         return;
       }
       if (!ok) {
-        msg.textContent = "개인정보 수집·이용 동의가 필요합니다.";
-        return;
+        // 미리 체크하지 않고, 한 번 더 누르는 것을 동의로 받는다 (11-20 대표님 · easy.js submit 과 같게)
+        if (form.getAttribute("data-ask") !== "1") {
+          form.setAttribute("data-ask", "1");
+          btn.textContent = "동의하고 신청하기";
+          msg.textContent = "개인정보 수집·이용(위 '보기')에 동의하시면 '동의하고 신청하기'를 한 번 더 눌러 주세요.";
+          return;
+        }
+        form.querySelector(".rm-ok").checked = true;
       }
       msg.textContent = "";
       btn.disabled = true;
@@ -687,7 +796,8 @@
         "[렌탈몰라] 상담 신청",  // 이 머리말이어야 중계가 상담신청 시트에 적는다(11-27 — 예전 '상세페이지 간편 상담 신청'은 시트에 안 남았음)
         "이름: " + name,
         "연락처: " + tel.replace(/\D/g, "").replace(/(\d{3})(\d{3,4})(\d{4})/, "$1-$2-$3"),
-        "상품: " + it.ItemName + (it.ModelName ? " (" + it.ModelName + ")" : "") + " · 월 " + won(it.RentalFee) + "원" + (it.Promo ? " (" + it.Promo[0] + " · " + prWord(it.Promo) + " " + (it.Promo[1] ? won(it.Promo[1]) + "원" + (it.Promo[2] ? "부터" : "") : "상담 때 안내") + ")" : ""),
+        "상품: " + cur.ItemName + (it.ModelName ? " (" + it.ModelName + ")" : "") + " · 월 " + won(cur.RentalFee) + "원" + (cur.Promo ? " (" + cur.Promo[0] + " · " + prWord(cur.Promo) + " " + (cur.Promo[1] ? won(cur.Promo[1]) + "원" + (cur.Promo[2] ? "부터" : "") : "상담 때 안내") + ")" : "") +
+          (sangjo ? "" : " · " + cur.BrandName + (cur.DutyUsePeriod ? " " + cur.DutyUsePeriod + "개월" : "")),
         "신청 위치: 상세페이지 간편 상담",
         "유입: " + (window.RM_SRC ? window.RM_SRC() : ""),
         "페이지: " + location.href

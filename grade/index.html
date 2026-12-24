@@ -221,7 +221,7 @@ function draw(){
   $('grTitle').textContent=rows.length?cat+' '+rows.length+'개':'';
   $('grCount').textContent=rows.length?'월 요금 낮은 순':'';
   $('grGrid').innerHTML=!g?'<p class="gd-empty">위에서 등급을 누르거나 점수를 넣으면 가전이 나옵니다.</p>':rows.slice(0,shown).map(function(r){var o=best(r);
-    return '<a class="gd-item" href="/detail.html?item='+encodeURIComponent(r[0])+'"><span class="gd-ph">'+pic(r,300)+'</span>'+
+    return '<a class="gd-item" href="/detail.html?item='+encodeURIComponent(r[0])+'&amp;co='+encodeURIComponent(o[0])+'&amp;m='+o[2]+'"><span class="gd-ph">'+pic(r,300)+'</span>'+
       (r[2]?'<span class="gd-mk">'+esc(r[2])+'</span>':'')+'<span class="gd-nm">'+esc(name(r))+'</span>'+
       '<span class="gd-pr"><small>월 </small>'+won(o[1])+'<small>원</small></span><span class="gd-mo">'+esc(o[0])+' '+o[2]+'개월</span>'+(o[4]?'<span class="gd-mo"><b>'+esc(o[4][0])+'</b> 요금 · '+(/차$/.test(o[4][0])?'그 외 달':'그 뒤')+(o[4][1]?' 월 '+won(o[4][1])+'원'+(o[4][2]?'부터':''):' 요금은 상담 때 안내')+'</span>':'')+'</a>';}).join('');
   var left=rows.length-shown;
