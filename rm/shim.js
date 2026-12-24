@@ -1,8 +1,7 @@
 /* 렌탈몰라 복제판 — 원본 서버(/server/*.html) 요청을 정적 JSON으로 대신 답한다.
- * jquery.min.js 바로 다음에 로드. 상품 상세는 원본(rentalmalla.shop)으로 보낸다.
+ * jquery.min.js 바로 다음에 로드. 상품 상세는 우리 detail.html.
  * 상담 신청은 /config.js 의 TG.relay(구글 앱스스크립트 → 텔레그램)로 보낸다. */
 (function () {
-  var ORIGIN = "https://rentalmalla.shop";
   var D = "/rm/data/";
   var PER = 40;
   var cache = {};
@@ -293,16 +292,14 @@
   // 상품 상세: 원본 사이트로 보내지 않고 우리 도메인 detail.html 유지
   // (외부 몰 리다이렉트 제거)
 
-  // 사진이 복제판에 없으면 원본 서버 사진으로
+  // 사진이 없으면 깨진 그림 표시 대신 빈 자리로 둔다 (12-24 — 원본 서버 예비 주소는 도메인 만기 전에 뺌)
   document.addEventListener("error", function (e) {
     var t = e.target;
-    if (!t || t.tagName !== "IMG" || t.getAttribute("data-rm-fb")) return;
-    var src = t.getAttribute("src") || "";
-    if (/^\/imageserver\//.test(src)) {
-      t.setAttribute("data-rm-fb", "1");
-      e.stopImmediatePropagation();
-      t.src = ORIGIN + src;
-    }
+    if (t && t.tagName === "IMG" && /^\/imageserver\//.test(t.getAttribute("src") || "")) { t.style.visibility = "hidden"; t.setAttribute("data-rm-noimg", "1"); }
+  }, true);
+  document.addEventListener("load", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.getAttribute("data-rm-noimg")) { t.style.visibility = ""; t.removeAttribute("data-rm-noimg"); }
   }, true);
 
   // 렌탈사 요금 팝업: 약정기간 없는 빌리고 상품은 '0개월'로 찍힌다 → '기간 상담' (위 page() 참고)
