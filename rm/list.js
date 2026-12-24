@@ -12,7 +12,7 @@
   var V = window.RM_BUILD || "";
   var el = function (id) { return document.getElementById(id); };
   var grid = el("lsGrid"), PER = 24;
-  var st = { shown: PER, sort: "pop", sel: {}, open: false, more: {} };
+  var st = { shown: PER, sort: "pop", sel: {}, more: {} };
   var base = [], groups = [], pin = [];
   function key() { return "rm_ls:" + location.pathname + location.search; }
 
@@ -143,23 +143,21 @@
     return rows;
   }
 
-  var HEAD = "<div class=\"ls-ft\"><b><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 5h5m5 0h10M2 12h11m5 0h4M2 19h3m5 0h12\"/><circle cx=\"9.5\" cy=\"5\" r=\"2.5\"/><circle cx=\"15.5\" cy=\"12\" r=\"2.5\"/><circle cx=\"7.5\" cy=\"19\" r=\"2.5\"/></svg>스마트필터</b><button type=\"button\" class=\"ls-tg\" id=\"lsTg\" aria-expanded=\"false\">더보기</button><button type=\"button\" class=\"ls-rs\" id=\"lsReset3\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5\"/></svg><span>선택</span>초기화</button></div>";   // facets.py HEAD 와 같은 머리
+  var HEAD = "<div class=\"ls-ft\"><b><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 5h5m5 0h10M2 12h11m5 0h4M2 19h3m5 0h12\"/><circle cx=\"9.5\" cy=\"5\" r=\"2.5\"/><circle cx=\"15.5\" cy=\"12\" r=\"2.5\"/><circle cx=\"7.5\" cy=\"19\" r=\"2.5\"/></svg>스마트필터</b><button type=\"button\" class=\"ls-rs\" id=\"lsReset3\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5\"/></svg><span>선택</span>초기화</button></div>";   // facets.py HEAD 와 같은 머리
   function drawFilters() {
     var box = el("lsFilters");
     if (!groups.length) { box.hidden = true; return; }
-    var SHOW = 3, MAX = 18, cn = counts();
+    var MAX = 18, cn = counts();
     box.hidden = false;
-    box.className = "ls-filters" + (st.open ? " open" : "");
+    box.className = "ls-filters";   // 12-24 대표님 「스마트필터 열어놔 고정으로」 — 휴대폰도 모든 줄을 늘 펴 둔다
     box.innerHTML = HEAD + groups.map(function (g, gi) {
       var on = st.sel[gi] || [], left = g.opts.length - MAX, full = left < 2 || st.more[gi];
-      return '<div class="ls-f' + (gi >= SHOW ? " ex" : "") + '"><b>' + esc(g.name) + '</b><div class="ls-chs">'
+      return '<div class="ls-f"><b>' + esc(g.name) + '</b><div class="ls-chs">'
         + g.opts.map(function (o, oi) {
           var is = on.indexOf(oi) >= 0, z = !cn[gi][oi] && !is;
           return '<button type="button" data-g="' + gi + '" data-o="' + oi + '" data-n="' + cn[gi][oi] + '" class="' + (is ? "on" : "") + (z ? " z" : "") + (oi >= MAX && !full && !is ? " x" : "") + '" aria-pressed="' + is + '"' + (z ? " disabled" : "") + '>' + esc(o.label) + '</button>';
         }).join("") + (left < 2 ? "" : '<button type="button" class="ls-pm" data-m="' + gi + '" aria-expanded="' + !!st.more[gi] + '">' + (st.more[gi] ? "접기" : "더보기") + '</button>') + '</div></div>';
     }).join("");
-    el("lsTg").textContent = st.open ? "접기" : "더보기";
-    el("lsTg").setAttribute("aria-expanded", st.open);
   }
   function drawPicked() {
     var out = [];
@@ -197,7 +195,6 @@
     var t = e.target.closest ? e.target.closest("button") : null;
     if (!t) return;
     if (t.dataset.m != null) { st.more[t.dataset.m] = !st.more[t.dataset.m]; drawFilters(); return; }
-    if (t.id === "lsTg") { st.open = !st.open; drawFilters(); return; }
     if (t.id === "cfGo") { cfOpen(); return; }
     if (t.id === "cfOff") { cfSave(null); return; }
     if (t.id === "lsReset3" || t.id === "lsReset" || t.id === "lsReset2") { reset(); return; }
@@ -283,7 +280,7 @@
   }
 
   // 상세를 보고 뒤로 오면 보던 자리 그대로 (조건·정렬·더 보기 수·스크롤)
-  function save() { try { sessionStorage.setItem(key(), JSON.stringify({ shown: st.shown, sort: st.sort, sel: st.sel, open: st.open, y: window.scrollY })); } catch (e) {} }
+  function save() { try { sessionStorage.setItem(key(), JSON.stringify({ shown: st.shown, sort: st.sort, sel: st.sel, y: window.scrollY })); } catch (e) {} }
   window.addEventListener("pagehide", save);
   var back = null;
   try {
@@ -355,7 +352,7 @@
     return p.then(function (rows) {
       all = rows; catD = code && cat && cat.facets ? cat : null;
       setBase();
-      if (back) { st.shown = back.shown || PER; st.sort = back.sort || st.sort; st.sel = back.sel || st.sel; st.open = !!back.open; }
+      if (back) { st.shown = back.shown || PER; st.sort = back.sort || st.sort; st.sel = back.sel || st.sel; }
       drawFilters(); draw(); markTabs();
       if (back && back.y) window.scrollTo(0, back.y);
     });

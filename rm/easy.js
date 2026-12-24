@@ -427,6 +427,11 @@
     var it = (new URLSearchParams(q).get("item") || "").slice(0, 20), sk = "rm_seen_" + it;
     if (it && !sessionStorage.getItem(sk)) { sessionStorage.setItem(sk, "1"); send("클릭:상품 " + it); }
   } catch (e) {}
+  // 메뉴로 들어온 화면 기록 (12-24 대표님 「특가전 사람들이 사용하는지 봐바」) — 밖에서 들어온 첫 화면만 남아 메뉴로 본 화면을 셀 수 없었다. IP 없음, 한 번 들어온 동안 같은 화면은 한 번만
+  if (!external && !again && /^\/(special|sangjo|card|business)\.html$|^\/(internet|grade|guide|toss)\/(index\.html)?$/.test(location.pathname)) try {
+    var mk = "rm_menu_" + location.pathname;
+    if (!sessionStorage.getItem(mk)) { sessionStorage.setItem(mk, "1"); send("클릭:메뉴 " + location.pathname); }
+  } catch (e) {}
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a,button"); if (!a) return;
     var h = a.getAttribute("href") || "", t = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 20);
