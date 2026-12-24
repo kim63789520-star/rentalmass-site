@@ -292,10 +292,19 @@
   // 상품 상세: 원본 사이트로 보내지 않고 우리 도메인 detail.html 유지
   // (외부 몰 리다이렉트 제거)
 
-  // 사진이 없으면 깨진 그림 표시 대신 빈 자리로 둔다 (12-24 — 원본 서버 예비 주소는 도메인 만기 전에 뺌)
+  // 사진을 못 받으면 우리 서버에 한 번 더 요청하고(순간 503), 그래도 없으면 깨진 그림 대신 빈 자리로 둔다
+  // (12-24 — 원본 서버 예비 주소는 도메인 만기 전에 뺌)
   document.addEventListener("error", function (e) {
-    var t = e.target;
-    if (t && t.tagName === "IMG" && /^\/imageserver\//.test(t.getAttribute("src") || "")) { t.style.visibility = "hidden"; t.setAttribute("data-rm-noimg", "1"); }
+    var t = e.target, src = t && t.tagName === "IMG" ? t.getAttribute("src") || "" : "";
+    if (!/^\/imageserver\//.test(src)) return;
+    if (!/[?&]rmretry=1/.test(src)) {
+      setTimeout(function () {
+        if (t.getAttribute("src") === src) t.src = src + (src.indexOf("?") < 0 ? "?" : "&") + "rmretry=1";
+      }, 1200);
+      return;
+    }
+    t.style.visibility = "hidden";
+    t.setAttribute("data-rm-noimg", "1");
   }, true);
   document.addEventListener("load", function (e) {
     var t = e.target;
