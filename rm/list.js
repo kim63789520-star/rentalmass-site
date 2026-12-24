@@ -25,7 +25,7 @@
   // 카드 — build_main.py card() 와 같은 모양
   function card(r) {
     var no = r[0], name = r[1], model = String(r[2] || "").split(",")[0].trim().slice(0, 28), maker = r[4], co = r[5], fee = r[6], months = r[7], cd = r[8], img = r[9], nco = r[10], cmp = r[12];
-    var ph = '<span class="pc-ph"><img src="/' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" width="220" height="220"></span>';
+    var ph = '<span class="pc-ph"><img src="' + (/^http/.test(img) ? "" : "/") + esc(img) + '" alt="' + esc(name) + '" loading="lazy" width="220" height="220"></span>';
     if (cmp && cmp.length) {
       var rows = cmp[4] || [];
       var box = '<span class="pc-cmp"><span class="pc-c1"><span><em>' + esc(rows[0][0]) + '</em><i>' + cmp[1] + '곳 중 최저</i></span><b>' + won(rows[0][1]) + '원</b></span>'
@@ -37,10 +37,11 @@
     }
     var pr = r[13], af = pr ? '<span class="pc-af"><b>' + esc(pr[0]) + '</b> 요금 · ' + (/차$/.test(pr[0]) ? "그 외 달" : "그 뒤") + (pr[1] ? ' 월 ' + won(pr[1]) + '원' + (pr[2] ? '부터' : '') : ' 요금은 상담 때 안내') + '</span>' : "";  // 할인 기간 요금 (12-24)
     var badge = nco > 1 ? '<span class="b b-co">렌탈사 ' + nco + '곳 비교</span>' : '<span class="b b-one">' + esc(co) + '</span>';
-    return '<a class="pc" href="/detail.html?item=' + esc(no) + '">' + ph + '<span class="pc-bd"><span class="pc-bs">' + badge + '</span>'
+    var sj = r[14];   // 상조가전결합 [상세 주소(통합관 상품만), 구좌·만기 줄] (sangjo_all.py)
+    return '<a class="pc" href="' + (sj && sj[0] ? esc(sj[0]) : '/detail.html?item=' + esc(no)) + '">' + ph + '<span class="pc-bd"><span class="pc-bs">' + badge + '</span>'
       + '<span class="pc-md">' + esc(model) + '</span><span class="pc-nm">' + esc(name) + '</span>'
       + '<span class="pc-pr"><small>월</small><b>' + won(fee) + '</b><small>원</small>' + (months ? '<em>' + months + '개월</em>' : "") + '</span>' + af
-      + (cd ? '<span class="pc-cd">' + (pr ? '할인 기간 ' : '') + '카드 할인 시 월 ' + won(cd) + '원</span>' : '<span class="pc-cd none"></span>') + '</span></a>';
+      + (sj ? '<span class="pc-nt">' + esc(sj[1]) + '</span>' : cd ? '<span class="pc-cd">' + (pr ? '할인 기간 ' : '') + '카드 할인 시 월 ' + won(cd) + '원</span>' : '<span class="pc-cd none"></span>') + '</span></a>';
   }
 
   // ---- 조건 묶음: [{name, opts: [{label, has: {상품번호: 1}}]}] — 묶음 안은 '또는', 묶음끼리는 '그리고'
@@ -214,7 +215,7 @@
     var as = [].slice.call(s.children), me = as.filter(function (a) { return a.dataset.c === code && a.dataset.f && a.dataset.f === f; })[0]
       || as.filter(function (a) { return a.dataset.c === code && !a.dataset.f; })[0];
     as.forEach(function (a) { a.classList.toggle("on", a === me); if (a === me) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (LS && me) { h0 = h0 || el("lsTitle").textContent; el("lsTitle").textContent = me.dataset.f ? (/^(전체|기타)$/.test(me.textContent) ? h0 : tabName(me.textContent)) : h0; }
+    if (LS && me) { h0 = h0 || el("lsTitle").textContent; el("lsTitle").textContent = me.dataset.f ? (LS.sj ? me.textContent + " 가전결합" : /^(전체|기타)$/.test(me.textContent) ? h0 : tabName(me.textContent)) : h0; }
   }
   var h0 = "";
   function tabName(t) { return (code === "1000210010" ? t + " 정수기" : code === "1000110010" && !/에어컨/.test(t) ? t + " 에어컨" : code === "1000110009" && !/냉난방기/.test(t) ? t + " 냉난방기" : t) + " 렌탈"; }
@@ -234,7 +235,7 @@
     return c;
   }
   function setBase() {
-    el0 = CF && elig ? CF : null;
+    el0 = CF && elig && !(LS && LS.sj) ? CF : null;   // 상조가전결합엔 렌탈사 접수 조건을 안 건다
     base = el0 ? all.map(cfRow).filter(Boolean) : all;
     groups = (catD ? catGroups(catD) : plainGroups()).filter(function (g) { return g.opts.length > 1; });
     readUrl();
@@ -334,7 +335,7 @@
   }
 
   // 품목은 그 품목 상품만 든 작은 파일로 그린다 — 전체 목록(find.json 2MB)은 검색·전체 상품에서만 받는다
-  if (LS) pin = [].map.call(grid.querySelectorAll('a[href*="item="]'), function (a) { return a.getAttribute("href").split("item=")[1]; });
+  if (LS && !LS.sj) pin = [].map.call(grid.querySelectorAll('a[href*="item="]'), function (a) { return a.getAttribute("href").split("item=")[1]; });
   Promise.all([LS ? {} : load("cats.json").catch(function () { return {}; }), code ? load("lcat/" + code + ".json").catch(function () { return null; }) : null, code ? null : load("find.json"), LS && !qs.get("g") ? {} : load("groups.json").catch(function () { return {}; }), CF ? getElig().catch(function () { CF = null; }) : null]).then(function (r) {
     var cats = r[0], cat = r[1], find = r[2], by = {};
     if (LS && !(cat && cat.rows)) throw new Error("lcat");

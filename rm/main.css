@@ -723,3 +723,12 @@ dialog.cf::backdrop { background: rgba(0, 0, 0, .5); }
   .rmcr-t b { font-size: 22px; } .rmcr-t small { font-size: 14px; margin-top: 4px; }
   .rmcr-n { grid-template-columns: repeat(3, 1fr); } .rmcr-n a { padding: 11px 0; } .rmcr-n b { font-size: 21px; }
 }
+/* 상조가전결합 /sangjo.html (12-24) */
+.rm-sj .ls-head p { margin: 10px 0 0; font-size: 15px; color: var(--sub); }
+.rm-main a.sj-sam, .rm-main a.sj-sam:visited { text-decoration: none; color: #222; } .rm-main .sj-sam b i { display: inline; margin-left: 0; } .rm-main a.sj-sam { border-color: var(--acc); } .sj-sam > span { font-size: 15.5px; font-weight: 700; color: var(--acc-d); white-space: nowrap; }
+.rm-sj .pc-nt { font-size: 13px; color: #5f636b; word-break: keep-all; }
+@media (max-width: 768px) { .rm-sj .ls-head p { margin-top: 6px; padding: 0 8px; font-size: 13px; line-height: 1.5; word-break: keep-all; } .sj-sam > span { font-size: 13.5px; } .rm-sj .pc-nt { font-size: 12px; } }
+/* /list.html·/sangjo.html 은 바깥 여백이 14px — 16px 당기면 2px 가로로 밀렸다 (12-24) */
+@media (max-width: 768px) { .rm-ls .ls-filters, .rm-ls .cf-line { margin-left: -14px; margin-right: -14px; } }
+/* 접는 폰(641~768px)은 품목 화면 여백이 20px — 스마트필터·조건 띠 양옆이 비지 않게 (12-24) */
+@media (min-width: 641px) and (max-width: 768px) { .ct .ls-filters, .ct .cf-line { margin-left: -20px; margin-right: -20px; } }
