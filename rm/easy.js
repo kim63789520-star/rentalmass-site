@@ -481,117 +481,12 @@
   } catch (e) {}
 })();
 
-/* AI 채팅 (12-01 대표님 "사이드톡처럼 해봐") — 오른쪽 아래 'AI 상담' → 중계(TG.relay) {type:"chat"} → Claude.
- * 렌탈 페이지에서만(보험·상조 페이지 X). 번호·이름은 채팅으로 받지 않고 상담 창(RM_OPEN)으로 넘긴다.
- * 중계가 꺼져 있으면(키 없음·하루 상한) 상담 신청·카톡 버튼만 보여 준다. 대화는 이 탭(sessionStorage)에만. */
-(function () {
-  var relay = (window.TG || {}).relay;
-  if (!relay || /^\/(bohum|boram|go|dada|the|sono|rental)\b/.test(location.pathname)) return;
-  var KAKAO = "http://pf.kakao.com/_xowzxhX/chat", PHONE = "010-8175-7015";
-  var ss = window.sessionStorage, st;
-  try { st = JSON.parse(ss.getItem("rm_chat") || "null"); } catch (e) {}
-  if (!st || !st.sid) st = { sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), msgs: [] };
-  function save() { try { ss.setItem("rm_chat", JSON.stringify(st)); } catch (e) {} }
-  function vlog(w) { try { if (window.RM_VLOG) window.RM_VLOG("AI채팅:" + w + " " + location.pathname); } catch (e) {} }
-  function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-
-  var fab = mk("button", "rm-ai-fab"); fab.type = "button"; fab.setAttribute("aria-label", "AI 상담 열기");
-  fab.innerHTML = '<em><span class="d"></span>실시간</em><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.5 3 10.9c0 2.5 1.3 4.700 3.300 6.100L5.500 21l4.200-2.300c.700.100 1.500.200 2.300.200 5.100 0 9-3.500 9-7.900S17.100 3 12 3zm-4 9.200a1.300 1.300 0 110-2.600 1.300 1.300 0 010 2.600zm4 0a1.300 1.300 0 110-2.600 1.300 1.300 0 010 2.600zm4 0a1.300 1.300 0 110-2.600 1.300 1.300 0 010 2.600z"/></svg>AI 상담';
-  var box = mk("section", "rm-ai"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "AI 렌탈 상담");
-  box.innerHTML = '<header><div><b>AI 렌탈 상담</b><small>24시간 · 정확한 조건은 담당자가 확인해 드려요</small></div>' +
-    '<button type="button" class="x" aria-label="닫기">×</button></header>' +
-    '<div class="log" aria-live="polite"></div>' +
-    '<div class="qk"></div>' +
-    '<form><input type="text" maxlength="300" placeholder="궁금한 걸 물어보세요" aria-label="질문"><button type="submit">보내기</button></form>' +
-    '<p class="ft">AI가 답합니다. 개인정보(주민번호·카드)는 적지 마세요.</p>';
-  document.body.appendChild(fab); document.body.appendChild(box);
-  // 12-03 대표님 시안: 아래 바가 있는 화면(휴대폰·상세)은 AI 상담을 바 안 한 칸으로 — 떠 있는 버튼이 화면을 가리지 않게
-  var bar = document.querySelector(".rm-bottom");
-  if (bar) {
-    var cell = mk("button", "rm-b-ai"); cell.type = "button"; cell.innerHTML = '<span class="d"></span>AI상담';
-    bar.insertBefore(cell, bar.querySelector(".rm-b-ask")); bar.classList.add("ai4");
-    document.body.classList.add("rm-ai-inbar"); cell.onclick = function () { open(); };
-  }
-  var log = box.querySelector(".log"), qk = box.querySelector(".qk"), form = box.querySelector("form"), inp = form.querySelector("input");
-
-  function goApply() {  // 모바일은 채팅이 화면을 덮으니 닫고 상담 창
-    vlog("신청버튼");
-    if (window.innerWidth <= 768) { box.classList.remove("on"); fab.classList.remove("hide"); }
-    if (window.RM_OPEN) window.RM_OPEN({ from: "AI 채팅" });
-  }
-  function applyBtns(el) {
-    var w = mk("div", "acts");
-    var a = mk("button", "ap", "상담 신청하기"); a.type = "button";
-    a.onclick = goApply;
-    var k = mk("a", "kk", "카톡 상담"); k.href = KAKAO; k.target = "_blank"; k.rel = "noopener";
-    w.appendChild(a); w.appendChild(k); el.appendChild(w);
-  }
-  function bubble(role, text, apply) {
-    var b = mk("div", "m " + (role === "user" ? "u" : "a"));
-    if (role !== "user") { b.appendChild(mk("span", "av", "?")); b.appendChild(mk("b", "nm", "렌탈몰라 AI")); }  // 12-03 카톡 느낌: 얼굴 자리 + 이름
-    b.appendChild(mk("p", null, text));
-    if (apply) applyBtns(b);
-    log.appendChild(b); log.scrollTop = log.scrollHeight;
-    return b;
-  }
-  function render() {
-    log.innerHTML = "";
-    bubble("assistant", "안녕하세요, 렌탈몰라 AI 상담이에요. 렌탈 심사·요금·설치처럼 궁금한 걸 편하게 물어보세요.");
-    st.msgs.forEach(function (m) { bubble(m.role, m.content, m.apply); });
-    qk.innerHTML = "";
-    if (!st.msgs.length) ["신용이 낮아도 렌탈 되나요?", "설치비가 따로 있나요?", "중도 해지하면 어떻게 돼요?", "사업자도 렌탈 되나요?"].forEach(function (t) {
-      var c = mk("button", null, t); c.type = "button"; c.onclick = function () { ask(t); }; qk.appendChild(c);
-    });
-  }
-  function pageInfo() {
-    var h = document.querySelector(".dt-title, h1, .prd_tit, .js-listCateTitle");
-    return { path: location.pathname + location.search.slice(0, 80), title: document.title, item: h ? h.textContent.replace(/\s+/g, " ").trim().slice(0, 200) : "" };
-  }
-  var busy = false;
-  function ask(q) {
-    q = String(q || "").trim(); if (!q || busy) return;
-    qk.innerHTML = "";
-    // 채팅에 번호를 적으면 보내지 않고 상담 창으로 (동의 받고 접수)
-    if (/01[016789][- .]?\d{3,4}[- .]?\d{4}/.test(q)) {
-      bubble("user", q.replace(/\d/g, "*"));
-      bubble("assistant", "번호는 채팅 말고 상담 신청 창에 남겨 주시면 동의 받고 바로 연락드려요.", true);
-      goApply();
-      return;
-    }
-    st.msgs.push({ role: "user", content: q }); save(); bubble("user", q);
-    var wait = bubble("assistant", "답을 찾고 있어요…"); wait.classList.add("w");
-    busy = true; form.querySelector("button").disabled = true;
-    if (st.msgs.length === 1) vlog("첫질문");
-    fetch(relay, { method: "POST", headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ type: "chat", sid: st.sid, page: pageInfo(),
-        msgs: st.msgs.slice(-16).map(function (m) { return { role: m.role, content: m.content }; }) }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        wait.remove();
-        if (!d || !d.ok) throw new Error((d && d.why) || "fail");
-        st.msgs.push({ role: "assistant", content: d.text, apply: !!d.apply }); save();
-        bubble("assistant", d.text, d.apply);
-      })
-      .catch(function (e) {
-        if (wait.parentNode) wait.remove();
-        st.msgs.pop(); save();
-        vlog("실패(" + e.message + ")");
-        bubble("assistant", "지금은 AI 답변이 어려워요. 상담 신청을 남기시거나 카톡·전화(" + PHONE + ")로 물어봐 주세요.", true);
-      })
-      .then(function () { busy = false; form.querySelector("button").disabled = false; });
-  }
-  form.onsubmit = function (e) { e.preventDefault(); var q = inp.value; inp.value = ""; ask(q); };
-  function open() { box.classList.add("on"); fab.classList.add("hide"); render(); vlog("열기"); if (window.innerWidth > 768) inp.focus(); }
-  fab.onclick = open;
-  box.querySelector(".x").onclick = function () { box.classList.remove("on"); fab.classList.remove("hide"); };
-})();
-
 /* 뒤로 가기 = 열린 창만 닫기 (12-03 대표님 "뒤로 가기 누르면 해당 창만 지워지고 메인 화면이 나왔으면")
- * 상담 창(.rm-sheet)·AI 채팅(.rm-ai)이 열리면 방문 기록에 한 칸을 넣고, 뒤로 가기를 누르면 그 칸만 빠지면서 창을 닫는다. */
+ * 상담 창(.rm-sheet)이 열리면 방문 기록에 한 칸을 넣고, 뒤로 가기를 누르면 그 칸만 빠지면서 창을 닫는다. */
 (function () {
   if (!window.history || !history.pushState || !window.MutationObserver) return;
   var pushed = false;
-  function els() { return [].slice.call(document.querySelectorAll(".rm-sheet, .rm-ai")); }
+  function els() { return [].slice.call(document.querySelectorAll(".rm-sheet")); }
   function anyOn() { return els().some(function (e) { return e.classList.contains("on"); }); }
   function sync() {
     var on = anyOn();
@@ -602,7 +497,6 @@
     if (!pushed) return;
     pushed = false;
     els().forEach(function (e) { e.classList.remove("on"); });
-    var fab = document.querySelector(".rm-ai-fab"); if (fab) fab.classList.remove("hide");
   });
   function start() { new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true }); }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);

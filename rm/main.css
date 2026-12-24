@@ -354,7 +354,7 @@ a.rq-bulk { display: flex; align-items: center; justify-content: center; text-de
 
 /* ═══ 12-02 덜어내기 판 — 대표님 "경박스럽다 · 고급스럽게 · 너무 이것저것 많아" ═══
    참고(짜임새·규칙만, 문구·그림은 안 가져옴): pbakaus/impeccable(distill·craft-floor) · anthropics/skills frontend-design · Leonxlnx/taste-skill
-   · Grover·Aarke·Balmuda·Fernish 첫 화면. 원칙: ① 떠 있는 것은 아래 상담 바 + AI 상담 2개만 ② 강조색은 주황 하나, 버튼·가격·활성 표시에만
+   · Grover·Aarke·Balmuda·Fernish 첫 화면. 원칙: ① 떠 있는 것은 아래 상담 바 뿐 ② 강조색은 주황 하나, 버튼·가격·활성 표시에만
    ③ 카드 모양 1종(테두리만, 그림자 X) · 배지 1개 ④ 칸마다 상품 4개 ⑤ 움직임은 배너 영상 한 곳만.
    되돌리려면 이 블록을 지우면 된다(빠른 메뉴·오른쪽 위젯 마크업은 그대로 있고 숨기기만 했다). */
 :root { --ink: #1a1a1a; --sub: #6b6b6b; --faint: #9a9a9a; --line: #e7e5e1; --bg: #f7f6f3; }
@@ -731,3 +731,5 @@ dialog.cf::backdrop { background: rgba(0, 0, 0, .5); }
 @media (max-width: 768px) { .rm-ls .ls-filters, .rm-ls .cf-line { margin-left: -14px; margin-right: -14px; } }
 /* 접는 폰(641~768px)은 품목 화면 여백이 20px — 스마트필터·조건 띠 양옆이 비지 않게 (12-24) */
 @media (min-width: 641px) and (max-width: 768px) { .ct .ls-filters, .ct .cf-line { margin-left: -20px; margin-right: -20px; } }
+/* 목록이 그려지기 전 자리를 비워 둬 아래 글이 밀리지 않게 (12-24) */
+#lsGrid:empty:has(+ .ls-empty[hidden]) { min-height: 1600px; }

@@ -355,43 +355,6 @@ html body input.rm-tel:focus, html body input.rm-name:focus { border-color: var(
 /* 11-27 원본 reset.min.css 가 입력칸 안내 글씨를 굵기 900으로 — 보통 굵기로 */
 .rm-sheet input::placeholder, .rm-quick input::placeholder, .ab-form input::placeholder { font-family: inherit; font-weight: 400; }
 
-/* AI 채팅 (12-01) */
-.rm-ai-fab { position: fixed; right: 20px; bottom: 24px; z-index: 9500; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px;
-  border: 0; border-radius: 26px; background: var(--rm-ink); color: #fff; font-weight: 700; font-size: 16px; line-height: 1; font-family: inherit; cursor: pointer;
-  box-shadow: 0 6px 20px rgba(29,36,51,.28); }
-.rm-ai-fab .d { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
-.rm-ai-fab.hide { display: none; }
-.rm-ai { position: fixed; right: 20px; bottom: 24px; z-index: 9600; width: 370px; height: min(600px, calc(100vh - 48px)); display: none;
-  flex-direction: column; background: #fff; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.22); overflow: hidden; font-family: inherit; }
-.rm-ai.on { display: flex; }
-.rm-ai header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--rm-ink); color: #fff; }
-.rm-ai header b { display: block; font-size: 16px; }
-.rm-ai header small { display: block; font-size: 12px; opacity: .75; margin-top: 3px; }
-.rm-ai header .x { border: 0; background: none; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; }
-.rm-ai .log { flex: 1; overflow-y: auto; padding: 14px; background: #f6f7f9; display: flex; flex-direction: column; gap: 10px; }
-.rm-ai .m { max-width: 85%; }
-.rm-ai .m p { margin: 0; padding: 10px 13px; border-radius: 14px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; word-break: keep-all; }
-.rm-ai .m.a p { background: #fff; color: var(--rm-ink); border: 1px solid var(--rm-line); border-top-left-radius: 4px; }
-.rm-ai .m.u { align-self: flex-end; }
-.rm-ai .m.u p { background: var(--rm-red); color: #fff; border-top-right-radius: 4px; }
-.rm-ai .m.w p { color: var(--rm-sub); }
-.rm-ai .acts { display: flex; gap: 6px; margin-top: 6px; }
-.rm-ai .acts .ap, .rm-ai .acts .kk { flex: 1; height: 40px; border-radius: 10px; font-weight: 700; font-size: 14px; line-height: 40px; font-family: inherit; text-align: center; text-decoration: none; cursor: pointer; }
-.rm-ai .acts .ap { border: 0; background: var(--rm-red); color: #fff; }
-.rm-ai .acts .kk { background: #fee500; color: #3c1e1e; }
-.rm-ai .qk { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px; background: #f6f7f9; }
-.rm-ai .qk:not(:empty) { padding-bottom: 10px; }
-.rm-ai .qk button { border: 1px solid var(--rm-line); background: #fff; border-radius: 16px; padding: 7px 11px; font-size: 13px; color: var(--rm-ink); cursor: pointer; font-family: inherit; }
-.rm-ai form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--rm-line); }
-.rm-ai form input { flex: 1; min-width: 0; height: 42px; border: 1px solid var(--rm-line); border-radius: 10px; padding: 0 12px; font-size: 16px; font-family: inherit; }
-.rm-ai form button { height: 42px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--rm-ink); color: #fff; font-weight: 700; font-family: inherit; cursor: pointer; }
-.rm-ai form button:disabled { opacity: .5; }
-.rm-ai .ft { margin: 0; padding: 0 12px 10px; font-size: 11px; color: var(--rm-sub); }
-@media (max-width: 768px) {
-  .rm-ai-fab { right: 12px; bottom: 74px; height: 46px; padding: 0 16px; font-size: 15px; }
-  .rm-ai { right: 0; left: 0; bottom: 0; width: auto; height: 100%; height: 100dvh; border-radius: 0; z-index: 10001; }
-}
-
 /* 12-02 대표님 "신청할 때 글씨 좀 조화롭게" — 상담 신청 창 글씨 위계 정리: 제목 1개만 굵고 크게, 나머지는 한 단계씩 낮춘다 */
 .rm-sheet:not(.ap) .rm-box { padding: 26px 24px 20px; gap: 0; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -0.2px; }
 .rm-sheet:not(.ap) h4 { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; padding-right: 40px; margin: 0 0 14px; color: #101828; }
@@ -410,54 +373,11 @@ html body input.rm-tel:focus, html body input.rm-name:focus { border-color: var(
 .rm-sheet:not(.ap) .rm-note { margin: 12px 0 0; font-size: 12.5px; color: #98a2b3; line-height: 1.65 !important; }
 .rm-sheet:not(.ap) .rm-call { margin: 0 0 16px; }
 
-/* 12-03 대표님 시안 — 아래 바 4칸(전화·카톡·AI상담·접수신청) + 초록 AI 상담 버튼 */
+/* 아래 바 3칸(전화·카톡·접수신청). AI 상담은 12-24 대표님 말씀으로 뺐다 — 21일 동안 880번 방문에 연 것 3번 */
 .rm-bottom { border-top: 1px solid #e9eaee; box-shadow: 0 -6px 18px rgba(0, 0, 0, .10); }
-.rm-bottom.ai4 { grid-template-columns: 1fr 1fr 1fr 1.2fr; }
 .rm-bottom .rm-b-tel { background: #fff; color: #16181d; }
 .rm-bottom .rm-b-kakao { background: #fee500; color: #16181d; }
-.rm-bottom .rm-b-ai { background: #22262e; color: #fff; gap: 8px; }
 .rm-bottom .rm-b-ask { background: #f26b3a; color: #fff; }
-.rm-b-ai .d, .rm-ai-fab em .d { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .28); flex: none; animation: rmLive 2s ease-out infinite; }
-@keyframes rmLive { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); } 100% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } }
-@media (prefers-reduced-motion: reduce) { .rm-b-ai .d, .rm-ai-fab em .d { animation: none; } }
-@media (max-width: 380px) { .rm-bottom.ai4 a, .rm-bottom.ai4 button { font-size: 16px; padding-left: 4px; padding-right: 4px; } }
-.rm-ai-fab { height: 66px; padding: 0 26px 0 20px; gap: 10px; border-radius: 33px; background: #10b08a; font-size: 22px; font-weight: 800; letter-spacing: -0.3px;
-  box-shadow: 0 10px 26px rgba(16, 176, 138, .38); transition: transform .15s, background .15s; }
-.rm-ai-fab:hover { background: #0c9c7a; transform: translateY(-2px); }
-.rm-ai-fab em { position: absolute; right: 6px; top: -22px; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px;
-  background: #10b08a; color: #fff; font-style: normal; font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 0, 0, .14); }
-.rm-ai-fab em .d { width: 7px; height: 7px; background: #fff; box-shadow: none; animation: none; }
-body.rm-ai-inbar .rm-ai-fab { display: none; }
-@media (min-width: 769px) {
-  body.rm-main.rm-ai-inbar .rm-ai-fab:not(.hide) { display: flex; }
-}
-@media (min-width: 769px) and (max-width: 1700px) { body.rm-main .rm-ai-fab { bottom: 96px; } }
-
-/* 12-03 대표님 "잘 안 보인다 · 카톡창 느낌으로" — 하늘색 바탕, 상대 말풍선 흰색 + 얼굴 자리·이름, 내 말풍선 노랑, 글씨 키움 */
-.rm-ai header { background: #9bbbd4; color: #1b2733; padding: 14px 16px; }
-.rm-ai header b { font-size: 18px; font-weight: 800; }
-.rm-ai header small { font-size: 13px; opacity: 1; color: #33475a; }
-.rm-ai header .x { color: #1b2733; font-size: 30px; }
-.rm-ai .log { background: #b2c7d9; padding: 16px 12px; gap: 14px; }
-.rm-ai .m { max-width: 86%; }
-.rm-ai .m.a { display: grid; grid-template-columns: 42px 1fr; column-gap: 8px; align-self: flex-start; }
-.rm-ai .m.a .av { grid-row: 1 / span 3; width: 42px; height: 42px; border-radius: 16px; background: #f26b3a; color: #fff; font-weight: 800; font-size: 22px;
-  display: flex; align-items: center; justify-content: center; line-height: 1; }
-.rm-ai .m.a .nm { grid-column: 2; font-size: 13px; font-weight: 600; color: #33475a; margin: 0 0 5px 2px; }
-.rm-ai .m.a p, .rm-ai .m.a .acts { grid-column: 2; }
-.rm-ai .m p { padding: 11px 14px; border-radius: 16px; font-size: 16.5px; line-height: 1.55; color: #16181d; box-shadow: 0 1px 1px rgba(0, 0, 0, .06); }
-.rm-ai .m.a p { background: #fff; border: 0; border-top-left-radius: 4px; justify-self: start; }
-.rm-ai .m.u p { background: #fee500; color: #16181d; border-top-right-radius: 4px; }
-.rm-ai .m.w p { color: #5b6b7a; }
-.rm-ai .qk { background: #b2c7d9; padding: 0 12px; gap: 8px; }
-.rm-ai .qk:not(:empty) { padding-bottom: 12px; }
-.rm-ai .qk button { border: 0; background: #fff; border-radius: 18px; padding: 9px 14px; font-size: 14.5px; font-weight: 600; color: #16181d; box-shadow: 0 1px 2px rgba(0, 0, 0, .10); }
-.rm-ai form { padding: 10px; gap: 8px; border-top: 0; background: #fff; }
-.rm-ai form input { height: 46px; border: 1px solid #d9dee4; border-radius: 23px; padding: 0 16px; background: #f6f7f9; }
-.rm-ai form input:focus { outline: 0; border-color: #9bbbd4; background: #fff; }
-.rm-ai form button { height: 46px; padding: 0 18px; border-radius: 23px; background: #fee500; color: #16181d; font-weight: 800; font-size: 15px; }
-.rm-ai .ft { font-size: 12px; color: #6b7785; background: #fff; }
-.rm-ai .acts .ap { background: #f26b3a; }
 
 /* 12-03 목록 화면 카드 — 렌탈사별 요금 비교 상자(첫 화면 카드와 같은 모양). 상자가 있으면 옛 '최저렌탈료·카드할인가·의무사용' 줄은 숨긴다(같은 말 두 번) */
 .rm-lcmp { margin: 10px 0 8px; text-align: left; }
