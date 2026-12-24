@@ -676,3 +676,15 @@ body.rm-main .rm-find { max-width: none !important; }
   html body .hero-dots button { position: relative; }
   html body .hero-dots button::after { content: ""; position: absolute; inset: -14px -7px; }
 }
+/* 신용등급별 가전 바로가기 한 줄 (12-24) */
+.gd-go { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 0; padding: 18px 26px; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; }
+.gd-go span { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.gd-go b { font-size: 18px; font-weight: 800; letter-spacing: -0.4px; }
+.gd-go small { font-size: 14px; color: var(--sub); }
+.gd-go em { flex: none; font-style: normal; font-size: 14.5px; font-weight: 700; color: #fff; background: #1a1a1a; border-radius: 99px; padding: 11px 18px; }
+.gd-go:hover { border-color: #1a1a1a; }
+@media (max-width: 768px) {
+  .gd-go { padding: 15px 14px 15px 18px; gap: 10px; border-radius: 14px; }
+  .gd-go b { font-size: 16px; } .gd-go small { font-size: 13px; line-height: 1.45; word-break: keep-all; }
+  .gd-go em { font-size: 13px; padding: 10px 13px; }
+}
