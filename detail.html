@@ -466,12 +466,47 @@
   function prFee(p) { return p[1] ? won(p[1]) + "<small>원" + (p[2] ? "부터" : "") + "</small>" : ""; }
   function real(t, fee) { return t && t[4] ? (t[4][1] || 1e9) : Number(fee) || 1e9; }  // 최저가 비교는 할인 끝난 뒤 요금으로
 
+  // 블로그 글에 남은 옛 상품 번호 잇기 — 같은 상품이 있으면 그 자리에서 새 상품을 보여 주고 주소만 바꾼다 (화면을 새로 열면 들어온 기록이 끊긴다)
+  var moved = null;
+  function movedItem() {
+    return fetch("/rm/data/moved.json?v=202612300448").then(function(r) { return r.json(); }).then(function(mv) {
+      var to = mv[itemNo];
+      if (typeof to !== "string") { moved = to || null; return null; }
+      return fetch("/rm/data/item/" + to + ".json").then(function(r) { return r.json(); }).then(function(n) {
+        itemNo = to; params.delete("ItemNo"); params.set("item", to);
+        history.replaceState(history.state, "", location.pathname + "?" + params.toString() + location.hash);
+        return n;
+      });
+    }).catch(function() { return null; });
+  }
+  // 같은 상품이 없으면 같은 품목 목록으로(들어온 기록이 남게 2초 뒤), 그 품목도 없으면 상담 안내만
+  function showMoved(name, q) {
+    document.title = name + " | 렌탈몰라";
+    var main = document.querySelector(".dt-card"), n = main.nextElementSibling;
+    for (; n; n = n.nextElementSibling) if (n.tagName !== "FOOTER") n.style.display = "none";
+    main.style.display = "block";
+    main.innerHTML = '<h1 class="dt-title"></h1><p style="margin:0 0 20px;font-size:17px;line-height:1.6"></p><div class="dt-actions"></div>';
+    main.querySelector("h1").textContent = name;
+    main.querySelector("p").textContent = q ? "이 상품은 지금 목록에 없습니다. 같은 종류 상품을 보여 드릴게요." : "이 상품은 지금 목록에 없습니다. 번호를 남겨 주시면 렌탈할 수 있는지 확인해서 알려 드릴게요.";
+    var box = main.querySelector(".dt-actions");
+    if (q) {
+      box.innerHTML = '<a class="dt-btn-ask" style="text-decoration:none" href="/list.html?' + q + '">같은 종류 상품 보기</a>';
+      setTimeout(function() { location.replace("/list.html?" + q); }, 2000);
+    } else {
+      box.innerHTML = '<button type="button" class="dt-btn-ask" id="dt-ask-btn">간편 상담 신청</button><a href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener" class="dt-btn-kakao">카톡 상담</a>';
+      document.getElementById("dt-ask-btn").onclick = function() { if (window.RM_OPEN) window.RM_OPEN({ item: { ItemName: name, ModelName: "", BrandName: "" }, from: "옛 상품 주소" }); };
+    }
+  }
+
   fetch("/rm/data/item/" + encodeURIComponent(itemNo) + ".json").then(function(r) {
     if (!r.ok) throw new Error("no item file");
     return r.json();
-  }).catch(function() {  // 상품 파일이 없으면 예전처럼 전체 목록에서 찾는다
-    return fetch("/rm/data/items.json").then(function(r) { return r.json(); }).then(function(items) { return items[itemNo]; });
+  }).catch(function() {  // 옛 숫자 번호면 이어 줄 상품을 먼저 보고(moved.py · 12-30), 없으면 예전처럼 전체 목록에서 찾는다
+    return (/^\d+$/.test(itemNo) ? movedItem() : Promise.resolve(null)).then(function(n) {
+      return n || moved ? n : fetch("/rm/data/items.json").then(function(r) { return r.json(); }).then(function(items) { return items[itemNo]; });
+    });
   }).then(function(it) {
+    if (!it && moved) return showMoved(moved[0], moved[1]);
     if (!it) {
       document.getElementById("dt-name").textContent = "상품 정보를 찾을 수 없습니다.";
       return;
