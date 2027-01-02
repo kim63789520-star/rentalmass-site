@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="/css/common.css?ver=7">
   <link rel="stylesheet" href="/css/pretendard/static/pretendard-subset.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-  <link rel="stylesheet" href="/rm/easy.css?v=202701021059">
-  <link rel="stylesheet" href="/rm/main.css?v=202701021059">
+  <link rel="stylesheet" href="/rm/easy.css?v=202701030449">
+  <link rel="stylesheet" href="/rm/main.css?v=202701030449">
   <style>
     body { background-color: #f8f9fa; color: #222; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -0.2px; line-height: 1.5; }  /* 11-27 대표님 "글씨체 없어보여" → 프리텐다드 */
     .dt-wrap { max-width: 1040px; margin: 0 auto; padding: 16px 16px 80px; }
@@ -292,7 +292,7 @@
     .dt-footer b { color: #334155; }
     .dt-footer a { color: #64748b; text-decoration: underline; }
   </style>
-  <script src="/rm/src.js?v=202701021059"></script>
+  <script src="/rm/src.js?v=202701030449"></script>
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'1612056800649940');fbq('init','1612056800649940');fbq('track','PageView');</script>
 </head>
 <body class="dt-page">
@@ -444,9 +444,9 @@
 </div>
 
 <script src="/js/jquery.min.js"></script>
-<script src="/config.js?v=202701021059"></script>
-<script src="/rm/shim.js?v=202701021059"></script>
-<script src="/rm/easy.js?v=202701021059"></script>
+<script src="/config.js?v=202701030449"></script>
+<script src="/rm/shim.js?v=202701030449"></script>
+<script src="/rm/easy.js?v=202701030449"></script>
 <script>
 (function() {
   var params = new URLSearchParams(location.search);
@@ -469,7 +469,7 @@
   // 블로그 글에 남은 옛 상품 번호 잇기 — 같은 상품이 있으면 그 자리에서 새 상품을 보여 주고 주소만 바꾼다 (화면을 새로 열면 들어온 기록이 끊긴다)
   var moved = null;
   function movedItem() {
-    return fetch("/rm/data/moved.json?v=202701021059").then(function(r) { return r.json(); }).then(function(mv) {
+    return fetch("/rm/data/moved.json?v=202701030449").then(function(r) { return r.json(); }).then(function(mv) {
       var to = mv[itemNo];
       if (typeof to !== "string") { moved = to || null; return null; }
       return fetch("/rm/data/item/" + to + ".json").then(function(r) { return r.json(); }).then(function(n) {
